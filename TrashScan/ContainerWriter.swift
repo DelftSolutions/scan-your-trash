@@ -9,12 +9,14 @@ import Foundation
 import AVFoundation
 import ARKit
 import Accelerate
+import CoreLocation
 
 protocol ContainerWriterDelegate
 {
+    func onRecordingFailed()
 }
 
-class ContainerWriter
+class ContainerWriter : NSObject
 {
     var uuid = UUID()
     var tempRecorder: AVAssetWriter
@@ -22,14 +24,31 @@ class ContainerWriter
     var tempColorConverter: AVAssetWriterInputPixelBufferAdaptor
     var tempDepthInput: AVAssetWriterInput
     var tempDepthConverter: AVAssetWriterInputPixelBufferAdaptor
+    var tempSaliencyInput: AVAssetWriterInput
+    var tempSaliencyConverter: AVAssetWriterInputPixelBufferAdaptor
+    var tempPositionInput: AVAssetWriterInput
+    var tempPositionConverter: AVAssetWriterInputMetadataAdaptor
     let tempPath = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("newrecording.mov")
     var delegate: ContainerWriterDelegate?
     var recordingStart: TimeInterval
-    var lastFrame: CMTime!
     
-    init(lastFrame: ARFrame) throws
+    let serialQueue = DispatchQueue(label: "TempRequestMedia")
+    var lastColorFrame: CVPixelBuffer? = nil
+    var lastColorFrameTime: CMTime = .zero
+    
+    init(lastFrame: ARFrame, saliency: CVPixelBuffer, location: CLLocationCoordinate2D?) throws
     {
         recordingStart = lastFrame.timestamp
+        
+        //TODO: encode using https://en.wikipedia.org/wiki/ISO_6709
+        var locationJson = "null"
+        if let location = location {
+            locationJson = "{\"lat\": \(location.latitude), \"lon\": \(location.longitude)}"
+        }
+        
+        let locationAttribute = AVMutableMetadataItem()
+        locationAttribute.identifier = AVMetadataIdentifier.commonIdentifierLocation
+        locationAttribute.value = NSString(utf8String: locationJson)
         
         if FileManager.default.fileExists(atPath: tempPath.path) {
             try FileManager.default.removeItem(at: tempPath)
@@ -37,6 +56,7 @@ class ContainerWriter
         tempRecorder = try AVAssetWriter(outputURL: tempPath, fileType: .mov)
         tempRecorder.shouldOptimizeForNetworkUse = false
         tempRecorder.overallDurationHint = CMTime(value: 10, timescale: 600)
+        tempRecorder.metadata.append(locationAttribute)
         
         let codec = AVVideoCodecType.proRes422LT
 
@@ -45,6 +65,7 @@ class ContainerWriter
             AVVideoWidthKey: 3840,
             AVVideoHeightKey: 2160,
         ])
+        tempColorInput.expectsMediaDataInRealTime = true
         
         let colorPixelBufferAttributes: [String: Any] = [
             String(kCVPixelBufferIOSurfacePropertiesKey): [:],
@@ -65,30 +86,73 @@ class ContainerWriter
                 
             ],
         ])
-        print(CVPixelBufferGetPixelFormatType(lastFrame.sceneDepth!.depthMap))
+        tempDepthInput.expectsMediaDataInRealTime = true
         let depthPixelBufferAttributes: [String: Any] = [
             String(kCVPixelBufferIOSurfacePropertiesKey): [:],
-            String(kCVPixelBufferMetalCompatibilityKey): false,
             String(kCVPixelBufferPixelFormatTypeKey): kCVPixelFormatType_24RGB,
             String(kCVPixelBufferWidthKey): CVPixelBufferGetWidth(lastFrame.sceneDepth!.depthMap),
             String(kCVPixelBufferHeightKey): CVPixelBufferGetHeight(lastFrame.sceneDepth!.depthMap)
         ]
         tempDepthConverter = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: tempDepthInput, sourcePixelBufferAttributes: depthPixelBufferAttributes)
         
+        tempSaliencyInput = AVAssetWriterInput(mediaType: .video, outputSettings: [
+            AVVideoCodecKey: AVVideoCodecType.hevc,
+            AVVideoWidthKey: CVPixelBufferGetWidth(saliency),
+            AVVideoHeightKey: CVPixelBufferGetHeight(saliency),
+            AVVideoCompressionPropertiesKey: [
+                AVVideoMaxKeyFrameIntervalKey: 1,
+                AVVideoAverageBitRateKey: 1000000,
+                
+            ],
+        ])
+        tempSaliencyInput.expectsMediaDataInRealTime = true
+        let saliencyPixelBufferAttributes: [String: Any] = [
+            String(kCVPixelBufferIOSurfacePropertiesKey): [:],
+            String(kCVPixelBufferPixelFormatTypeKey): kCVPixelFormatType_24RGB,
+            String(kCVPixelBufferWidthKey): CVPixelBufferGetWidth(saliency),
+            String(kCVPixelBufferHeightKey): CVPixelBufferGetHeight(saliency),
+        ]
+        tempSaliencyConverter = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: tempSaliencyInput, sourcePixelBufferAttributes: saliencyPixelBufferAttributes)
+        
+        let positionSpec: NSDictionary = [
+                    kCMMetadataFormatDescriptionMetadataSpecificationKey_Identifier as NSString:
+                    "mdta/nl.delftsolutions.trashScan.targetPosition",
+                    kCMMetadataFormatDescriptionMetadataSpecificationKey_DataType as NSString:
+                    kCMMetadataBaseDataType_JSON
+        ]
+        var formatDescription: CMMetadataFormatDescription?
+        let generatedDescriptionResult = CMMetadataFormatDescriptionCreateWithMetadataSpecifications(
+            allocator: nil,
+            metadataType: kCMMetadataFormatType_Boxed,
+            metadataSpecifications: [positionSpec] as CFArray,
+            formatDescriptionOut: &formatDescription
+        )
+        guard generatedDescriptionResult == 0 else {
+            print("Error during metadata registration: \(generatedDescriptionResult)")
+            throw NSError(domain: "", code: 0, userInfo: nil)
+        }
+        
+        tempPositionInput = AVAssetWriterInput(mediaType: .metadata, outputSettings: nil, sourceFormatHint: formatDescription!)
+        tempPositionInput.expectsMediaDataInRealTime = true
+        tempPositionConverter = AVAssetWriterInputMetadataAdaptor(assetWriterInput: tempPositionInput)
+        
+        super.init()
+        
         tempRecorder.add(tempColorInput)
         tempRecorder.add(tempDepthInput)
+        tempRecorder.add(tempSaliencyInput)
+        tempRecorder.add(tempPositionInput)
         
         if !tempRecorder.startWriting() {
             print(tempRecorder.error)
             throw tempRecorder.error!
         }
         
-        tempRecorder.startSession(atSourceTime: CMTime(seconds: 0, preferredTimescale: 600))
+        tempRecorder.startSession(atSourceTime: .zero)
     }
     
     func stopRecording() async
     {
-        tempRecorder.endSession(atSourceTime: lastFrame!)
         await tempRecorder.finishWriting()
         
         let rootViewController = UIApplication.shared.windows.first?.rootViewController
@@ -98,41 +162,88 @@ class ContainerWriter
         await rootViewController!.present(activityViewController, animated: true, completion: nil)
     }
     
-    func storeFrame(_ frame: ARFrame)
+    func storeFrame(_ frame: ARFrame, saliency: CVPixelBuffer, targetPosition: SIMD3<Float>)
     {
-        print(tempRecorder.status.rawValue)
-        if tempRecorder.status == .failed {
-            print(tempRecorder.error)
-            return;
+        serialQueue.async { [self] in
+            let context = CIContext()
+            print(tempRecorder.status.rawValue)
+            if tempRecorder.status == .failed {
+                if let delegate = delegate {
+                    print(tempRecorder.error)
+                    delegate.onRecordingFailed()
+                }
+                return;
+            }
+            guard let depth = frame.sceneDepth else {
+                print("nodepth")
+                return
+            }
+            
+            let time = CMTime(seconds: Double(frame.timestamp - recordingStart), preferredTimescale: 600)
+            print(time)
+            
+            if tempColorInput.isReadyForMoreMediaData {
+                tempColorConverter.append(frame.capturedImage, withPresentationTime: time)
+            } else {
+                lastColorFrame = frame.capturedImage
+                lastColorFrameTime = time
+                print("Color converter not ready")
+            }
+            
+            if tempDepthInput.isReadyForMoreMediaData {
+                if tempDepthConverter.pixelBufferPool != nil {
+                    var depthPixelBuffer: CVPixelBuffer?
+                    if CVPixelBufferPoolCreatePixelBuffer(nil, tempDepthConverter.pixelBufferPool!, &depthPixelBuffer) == kCVReturnSuccess {
+                        let depthImage = CIImage(cvPixelBuffer: depth.depthMap)
+                        context.render(depthImage, to: depthPixelBuffer!)
+
+                        tempDepthConverter.append(depthPixelBuffer!, withPresentationTime: time)
+                    } else {
+                        print("Depth pixel buffer alloc failed")
+                    }
+                
+                } else {
+                    print("No depth pixel buffer pool")
+                }
+            } else {
+                print("Depth converter not ready")
+            }
+            if tempSaliencyInput.isReadyForMoreMediaData {
+                if tempSaliencyConverter.pixelBufferPool != nil {
+                    var saliencyPixelBuffer: CVPixelBuffer?
+                    if CVPixelBufferPoolCreatePixelBuffer(nil, tempSaliencyConverter.pixelBufferPool!, &saliencyPixelBuffer) == kCVReturnSuccess {
+                        let saliencyImage = CIImage(cvPixelBuffer: saliency)
+                        context.render(saliencyImage, to: saliencyPixelBuffer!)
+
+                        tempSaliencyConverter.append(saliencyPixelBuffer!, withPresentationTime: time)
+                    } else {
+                        print("Saliency pixel buffer alloc failed")
+                    }
+                
+                } else {
+                    print("No saliency pixel buffer pool")
+                }
+            } else {
+                print("Saliency converter not ready")
+            }
+    
+            if tempPositionInput.isReadyForMoreMediaData {
+                let positionMetadata = AVMutableMetadataItem()
+                positionMetadata.value = [
+                    "x": targetPosition.x,
+                    "y": targetPosition.y,
+                    "z": targetPosition.z
+                ] as NSDictionary
+                positionMetadata.dataType = String(kCMMetadataBaseDataType_JSON)
+                positionMetadata.identifier = AVMetadataItem.identifier(forKey: "nl.delftsolutions.trashScan.targetPosition", keySpace: .quickTimeMetadata)
+                
+                tempPositionConverter.append(AVTimedMetadataGroup(items: [
+                    positionMetadata,
+                ], timeRange: CMTimeRange(start: time, duration: .invalid)))
+            } else {
+                print("Position converter not ready")
+            }
+            
         }
-        guard let depth = frame.sceneDepth else {
-            print("nodepth")
-            return
-        }
-        
-        let time = CMTime(seconds: Double(frame.timestamp - recordingStart), preferredTimescale: 600)
-        lastFrame = time
-        
-        tempColorConverter.append(frame.capturedImage, withPresentationTime: time)
-        //tempColorInput.markAsFinished()
-        
-        guard let pool = tempDepthConverter.pixelBufferPool else {
-            print("nopool")
-            return
-        }
-        
-        var pixelBuffer: CVPixelBuffer?
-        let status = CVPixelBufferPoolCreatePixelBuffer(nil, tempDepthConverter.pixelBufferPool!, &pixelBuffer)
-        if status != kCVReturnSuccess {
-            //tempDepthInput.markAsFinished()
-            return;
-        }
-        
-        let depthImage = CIImage(cvPixelBuffer: depth.depthMap)
-        let context = CIContext()
-        context.render(depthImage, to: pixelBuffer!)
-        
-        tempDepthConverter.append(pixelBuffer!, withPresentationTime: time)
-        //tempDepthInput.markAsFinished()
     }
 }

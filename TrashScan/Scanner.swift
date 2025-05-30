@@ -22,7 +22,7 @@ protocol ScannerDelegate : AnyObject
     func onRecordingForciblyStopped();
 }
 
-class Scanner : NSObject, ARSessionDelegate
+class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate
 {
     let maxRecordDuration: TimeInterval = 10
     
@@ -101,7 +101,7 @@ class Scanner : NSObject, ARSessionDelegate
             cameraTracker.add(anchor: anchor)
             subjectAnchor = anchor
             visualizer.trackingAnchor = anchor
-            containerWriter = try? ContainerWriter(lastFrame: cameraTracker.currentFrame!)
+            containerWriter = try? ContainerWriter(lastFrame: cameraTracker.currentFrame!, saliency: visualizer.lastObjectSaliency!.pixelBuffer, location: CLLocationManager().location?.coordinate)
             if containerWriter == nil
             {
                 if let delegate = delegate {
@@ -109,6 +109,7 @@ class Scanner : NSObject, ARSessionDelegate
                 }
                 stopRecord();
             }
+            containerWriter!.delegate = self
         } else {
             if let delegate = delegate {
                 delegate.onRecordingStartFailed()
@@ -161,15 +162,14 @@ class Scanner : NSObject, ARSessionDelegate
             invalidStateStart = nil
         }
         
+        var targetPosition: SIMD3<Float>! = nil
         if (recording)
         {
-            if let writer = containerWriter {
-                writer.storeFrame(frame)
-            }
             if let anchor = subjectAnchor {
                 let viewMatrix = frame.camera.viewMatrix(for: .portrait);
                 let projectionMatrix = frame.camera.projectionMatrix(for: .portrait, viewportSize: CGSize(width: 512, height: 512), zNear: 0.01, zFar: 1000);
-                let unprojectedAnchorPos = matrix_multiply(projectionMatrix, matrix_multiply(viewMatrix, matrix_multiply(anchor.transform, SIMD4<Float>(0, 0, 0, 1))));
+                let viewAnchorPos = matrix_multiply(viewMatrix, matrix_multiply(anchor.transform, SIMD4<Float>(0, 0, 0, 1)))
+                let unprojectedAnchorPos = matrix_multiply(projectionMatrix, viewAnchorPos);
                 let projectedAnchorPos = CGPoint(x: Double(unprojectedAnchorPos.x / unprojectedAnchorPos.w), y: Double(unprojectedAnchorPos.y / unprojectedAnchorPos.w))
                 
                 if (abs(projectedAnchorPos.x) > 1.1 || abs(projectedAnchorPos.y) > 1.1)
@@ -179,6 +179,8 @@ class Scanner : NSObject, ARSessionDelegate
                         delegate.onRecordingForciblyStopped()
                     }
                 }
+                
+                targetPosition = SIMD3<Float>(Float(projectedAnchorPos.x), Float(projectedAnchorPos.y), viewAnchorPos.z / viewAnchorPos.w);
             }
             
             if recordingStartTimestamp == nil {
@@ -222,6 +224,13 @@ class Scanner : NSObject, ARSessionDelegate
             if let result = (request as! VNGenerateObjectnessBasedSaliencyImageRequest).results?.first {
                 self.visualizer.lastObjectSaliency = result
                 
+                if (self.recording)
+                {
+                    if let writer = self.containerWriter {
+                        writer.storeFrame(frame, saliency: result.pixelBuffer, targetPosition: targetPosition!)
+                    }
+                }
+                
                 guard let salientObjects = result.salientObjects else {
                     self.visualizer.saliencyBestRect = nil
                     return
@@ -256,6 +265,14 @@ class Scanner : NSObject, ARSessionDelegate
         }
         
         //print("frame \(frame.timestamp) \(frame.worldMappingStatus) \(frame.camera.trackingState)")
+    }
+    
+    func onRecordingFailed() {
+        containerWriter = nil
+        stopRecord()
+        if let delegate = delegate {
+            delegate.onRecordingStartFailed()
+        }
     }
     
     func session(_ session: ARSession, didFailWithError error: any Error) {
