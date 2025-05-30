@@ -39,6 +39,7 @@ class Scanner : NSObject, ARSessionDelegate
     var invalidStateStart: TimeInterval? = nil
     var currentCenterPoint: CGPoint? = nil
     var barcodeDetectionInFlight = false
+    var containerWriter: ContainerWriter? = nil
     
     override init() {
         super.init()
@@ -100,6 +101,14 @@ class Scanner : NSObject, ARSessionDelegate
             cameraTracker.add(anchor: anchor)
             subjectAnchor = anchor
             visualizer.trackingAnchor = anchor
+            containerWriter = try? ContainerWriter(lastFrame: cameraTracker.currentFrame!)
+            if containerWriter == nil
+            {
+                if let delegate = delegate {
+                    delegate.onRecordingForciblyStopped()
+                }
+                stopRecord();
+            }
         } else {
             if let delegate = delegate {
                 delegate.onRecordingStartFailed()
@@ -117,6 +126,11 @@ class Scanner : NSObject, ARSessionDelegate
         recordingStartTimestamp = nil
         visualizer.isRecording = false
         cameraTracker.run(arConfig, options: [.resetTracking, .removeExistingAnchors, .resetSceneReconstruction, .stopTrackedRaycasts])
+        if let container = containerWriter {
+            Task {
+                await container.stopRecording()
+            }
+        }
     }
     
     func session(_ session: ARSession, didUpdate frame: ARFrame)
@@ -149,6 +163,9 @@ class Scanner : NSObject, ARSessionDelegate
         
         if (recording)
         {
+            if let writer = containerWriter {
+                writer.storeFrame(frame)
+            }
             if let anchor = subjectAnchor {
                 let viewMatrix = frame.camera.viewMatrix(for: .portrait);
                 let projectionMatrix = frame.camera.projectionMatrix(for: .portrait, viewportSize: CGSize(width: 512, height: 512), zNear: 0.01, zFar: 1000);
@@ -164,9 +181,11 @@ class Scanner : NSObject, ARSessionDelegate
                 }
             }
             
+            if recordingStartTimestamp == nil {
+                recordingStartTimestamp = frame.timestamp
+            }
             let recordingDuration = frame.timestamp - recordingStartTimestamp!;
-            visualizer.recordingPercentage = Float(min(recordingDuration / maxRecordDuration, 1.0))
-            print(recordingDuration)
+            visualizer.recordingPercentage = Float(min(recordingDuration / maxRecordDuration, 1.0)) 
             
             if (recordingDuration > maxRecordDuration)
             {
