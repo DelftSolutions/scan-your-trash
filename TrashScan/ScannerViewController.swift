@@ -11,9 +11,10 @@ import AVKit
 import CoreLocation
 import ARKit
 
-class ScannerViewController: UIViewController, ScannerDelegate {
+class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataViewControllerDelegate {
     @IBOutlet weak var renderView: MTKView!
     @IBOutlet weak var recordButton: UIButton!
+    @IBOutlet weak var activityIndicator: UIActivityIndicatorView!
     var scanner: Scanner!
     var heavyFeedbackGenerator: UIImpactFeedbackGenerator!
     var lightFeedbackGenerator: UIImpactFeedbackGenerator!
@@ -90,6 +91,10 @@ class ScannerViewController: UIViewController, ScannerDelegate {
         //Maybe shake button too?
         heavyFeedbackGenerator.impactOccurred()
     }
+    
+    func onRecordingProcessing() {
+        activityIndicator.startAnimating()
+    }
 
     override func viewDidDisappear(_ animated: Bool) {
         scanner!.stop();
@@ -101,6 +106,21 @@ class ScannerViewController: UIViewController, ScannerDelegate {
     
     func onRecordingForciblyStopped() {
         lightFeedbackGenerator.impactOccurred()
+    }
+    
+    func onRequestMetadata() {
+        
+        let nibContents = Bundle.main.loadNibNamed("RequestMetadataView", owner: self, options: nil)!
+        
+        let viewController = nibContents[0] as! RequestMetadataViewController
+        viewController.delegate = self
+        self.present(viewController, animated: true)
+        
+        activityIndicator.stopAnimating()
+    }
+    
+    func requestMetadataViewDidClose(_ viewController: RequestMetadataViewController) {
+        scanner.start()
     }
 }
 

@@ -44,16 +44,11 @@ typedef enum TextureIndices {
 //    Metal shaders matches the layout of uniform data set in C code
 typedef struct {
     // Camera Uniforms
-    matrix_float4x4 projectionMatrix;
-    matrix_float4x4 viewMatrix;
-    
-    // Lighting Properties
-    vector_float3 ambientLightColor;
-    vector_float3 directionalLightDirection;
-    vector_float3 directionalLightColor;
-    float materialShininess;
+    //matrix_float4x4 projectionMatrix;
+    //matrix_float4x4 viewMatrix;
     
     vector_float2 viewportSize;
+    vector_float2 cameraSize;
     vector_float3 anchorPosition;
     int hasAnchor;
     int isRecording;
@@ -61,12 +56,8 @@ typedef struct {
     vector_float2 rectMins;
     vector_float2 rectMaxs;
     float recordingPercentage;
+    
+    vector_float2 debugPoint;
 } SharedUniforms;
-
-// Structure shared between shader and C code to ensure the layout of instance uniform data accessed in
-//    Metal shaders matches the layout of uniform data set in C code
-typedef struct {
-    matrix_float4x4 modelMatrix;
-} InstanceUniforms;
 
 #endif /* ShaderTypes_h */

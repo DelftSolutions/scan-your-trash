@@ -30,19 +30,28 @@
                                     <action selector="onRecordButtonPressed:" destination="BYZ-38-t0r" eventType="primaryActionTriggered" id="62p-ph-sUL"/>
                                 </connections>
                             </button>
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="sDh-BN-sXg">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <color key="backgroundColor" red="0.60301224226804129" green="0.60301224226804129" blue="0.60301224226804129" alpha="0.40069621598639454" colorSpace="custom" customColorSpace="displayP3"/>
+                            </activityIndicatorView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
+                            <constraint firstItem="sDh-BN-sXg" firstAttribute="top" secondItem="8bC-Xf-vdC" secondAttribute="top" id="6Ql-gj-t4f"/>
+                            <constraint firstItem="sDh-BN-sXg" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="Bw0-VJ-le7"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="GqG-qP-qoj" secondAttribute="trailing" id="NTr-ap-bhm"/>
                             <constraint firstItem="GCM-zq-aYZ" firstAttribute="top" secondItem="GqG-qP-qoj" secondAttribute="bottom" constant="32" id="T7c-LV-MQi"/>
                             <constraint firstItem="GqG-qP-qoj" firstAttribute="top" secondItem="8bC-Xf-vdC" secondAttribute="top" id="YBu-bE-PvW"/>
+                            <constraint firstItem="sDh-BN-sXg" firstAttribute="trailing" secondItem="6Tk-OE-BBY" secondAttribute="trailing" id="kbp-M4-kSt"/>
+                            <constraint firstAttribute="bottom" secondItem="sDh-BN-sXg" secondAttribute="bottom" id="tC5-yw-865"/>
                             <constraint firstItem="GCM-zq-aYZ" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="uW8-8Q-1aV"/>
                             <constraint firstItem="GqG-qP-qoj" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="vyn-P2-8ID"/>
                             <constraint firstAttribute="bottomMargin" secondItem="GCM-zq-aYZ" secondAttribute="bottom" constant="32" id="xRa-pa-qhr"/>
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="activityIndicator" destination="sDh-BN-sXg" id="jxu-gX-PQU"/>
                         <outlet property="recordButton" destination="GCM-zq-aYZ" id="kaz-wY-Pmf"/>
                         <outlet property="renderView" destination="GqG-qP-qoj" id="E7f-Pl-uTK"/>
                     </connections>

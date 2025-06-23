@@ -22,23 +22,25 @@ class ContainerWriter : NSObject
     var tempRecorder: AVAssetWriter
     var tempColorInput: AVAssetWriterInput
     var tempColorConverter: AVAssetWriterInputPixelBufferAdaptor
-    var tempDepthInput: AVAssetWriterInput
-    var tempDepthConverter: AVAssetWriterInputPixelBufferAdaptor
+    var tempDepthInput: AVAssetWriterInput?
+    var tempDepthConverter: AVAssetWriterInputPixelBufferAdaptor?
     var tempSaliencyInput: AVAssetWriterInput
     var tempSaliencyConverter: AVAssetWriterInputPixelBufferAdaptor
     var tempPositionInput: AVAssetWriterInput
     var tempPositionConverter: AVAssetWriterInputMetadataAdaptor
     let tempPath = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("newrecording.mov")
     var delegate: ContainerWriterDelegate?
+    var depthEnabled = true
     var recordingStart: TimeInterval
     
     let serialQueue = DispatchQueue(label: "TempRequestMedia")
     var lastColorFrame: CVPixelBuffer? = nil
     var lastColorFrameTime: CMTime = .zero
     
-    init(lastFrame: ARFrame, saliency: CVPixelBuffer, location: CLLocationCoordinate2D?) throws
+    init(lastFrame: ARFrame, saliency: CVPixelBuffer, location: CLLocationCoordinate2D?, depthEnabled: Bool) throws
     {
         recordingStart = lastFrame.timestamp
+        self.depthEnabled = depthEnabled
         
         //TODO: encode using https://en.wikipedia.org/wiki/ISO_6709
         var locationJson = "null"
@@ -76,25 +78,26 @@ class ContainerWriter : NSObject
         ]
         tempColorConverter = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: tempColorInput, sourcePixelBufferAttributes: colorPixelBufferAttributes)
         
-        tempDepthInput = AVAssetWriterInput(mediaType: .video, outputSettings: [
-            AVVideoCodecKey: AVVideoCodecType.hevc,
-            AVVideoWidthKey: CVPixelBufferGetWidth(lastFrame.sceneDepth!.depthMap),
-            AVVideoHeightKey: CVPixelBufferGetHeight(lastFrame.sceneDepth!.depthMap),
-            AVVideoCompressionPropertiesKey: [
-                AVVideoMaxKeyFrameIntervalKey: 1,
-                AVVideoAverageBitRateKey: 1000000,
-                
-            ],
-        ])
-        tempDepthInput.expectsMediaDataInRealTime = true
-        let depthPixelBufferAttributes: [String: Any] = [
-            String(kCVPixelBufferIOSurfacePropertiesKey): [:],
-            String(kCVPixelBufferPixelFormatTypeKey): kCVPixelFormatType_24RGB,
-            String(kCVPixelBufferWidthKey): CVPixelBufferGetWidth(lastFrame.sceneDepth!.depthMap),
-            String(kCVPixelBufferHeightKey): CVPixelBufferGetHeight(lastFrame.sceneDepth!.depthMap)
-        ]
-        tempDepthConverter = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: tempDepthInput, sourcePixelBufferAttributes: depthPixelBufferAttributes)
-        
+        if depthEnabled {
+            tempDepthInput = AVAssetWriterInput(mediaType: .video, outputSettings: [
+                AVVideoCodecKey: AVVideoCodecType.hevc,
+                AVVideoWidthKey: CVPixelBufferGetWidth(lastFrame.sceneDepth!.depthMap),
+                AVVideoHeightKey: CVPixelBufferGetHeight(lastFrame.sceneDepth!.depthMap),
+                AVVideoCompressionPropertiesKey: [
+                    AVVideoMaxKeyFrameIntervalKey: 1,
+                    AVVideoAverageBitRateKey: 1000000,
+                    
+                ],
+            ])
+            tempDepthInput!.expectsMediaDataInRealTime = true
+            let depthPixelBufferAttributes: [String: Any] = [
+                String(kCVPixelBufferIOSurfacePropertiesKey): [:],
+                String(kCVPixelBufferPixelFormatTypeKey): kCVPixelFormatType_24RGB,
+                String(kCVPixelBufferWidthKey): CVPixelBufferGetWidth(lastFrame.sceneDepth!.depthMap),
+                String(kCVPixelBufferHeightKey): CVPixelBufferGetHeight(lastFrame.sceneDepth!.depthMap)
+            ]
+            tempDepthConverter = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: tempDepthInput!, sourcePixelBufferAttributes: depthPixelBufferAttributes)
+        }
         tempSaliencyInput = AVAssetWriterInput(mediaType: .video, outputSettings: [
             AVVideoCodecKey: AVVideoCodecType.hevc,
             AVVideoWidthKey: CVPixelBufferGetWidth(saliency),
@@ -139,12 +142,14 @@ class ContainerWriter : NSObject
         super.init()
         
         tempRecorder.add(tempColorInput)
-        tempRecorder.add(tempDepthInput)
+        if let depthInput = tempDepthInput {
+            tempRecorder.add(depthInput)
+        }
         tempRecorder.add(tempSaliencyInput)
         tempRecorder.add(tempPositionInput)
         
         if !tempRecorder.startWriting() {
-            print(tempRecorder.error)
+            print(tempRecorder.error!)
             throw tempRecorder.error!
         }
         
@@ -154,12 +159,12 @@ class ContainerWriter : NSObject
     func stopRecording() async
     {
         await tempRecorder.finishWriting()
-        
+        /*
         let rootViewController = UIApplication.shared.windows.first?.rootViewController
         
         let activityViewController = await UIActivityViewController(activityItems: [tempPath], applicationActivities: nil)
         
-        await rootViewController!.present(activityViewController, animated: true, completion: nil)
+        await rootViewController!.present(activityViewController, animated: true, completion: nil)*/
     }
     
     func storeFrame(_ frame: ARFrame, saliency: CVPixelBuffer, targetPosition: SIMD3<Float>)
@@ -190,23 +195,25 @@ class ContainerWriter : NSObject
                 print("Color converter not ready")
             }
             
-            if tempDepthInput.isReadyForMoreMediaData {
-                if tempDepthConverter.pixelBufferPool != nil {
-                    var depthPixelBuffer: CVPixelBuffer?
-                    if CVPixelBufferPoolCreatePixelBuffer(nil, tempDepthConverter.pixelBufferPool!, &depthPixelBuffer) == kCVReturnSuccess {
-                        let depthImage = CIImage(cvPixelBuffer: depth.depthMap)
-                        context.render(depthImage, to: depthPixelBuffer!)
-
-                        tempDepthConverter.append(depthPixelBuffer!, withPresentationTime: time)
+            if self.depthEnabled {
+                if tempDepthInput!.isReadyForMoreMediaData {
+                    if tempDepthConverter!.pixelBufferPool != nil {
+                        var depthPixelBuffer: CVPixelBuffer?
+                        if CVPixelBufferPoolCreatePixelBuffer(nil, tempDepthConverter!.pixelBufferPool!, &depthPixelBuffer) == kCVReturnSuccess {
+                            let depthImage = CIImage(cvPixelBuffer: depth.depthMap)
+                            context.render(depthImage, to: depthPixelBuffer!)
+                            
+                            tempDepthConverter!.append(depthPixelBuffer!, withPresentationTime: time)
+                        } else {
+                            print("Depth pixel buffer alloc failed")
+                        }
+                        
                     } else {
-                        print("Depth pixel buffer alloc failed")
+                        print("No depth pixel buffer pool")
                     }
-                
                 } else {
-                    print("No depth pixel buffer pool")
+                    print("Depth converter not ready")
                 }
-            } else {
-                print("Depth converter not ready")
             }
             if tempSaliencyInput.isReadyForMoreMediaData {
                 if tempSaliencyConverter.pixelBufferPool != nil {

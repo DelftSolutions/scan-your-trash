@@ -20,15 +20,19 @@ protocol ScannerDelegate : AnyObject
     
     func onRecordingStartFailed();
     func onRecordingForciblyStopped();
+    func onRecordingProcessing();
+    func onRequestMetadata()
 }
 
-class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate
+class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocationManagerDelegate
 {
     let maxRecordDuration: TimeInterval = 10
     
     let cameraTracker = ARSession()
     let arConfig = ARWorldTrackingConfiguration()
     let visualizer = ScannerVisualizer()
+    let locationManager = CLLocationManager()
+    let raycastInterval: TimeInterval = 0.1
     var recording = false;
     var subjectAnchor: ARAnchor? = nil
     var delegate: ScannerDelegate? = nil
@@ -40,6 +44,7 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate
     var currentCenterPoint: CGPoint? = nil
     var barcodeDetectionInFlight = false
     var containerWriter: ContainerWriter? = nil
+    var lastRaycast: TimeInterval? = nil
     
     override init() {
         super.init()
@@ -53,22 +58,38 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate
             }
             arConfig.videoHDRAllowed = true
         }
-        arConfig.frameSemantics.insert(.sceneDepth)
+        if ARConfiguration.supportsFrameSemantics(.sceneDepth)
+        {
+            arConfig.frameSemantics.insert(.sceneDepth)
+        }
         arConfig.isAutoFocusEnabled = true
         arConfig.worldAlignment = .gravityAndHeading
-        arConfig.sceneReconstruction = .mesh
+        if ARWorldTrackingConfiguration.supportsSceneReconstruction(.mesh)
+        {
+            arConfig.sceneReconstruction = .mesh
+        } else {
+            if ARWorldTrackingConfiguration.supportsSceneReconstruction(.mesh)
+            {
+                
+            }
+        }
         arConfig.planeDetection = [.horizontal, .vertical]
         
         cameraTracker.delegate = self
+        locationManager.delegate = self
     }
     
     func start() {
+        lastRaycast = nil
+        
+        locationManager.startUpdatingLocation()
         cameraTracker.run(arConfig, options: [.resetTracking, .removeExistingAnchors, .resetSceneReconstruction, .stopTrackedRaycasts])
     }
     
     func stop()
     {
         cameraTracker.pause()
+        locationManager.stopUpdatingLocation()
     }
     
     func startRecord()
@@ -82,39 +103,18 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate
         
     func startRecordingAt(screenPos: CGPoint)
     {
-        let cameraOrigin = cameraTracker.currentFrame!.camera.transform * SIMD4<Float>(0, 0, 0, 1)
-        
-        let directionCoord = SIMD4<Float>(Float(screenPos.x), Float(screenPos.y), Float(-1 + sqrt(screenPos.x * screenPos.x + screenPos.y * screenPos.y)), 1.0)
-        let forwardPos = cameraTracker.currentFrame!.camera.transform * directionCoord;
-        let direction = forwardPos - cameraOrigin
-        
-        let query = ARRaycastQuery(origin: SIMD3<Float>(cameraOrigin.x, cameraOrigin.y, cameraOrigin.z), direction: SIMD3<Float>(direction.x, direction.y, direction.z), allowing: .estimatedPlane, alignment: .any)
-        
-        let hits = cameraTracker.raycast(query)
-        
-        if let target = hits.first {
-            recording = true
-            visualizer.isRecording = true
-            recordingStartTimestamp = cameraTracker.currentFrame!.timestamp
-            
-            let anchor = ARAnchor(transform: target.worldTransform)
-            cameraTracker.add(anchor: anchor)
-            subjectAnchor = anchor
-            visualizer.trackingAnchor = anchor
-            containerWriter = try? ContainerWriter(lastFrame: cameraTracker.currentFrame!, saliency: visualizer.lastObjectSaliency!.pixelBuffer, location: CLLocationManager().location?.coordinate)
-            if containerWriter == nil
-            {
-                if let delegate = delegate {
-                    delegate.onRecordingForciblyStopped()
-                }
-                stopRecord();
-            }
-            containerWriter!.delegate = self
-        } else {
+        containerWriter = try? ContainerWriter(lastFrame: cameraTracker.currentFrame!, saliency: visualizer.lastObjectSaliency!.pixelBuffer, location: locationManager.location?.coordinate, depthEnabled: arConfig.frameSemantics.contains(.sceneDepth))
+        if containerWriter == nil
+        {
             if let delegate = delegate {
-                delegate.onRecordingStartFailed()
+                delegate.onRecordingForciblyStopped()
             }
+            stopRecord();
         }
+        containerWriter!.delegate = self
+        recording = true
+        visualizer.isRecording = true
+        recordingStartTimestamp = cameraTracker.currentFrame!.timestamp
     }
     
     func stopRecord()
@@ -122,17 +122,37 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate
         recording = false
         subjectAnchor = nil
         currentCenterPoint = nil
-        visualizer.trackingAnchor = nil
+        visualizer.trackingPosition = nil
         visualizer.lastObjectSaliency = nil
         recordingStartTimestamp = nil
         visualizer.isRecording = false
         cameraTracker.run(arConfig, options: [.resetTracking, .removeExistingAnchors, .resetSceneReconstruction, .stopTrackedRaycasts])
         if let container = containerWriter {
-            Task {
+            if let delegate = delegate {
+                delegate.onRecordingProcessing()
+            }
+            Task { @MainActor in
                 await container.stopRecording()
+                if let delegate = delegate {
+                    delegate.onRequestMetadata()
+                    cameraTracker.pause()
+                }
             }
         }
     }
+    
+    static func cameraPosition(from worldPos: SIMD4<Float>, in camera: ARCamera) -> CGPoint
+    {
+        let viewMatrix = camera.viewMatrix(for: .portrait);
+        let projectionMatrix = camera.projectionMatrix(for: .portrait, viewportSize: CGSize(width: camera.imageResolution.height, height: camera.imageResolution.width), zNear: 0.01, zFar: 1000.0)
+        let viewAnchorPos = matrix_multiply(viewMatrix, worldPos)
+        let unprojectedAnchorPos = matrix_multiply(projectionMatrix, viewAnchorPos);
+        let projectedAnchorPos = CGPoint(x: Double(unprojectedAnchorPos.x / unprojectedAnchorPos.w), y: Double(unprojectedAnchorPos.y / unprojectedAnchorPos.w))
+
+        return CGPoint(x: projectedAnchorPos.x / 2.0 + 0.5, y: projectedAnchorPos.y / 2.0 + 0.5)
+    }
+    
+    
     
     func session(_ session: ARSession, didUpdate frame: ARFrame)
     {
@@ -166,6 +186,7 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate
         if (recording)
         {
             if let anchor = subjectAnchor {
+                
                 let viewMatrix = frame.camera.viewMatrix(for: .portrait);
                 let projectionMatrix = frame.camera.projectionMatrix(for: .portrait, viewportSize: CGSize(width: 512, height: 512), zNear: 0.01, zFar: 1000);
                 let viewAnchorPos = matrix_multiply(viewMatrix, matrix_multiply(anchor.transform, SIMD4<Float>(0, 0, 0, 1)))
@@ -199,6 +220,34 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate
             }
         } else {
             visualizer.recordingPercentage = 0
+            
+            // Do raycast for target acquisition
+            if lastRaycast == nil || frame.timestamp - lastRaycast! > raycastInterval
+            {
+                let centerPoint = CGPoint(x: 0, y: 0)
+                lastRaycast = frame.timestamp
+                
+                let cameraOrigin = frame.camera.transform * SIMD4<Float>(0, 0, 0, 1)
+                
+                let directionCoord = SIMD4<Float>(Float(centerPoint.x), Float(centerPoint.y), Float(-1 + sqrt(centerPoint.x * centerPoint.x + centerPoint.y * centerPoint.y)), 1.0)
+                let forwardPos = frame.camera.transform * directionCoord;
+                let direction = forwardPos - cameraOrigin
+                
+                let query = ARRaycastQuery(origin: SIMD3<Float>(cameraOrigin.x, cameraOrigin.y, cameraOrigin.z), direction: SIMD3<Float>(direction.x, direction.y, direction.z), allowing: .estimatedPlane, alignment: .any)
+                
+                let hits = cameraTracker.raycast(query)
+                if let target = hits.first {
+                    if let prevAnchor = subjectAnchor {
+                        cameraTracker.remove(anchor: prevAnchor)
+                    }
+                    let anchor = ARAnchor(transform: target.worldTransform)
+                    cameraTracker.add(anchor: anchor)
+                    subjectAnchor = anchor
+                    let trackingPosition = matrix_multiply(anchor.transform, SIMD4<Float>(0, 0, 0, 1))
+
+                    visualizer.trackingPosition = trackingPosition
+                }
+            }
         }
         
         if (trackingStartTimestamp == nil)
@@ -237,24 +286,57 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate
                 }
                 
                 var bestRect: CGRect? = nil
-                var bestDistance = 10000.0;
-                self.currentCenterPoint = nil
+                var bestCost: Float = 10000.0;
+                var desiredIncludedCoord = CGPoint(x: 0.5, y: 0.5)
+                if (self.recording)
+                {
+                    if let subjectAnchor = self.subjectAnchor {
+                        let subjectWorldPos = matrix_multiply(subjectAnchor.transform, SIMD4<Float>(0, 0, 0, 1))
+                        desiredIncludedCoord = Scanner.cameraPosition(from: subjectWorldPos, in: frame.camera)
+                    }
+                }
+
+                let rotatedCoord = CGPoint(x: desiredIncludedCoord.y, y: 1 - desiredIncludedCoord.x)
                 salientObjects.forEach {
-                    let imageSpaceCenter = CGPoint(x: ($0.bottomLeft.x + $0.bottomRight.x) / 2, y: ($0.topLeft.y + $0.bottomLeft.y) / 2)
-                    let cameraSpaceCenter = CGPoint(x: imageSpaceCenter.x * 2 - 1.0, y: imageSpaceCenter.y * 2 - 1.0)
+                    print($0)
+                    //if $0.confidence < 0.2 { return }
                     
-                    let centerDistance = sqrt(cameraSpaceCenter.x * cameraSpaceCenter.x + cameraSpaceCenter.y * cameraSpaceCenter.y) / Double($0.confidence)
+                    if $0.bottomLeft.x > rotatedCoord.x {
+                        print("discard bottomLeftX \($0.bottomLeft.x) > \(rotatedCoord.x)")
+                    } else if $0.bottomLeft.y > rotatedCoord.y {
+                        print("discard bottomLeftY")
+                    }
                     
-                    if (centerDistance < bestDistance)
+                    if $0.bottomLeft.x > rotatedCoord.x || $0.bottomLeft.y > rotatedCoord.y || $0.topRight.x < rotatedCoord.x || $0.topRight.y < rotatedCoord.y {
+                        return
+                    }
+                    
+                    //let imageSpaceCenter = CGPoint(x: ($0.bottomLeft.x + $0.bottomRight.x) / 2, y: ($0.topLeft.y + $0.bottomLeft.y) / 2)
+                    //let cameraSpaceCenter = CGPoint(x: imageSpaceCenter.x * 2 - 1.0, y: imageSpaceCenter.y * 2 - 1.0)
+                    
+                    //let centerDistance = Float(cameraSpaceCenter.x * cameraSpaceCenter.x + cameraSpaceCenter.y * cameraSpaceCenter.y)
+                    
+                    //var focusOffset = CGPoint(x: 0, y: 0)
+                    //if let currentCenterPoint = self.currentCenterPoint {
+                    //    focusOffset.x = currentCenterPoint.x - imageSpaceCenter.x
+                    //    focusOffset.y = currentCenterPoint.y - imageSpaceCenter.y
+                    //}
+                    //let focusDistance: Float = Float(focusOffset.x * focusOffset.x + focusOffset.y * focusOffset.y)
+                    
+                    //let cost: Float = 1.0 * centerDistance + 10.0 * focusDistance + 1.0 * Float(1.0 - $0.confidence)
+                    let cost: Float = Float(1.0 - $0.confidence)
+                    
+                    if (cost < bestCost)
                     {
                         bestRect = $0.boundingBox
-                        bestDistance = centerDistance
+                        bestCost = cost
                     }
                 }
                 
                 self.visualizer.saliencyBestRect = bestRect
                 if let rect = bestRect {
-                    self.currentCenterPoint = CGPoint(x: (rect.minX + rect.maxX) / 2, y: (rect.minY + rect.maxY) / 2)
+                    self.currentCenterPoint = CGPoint(x: (rect.minY + rect.maxY) / 2, y: 1 - (rect.minX + rect.maxX) / 2)
+                    self.visualizer.debugPoint = self.currentCenterPoint!
                 }
             }
         }

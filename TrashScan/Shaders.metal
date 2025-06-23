@@ -22,18 +22,43 @@ typedef struct {
 typedef struct {
     float4 position [[position]];
     float2 texCoord;
+    float2 cameraCoord;
 } ImageColorInOut;
 
 
 // Captured image vertex function
-vertex ImageColorInOut capturedImageVertexTransform(ImageVertex in [[stage_in]]) {
+vertex ImageColorInOut capturedImageVertexTransform(ImageVertex in [[stage_in]], constant SharedUniforms &sharedUniforms [[ buffer(kBufferIndexSharedUniforms) ]]) {
     ImageColorInOut out;
     
     // Pass through the image vertex's position
     out.position = float4(in.position, 0.0, 1.0);
     
     // Pass through the texture coordinate
-    out.texCoord = in.texCoord;
+    out.texCoord = in.texCoord * 1.2 - 0.1;
+    
+    float screenAspect = sharedUniforms.viewportSize.x / sharedUniforms.viewportSize.y;
+    float cameraAspect = sharedUniforms.cameraSize.x / sharedUniforms.cameraSize.y;
+    
+    bool fit = false;
+    
+    float ratio = screenAspect / cameraAspect;
+    float2 centered = in.texCoord * 2 - 1;
+    
+    if (ratio > 1)
+    {
+        out.cameraCoord.x = centered.x / ratio;
+        out.cameraCoord.y = centered.y;
+        if (!fit) {
+            out.cameraCoord *= ratio;
+        }
+    } else {
+        out.cameraCoord.x = centered.x;
+        out.cameraCoord.y = centered.y * ratio;
+        if (!fit) {
+            out.cameraCoord /= ratio;
+        }
+    }
+    out.cameraCoord = (out.cameraCoord + 1) / 2;
     
     return out;
 }
@@ -57,14 +82,14 @@ fragment float4 capturedImageFragmentShader(ImageColorInOut in [[stage_in]],
     );
     
     // Sample Y and CbCr textures to get the YCbCr color at the given texture coordinate
-    float4 ycbcr = float4(capturedImageTextureY.sample(colorSampler, in.texCoord).r,
-                          capturedImageTextureCbCr.sample(colorSampler, in.texCoord).rg, 1.0);
+    float4 ycbcr = float4(capturedImageTextureY.sample(colorSampler, in.cameraCoord).r,
+                          capturedImageTextureCbCr.sample(colorSampler, in.cameraCoord).rg, 1.0);
     
     
     float vignetteScale = 4000;
     float clearTreshold = 0.6;
-    float4 vignetteColor = float4(0.1, 0.1, 0.1, 1.0);
-    float dist = clamp(length(((in.texCoord * 2 - 1) + sharedUniforms.anchorPosition.yx) / sharedUniforms.viewportSize) * vignetteScale * sharedUniforms.anchorPosition.z, 0.0f, 1.0f);
+    float4 vignetteColor = sharedUniforms.isRecording == 1 ? float4(0.1, 0.1, 0.1, 1.0) : float4(0.5, 0.5, 0.5, 1.0);
+    float dist = clamp(length(((in.cameraCoord * 2 - 1) + sharedUniforms.anchorPosition.yx) / sharedUniforms.viewportSize) * vignetteScale * sharedUniforms.anchorPosition.z, 0.0f, 1.0f);
     
     float vignette = 0;
     if (sharedUniforms.anchorPosition.z > 0)
@@ -74,19 +99,19 @@ fragment float4 capturedImageFragmentShader(ImageColorInOut in [[stage_in]],
     
     float4 result = ycbcrToRGBTransform * ycbcr;
     
-    if (sharedUniforms.hasRect == 1 && sharedUniforms.isRecording == 0)
+    if (sharedUniforms.hasRect == 1)
     {
         if (is_null_texture(capturedSaliency))
             return ycbcrToRGBTransform * ycbcr;
         
         float2 sampleOffset = 0.01 * min(sharedUniforms.viewportSize.x, sharedUniforms.viewportSize.y) / sharedUniforms.viewportSize;
-        if (in.texCoord.x >= sharedUniforms.rectMins.x && in.texCoord.x <= sharedUniforms.rectMaxs.x)
+        if (in.cameraCoord.x >= sharedUniforms.rectMins.x && in.cameraCoord.x <= sharedUniforms.rectMaxs.x)
         {
-            if (in.texCoord.y >= sharedUniforms.rectMins.y && in.texCoord.y <= sharedUniforms.rectMaxs.y)
+            if (in.cameraCoord.y >= sharedUniforms.rectMins.y && in.cameraCoord.y <= sharedUniforms.rectMaxs.y)
             {
-                float saliencyMid = capturedSaliency.sample(colorSampler, in.texCoord).x;
-                float saliencyTop = capturedSaliency.sample(colorSampler, in.texCoord - float2(0, sampleOffset.y)).x;
-                float saliencyLeft = capturedSaliency.sample(colorSampler, in.texCoord - float2(sampleOffset.x, 0)).x;
+                float saliencyMid = capturedSaliency.sample(colorSampler, in.cameraCoord).x;
+                float saliencyTop = capturedSaliency.sample(colorSampler, in.cameraCoord - float2(0, sampleOffset.y)).x;
+                float saliencyLeft = capturedSaliency.sample(colorSampler, in.cameraCoord - float2(sampleOffset.x, 0)).x;
                 
                 float delta = clamp(abs(saliencyMid - saliencyTop) + abs(saliencyMid - saliencyLeft), 0.0, 1.0);
                 if (delta < 0.1) {
@@ -103,15 +128,26 @@ fragment float4 capturedImageFragmentShader(ImageColorInOut in [[stage_in]],
     
     float recordingSize = 0.4;
     float2 recordArea = recordingSize * min(sharedUniforms.viewportSize.x, sharedUniforms.viewportSize.y) / sharedUniforms.viewportSize.yx / 2;
-    float2 squareCoord = 1 - abs(in.texCoord * 2 - 1);
-    if (sharedUniforms.isRecording == 1 && (squareCoord.x < recordArea.x || squareCoord.y < recordArea.y))
+    float2 squareTexCoord = 1 - abs(in.texCoord * 2 - 1);
+    //float2 squareCameraCoord = 1 - abs(in.cameraCoord * 2 - 1);
+    if (sharedUniforms.isRecording == 1 && (squareTexCoord.x < recordArea.x || squareTexCoord.y < recordArea.y))
     {
-        float edgeDist = 1 - min(squareCoord.x / recordArea.x, squareCoord.y / recordArea.y);
+        float edgeDist = 1 - min(squareTexCoord.x / recordArea.x, squareTexCoord.y / recordArea.y);
         float recordingIntensity = 1 - pow(sharedUniforms.recordingPercentage, 8);
         float intensity = edgeDist * recordingIntensity;
         
         result = intensity * result * float4(1, 0.4, 0.4, 1) + (1 - intensity) * result;
     }
+    
+    if (sharedUniforms.debugPoint.x > -0.5)
+    {
+        if (length(in.cameraCoord - sharedUniforms.debugPoint) < 0.05)
+        {
+            result = float4(1.0, 0, 0, 1);
+        }
+    }
+    
+    result.r = capturedSaliency.sample(colorSampler, in.cameraCoord).x;
     
     return result;
 }

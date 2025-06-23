@@ -18,7 +18,6 @@ let kMaxAnchorInstanceCount: Int = 64
 
 // The 16 byte aligned size of our uniform structures
 let kAlignedSharedUniformsSize: Int = (MemoryLayout<SharedUniforms>.size & ~0xFF) + 0x100
-let kAlignedInstanceUniformsSize: Int = ((MemoryLayout<InstanceUniforms>.size * kMaxAnchorInstanceCount) & ~0xFF) + 0x100
 
 // Vertex data for an image plane
 let kImagePlaneVertexData: [Float] = [
@@ -75,12 +74,16 @@ class ScannerVisualizer : NSObject, MTKViewDelegate {
     var capturedImageDepthState: MTLDepthStencilState!
     var capturedImageTextureY: CVMetalTexture?
     var capturedImageTextureCbCr: CVMetalTexture?
-    var trackingAnchor: ARAnchor? = nil
+    var trackingPosition: SIMD4<Float>? = nil
+    var trackingDisplayPosition: SIMD4<Float>? = nil
+    let trackingStiffness = Float(0.2)
     var lastObjectSaliency: VNSaliencyImageObservation? = nil
     var isRecording: Bool = false
     var saliencyBestRect: CGRect? = nil
     var salienceSmoothRect: CGRect! = nil
     var recordingPercentage: Float = 0.0
+    
+    var debugPoint: CGPoint? = nil
     
     // Captured image texture cache
     var capturedImageTextureCache: CVMetalTextureCache!
@@ -267,39 +270,29 @@ class ScannerVisualizer : NSObject, MTKViewDelegate {
         
         let uniforms = sharedUniformBufferAddress.assumingMemoryBound(to: SharedUniforms.self)
         
-        uniforms.pointee.viewMatrix = frame.camera.viewMatrix(for: .portrait)
-        uniforms.pointee.projectionMatrix = frame.camera.projectionMatrix(for: .portrait, viewportSize: viewportSize, zNear: 0.001, zFar: 1000)
-
-        // Set up lighting for the scene using the ambient intensity if provided
-        var ambientIntensity: Float = 1.0
-        
-        if let lightEstimate = frame.lightEstimate {
-            ambientIntensity = Float(lightEstimate.ambientIntensity) / 1000.0
-        }
-        
-        let ambientLightColor: vector_float3 = vector3(0.5, 0.5, 0.5)
-        uniforms.pointee.ambientLightColor = ambientLightColor * ambientIntensity
-        
-        var directionalLightDirection : vector_float3 = vector3(0.0, 0.0, -1.0)
-        directionalLightDirection = simd_normalize(directionalLightDirection)
-        uniforms.pointee.directionalLightDirection = directionalLightDirection
-        
-        let directionalLightColor: vector_float3 = vector3(0.6, 0.6, 0.6)
-        uniforms.pointee.directionalLightColor = directionalLightColor * ambientIntensity
-        
-        uniforms.pointee.materialShininess = 30
+        let viewMatrix = frame.camera.viewMatrix(for: .portrait)
+        let projectionMatrix = frame.camera.projectionMatrix(for: .portrait, viewportSize: viewportSize, zNear: 0.001, zFar: 1000)
         
         uniforms.pointee.viewportSize = vector2(Float(viewportSize.width), Float(viewportSize.height))
+        uniforms.pointee.cameraSize = vector2(Float(frame.camera.imageResolution.height), Float(frame.camera.imageResolution.width))
+        
         uniforms.pointee.isRecording = isRecording ? 1 : 0
-        if let trackingAnchor = trackingAnchor {
+        if let worldPosition = trackingPosition {
+            if trackingDisplayPosition == nil {
+                trackingDisplayPosition = worldPosition
+            } else {
+                trackingDisplayPosition = worldPosition * trackingStiffness + trackingDisplayPosition! * (1.0 - trackingStiffness)
+            }
+            
             uniforms.pointee.hasAnchor = 1;
-            let unprojectedScreenCoord = matrix_multiply(uniforms.pointee.viewMatrix, matrix_multiply(trackingAnchor.transform, SIMD4<Float>(0, 0, 0, 1)))
-            let projectedScreencoord = matrix_multiply(uniforms.pointee.projectionMatrix, unprojectedScreenCoord)
+            let unprojectedScreenCoord = matrix_multiply(viewMatrix, trackingDisplayPosition!)
+            let projectedScreencoord = matrix_multiply(projectionMatrix, unprojectedScreenCoord)
             let screenCoord = vector3(projectedScreencoord.x / projectedScreencoord.w, projectedScreencoord.y / projectedScreencoord.w, projectedScreencoord.z)
             uniforms.pointee.anchorPosition = screenCoord
         } else {
             uniforms.pointee.hasAnchor = 0;
             uniforms.pointee.anchorPosition = vector3(0.0, 0.0, 0.0);
+            trackingDisplayPosition = nil
         }
         
         if let rect = saliencyBestRect {
@@ -324,6 +317,12 @@ class ScannerVisualizer : NSObject, MTKViewDelegate {
         }
         
         uniforms.pointee.recordingPercentage = recordingPercentage
+        
+        if let debugPoint = debugPoint {
+            uniforms.pointee.debugPoint = vector2(Float(1.0 - debugPoint.y), Float(1.0 - debugPoint.x))
+        } else {
+            uniforms.pointee.debugPoint = vector2(-1, -1);
+        }
     }
     
     func updateCapturedImageTextures(frame: ARFrame) {
@@ -360,9 +359,9 @@ class ScannerVisualizer : NSObject, MTKViewDelegate {
         for index in 0...3 {
             let textureCoordIndex = 4 * index + 2
             let textureCoord = CGPoint(x: CGFloat(kImagePlaneVertexData[textureCoordIndex]), y: CGFloat(kImagePlaneVertexData[textureCoordIndex + 1]))
-            let transformedCoord = textureCoord.applying(displayToCameraTransform)
-            vertexData[textureCoordIndex] = Float(transformedCoord.x)
-            vertexData[textureCoordIndex + 1] = Float(transformedCoord.y)
+            //let transformedCoord = textureCoord.applying(displayToCameraTransform)
+            vertexData[textureCoordIndex] = Float(textureCoord.y)
+            vertexData[textureCoordIndex + 1] = Float(1.0 - textureCoord.x)
         }
     }
     
@@ -395,6 +394,7 @@ class ScannerVisualizer : NSObject, MTKViewDelegate {
         }
 
         renderEncoder.setFragmentBuffer(sharedUniformBuffer, offset: sharedUniformBufferOffset, index: Int(kBufferIndexSharedUniforms.rawValue))
+        renderEncoder.setVertexBuffer(sharedUniformBuffer, offset: sharedUniformBufferOffset, index: Int(kBufferIndexSharedUniforms.rawValue))
         
         // Draw each submesh of our mesh
         renderEncoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
