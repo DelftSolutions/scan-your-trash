@@ -11,7 +11,7 @@ import AVKit
 import CoreLocation
 import ARKit
 
-class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataViewControllerDelegate {
+class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataViewControllerDelegate, PreviewSubmissionViewControllerDelegate {
     @IBOutlet weak var renderView: MTKView!
     @IBOutlet weak var recordButton: UIButton!
     @IBOutlet weak var activityIndicator: UIActivityIndicatorView!
@@ -121,6 +121,30 @@ class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataV
     
     func requestMetadataViewDidClose(_ viewController: RequestMetadataViewController) {
         scanner.start()
+    }
+    
+    func requestMetadataViewDidComplete(_ viewController: RequestMetadataViewController, plasticType: String, image: UIImage?) {
+        scanner.setMetadata(recycleType: plasticType, recycleLogo: image)
+        
+        let nibContents = Bundle.main.loadNibNamed("PreviewSubmissionView", owner: self, options: nil)!
+        
+        let newViewController = nibContents[0] as! PreviewSubmisisonViewController
+        newViewController.delegate = self
+        if let url = scanner.previewUrl {
+            newViewController.setVideo(url: url)
+        }
+        viewController.dismiss(animated: true) {
+            self.present(newViewController, animated: true)
+        }
+
+    }
+    
+    func requestMetadataViewDidClose(_ viewController: PreviewSubmisisonViewController) {
+        
+    }
+    
+    func requestMetadataViewDidComplete(_ viewController: PreviewSubmisisonViewController) {
+        
     }
 }
 

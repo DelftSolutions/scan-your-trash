@@ -32,10 +32,14 @@ class ContainerWriter : NSObject
     var delegate: ContainerWriterDelegate?
     var depthEnabled = true
     var recordingStart: TimeInterval
+    var previewURL: URL?
     
     let serialQueue = DispatchQueue(label: "TempRequestMedia")
     var lastColorFrame: CVPixelBuffer? = nil
     var lastColorFrameTime: CMTime = .zero
+    
+    var recycleLogo: UIImage?
+    var recycleType: String?
     
     init(lastFrame: ARFrame, saliency: CVPixelBuffer, location: CLLocationCoordinate2D?, depthEnabled: Bool) throws
     {
@@ -68,6 +72,7 @@ class ContainerWriter : NSObject
             AVVideoHeightKey: 2160,
         ])
         tempColorInput.expectsMediaDataInRealTime = true
+        tempColorInput.transform = CGAffineTransform(rotationAngle: CGFloat.pi / 2)
         
         let colorPixelBufferAttributes: [String: Any] = [
             String(kCVPixelBufferIOSurfacePropertiesKey): [:],
@@ -90,6 +95,7 @@ class ContainerWriter : NSObject
                 ],
             ])
             tempDepthInput!.expectsMediaDataInRealTime = true
+            tempDepthInput!.transform = CGAffineTransform(rotationAngle: CGFloat.pi / 2)
             let depthPixelBufferAttributes: [String: Any] = [
                 String(kCVPixelBufferIOSurfacePropertiesKey): [:],
                 String(kCVPixelBufferPixelFormatTypeKey): kCVPixelFormatType_24RGB,
@@ -109,6 +115,7 @@ class ContainerWriter : NSObject
             ],
         ])
         tempSaliencyInput.expectsMediaDataInRealTime = true
+        tempSaliencyInput.transform = CGAffineTransform(rotationAngle: CGFloat.pi / 2)
         let saliencyPixelBufferAttributes: [String: Any] = [
             String(kCVPixelBufferIOSurfacePropertiesKey): [:],
             String(kCVPixelBufferPixelFormatTypeKey): kCVPixelFormatType_24RGB,
@@ -159,12 +166,7 @@ class ContainerWriter : NSObject
     func stopRecording() async
     {
         await tempRecorder.finishWriting()
-        /*
-        let rootViewController = UIApplication.shared.windows.first?.rootViewController
-        
-        let activityViewController = await UIActivityViewController(activityItems: [tempPath], applicationActivities: nil)
-        
-        await rootViewController!.present(activityViewController, animated: true, completion: nil)*/
+        previewURL = tempRecorder.outputURL
     }
     
     func storeFrame(_ frame: ARFrame, saliency: CVPixelBuffer, targetPosition: SIMD3<Float>)
@@ -178,10 +180,6 @@ class ContainerWriter : NSObject
                     delegate.onRecordingFailed()
                 }
                 return;
-            }
-            guard let depth = frame.sceneDepth else {
-                print("nodepth")
-                return
             }
             
             let time = CMTime(seconds: Double(frame.timestamp - recordingStart), preferredTimescale: 600)
@@ -200,7 +198,7 @@ class ContainerWriter : NSObject
                     if tempDepthConverter!.pixelBufferPool != nil {
                         var depthPixelBuffer: CVPixelBuffer?
                         if CVPixelBufferPoolCreatePixelBuffer(nil, tempDepthConverter!.pixelBufferPool!, &depthPixelBuffer) == kCVReturnSuccess {
-                            let depthImage = CIImage(cvPixelBuffer: depth.depthMap)
+                            let depthImage = CIImage(cvPixelBuffer: frame.sceneDepth!.depthMap)
                             context.render(depthImage, to: depthPixelBuffer!)
                             
                             tempDepthConverter!.append(depthPixelBuffer!, withPresentationTime: time)
@@ -252,5 +250,11 @@ class ContainerWriter : NSObject
             }
             
         }
+    }
+    
+    func setMetadata(recycleType: String, recycleLogo: UIImage?)
+    {
+        self.recycleLogo = recycleLogo
+        self.recycleType = recycleType
     }
 }

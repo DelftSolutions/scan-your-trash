@@ -130,7 +130,7 @@ fragment float4 capturedImageFragmentShader(ImageColorInOut in [[stage_in]],
     float2 recordArea = recordingSize * min(sharedUniforms.viewportSize.x, sharedUniforms.viewportSize.y) / sharedUniforms.viewportSize.yx / 2;
     float2 squareTexCoord = 1 - abs(in.texCoord * 2 - 1);
     //float2 squareCameraCoord = 1 - abs(in.cameraCoord * 2 - 1);
-    if (sharedUniforms.isRecording == 1 && (squareTexCoord.x < recordArea.x || squareTexCoord.y < recordArea.y))
+    if (false && sharedUniforms.isRecording == 1 && (squareTexCoord.x < recordArea.x || squareTexCoord.y < recordArea.y))
     {
         float edgeDist = 1 - min(squareTexCoord.x / recordArea.x, squareTexCoord.y / recordArea.y);
         float recordingIntensity = 1 - pow(sharedUniforms.recordingPercentage, 8);
@@ -139,7 +139,7 @@ fragment float4 capturedImageFragmentShader(ImageColorInOut in [[stage_in]],
         result = intensity * result * float4(1, 0.4, 0.4, 1) + (1 - intensity) * result;
     }
     
-    if (sharedUniforms.debugPoint.x > -0.5)
+    if (false && sharedUniforms.debugPoint.x > -0.5)
     {
         if (length(in.cameraCoord - sharedUniforms.debugPoint) < 0.05)
         {
@@ -147,7 +147,7 @@ fragment float4 capturedImageFragmentShader(ImageColorInOut in [[stage_in]],
         }
     }
     
-    result.r = capturedSaliency.sample(colorSampler, in.cameraCoord).x;
+    //result.r = capturedSaliency.sample(colorSampler, in.cameraCoord).x;
     
     return result;
 }

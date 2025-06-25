@@ -45,6 +45,7 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
     var barcodeDetectionInFlight = false
     var containerWriter: ContainerWriter? = nil
     var lastRaycast: TimeInterval? = nil
+    var previewUrl: URL?
     
     override init() {
         super.init()
@@ -133,9 +134,10 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
             }
             Task { @MainActor in
                 await container.stopRecording()
+                previewUrl = container.previewURL
                 if let delegate = delegate {
-                    delegate.onRequestMetadata()
                     cameraTracker.pause()
+                    delegate.onRequestMetadata()
                 }
             }
         }
@@ -360,5 +362,12 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
     func session(_ session: ARSession, didFailWithError error: any Error) {
         print(error)
         start()
+    }
+    
+    func setMetadata(recycleType: String, recycleLogo: UIImage?)
+    {
+        if let containerWriter = containerWriter {
+            containerWriter.setMetadata(recycleType: recycleType, recycleLogo: recycleLogo)
+        }
     }
 }

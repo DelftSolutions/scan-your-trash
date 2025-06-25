@@ -91,6 +91,7 @@
 				50171BEF2DDBD69E0088D899 /* TrashScan */,
 				50171C062DDBD69F0088D899 /* TrashScanTests */,
 				50171C102DDBD69F0088D899 /* TrashScanUITests */,
+				50D27E942E0C290A000D0731 /* Frameworks */,
 				50171BEE2DDBD69E0088D899 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -103,6 +104,13 @@
 				50171C0D2DDBD69F0088D899 /* TrashScanUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		50D27E942E0C290A000D0731 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */

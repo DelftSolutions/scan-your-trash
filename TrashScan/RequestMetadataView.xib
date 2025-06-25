@@ -16,26 +16,26 @@
                 <rect key="frame" x="0.0" y="0.0" width="393" height="783"/>
                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                 <subviews>
-                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Please locate the recycling logo on the scanned item." lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kDv-Jo-jLR">
-                        <rect key="frame" x="16" y="59" width="361" height="40.666666666666657"/>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Please locate the recycling logo on the scanned item. And take a picture of it" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kDv-Jo-jLR">
+                        <rect key="frame" x="16" y="107" width="361" height="40.666666666666657"/>
                         <fontDescription key="fontDescription" type="system" pointSize="17"/>
                         <nil key="textColor"/>
                         <nil key="highlightedColor"/>
                     </label>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Fkf-qr-01W">
-                        <rect key="frame" x="16" y="115.66666666666669" width="128" height="128"/>
+                        <rect key="frame" x="16" y="163.66666666666669" width="172.66666666666666" height="172.66666666666669"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="RecyclingCodeExample" translatesAutoresizingMaskIntoConstraints="NO" id="HOf-TK-J2c">
-                                <rect key="frame" x="0.0" y="0.0" width="128" height="128"/>
+                                <rect key="frame" x="0.0" y="0.0" width="172.66666666666666" height="172.66666666666666"/>
                             </imageView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="42" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4Rk-n3-rh7">
-                                <rect key="frame" x="46.666666666666657" y="42.666666666666671" width="35" height="30"/>
+                                <rect key="frame" x="68.666666666666671" y="62.666666666666686" width="35" height="30"/>
                                 <fontDescription key="fontDescription" name="Verdana-Bold" family="Verdana" pointSize="24"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="AIR" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5SX-8f-p7u">
-                                <rect key="frame" x="38.666666666666657" y="100.33333333333333" width="51" height="29.999999999999986"/>
+                                <rect key="frame" x="60.666666666666671" y="140.33333333333334" width="51" height="30"/>
                                 <fontDescription key="fontDescription" name="Verdana-Bold" family="Verdana" pointSize="24"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
@@ -45,7 +45,6 @@
                         <constraints>
                             <constraint firstAttribute="width" secondItem="Fkf-qr-01W" secondAttribute="height" multiplier="1:1" id="1JS-Jw-Jgw"/>
                             <constraint firstAttribute="bottom" secondItem="HOf-TK-J2c" secondAttribute="bottom" id="2i0-hc-Nk4"/>
-                            <constraint firstAttribute="width" constant="128" id="JMJ-BG-Kav"/>
                             <constraint firstAttribute="trailing" secondItem="HOf-TK-J2c" secondAttribute="trailing" id="JqD-ge-Qfa"/>
                             <constraint firstItem="4Rk-n3-rh7" firstAttribute="centerX" secondItem="Fkf-qr-01W" secondAttribute="centerX" id="VaT-E6-P6I"/>
                             <constraint firstItem="HOf-TK-J2c" firstAttribute="leading" secondItem="Fkf-qr-01W" secondAttribute="leading" id="VcY-kT-0Av"/>
@@ -55,14 +54,27 @@
                             <constraint firstItem="5SX-8f-p7u" firstAttribute="centerY" secondItem="Fkf-qr-01W" secondAttribute="centerY" multiplier="1.8" id="wYD-9Z-awG"/>
                         </constraints>
                     </view>
-                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Take a picture of the logo:" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5ZX-Ia-b3N">
-                        <rect key="frame" x="16" y="259.66666666666669" width="361" height="20.333333333333314"/>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Then enter the numerical code of the logo you photographed:" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5y8-Z1-L0W">
+                        <rect key="frame" x="16" y="352.33333333333331" width="361" height="40.666666666666686"/>
                         <fontDescription key="fontDescription" type="system" pointSize="17"/>
                         <nil key="textColor"/>
                         <nil key="highlightedColor"/>
                     </label>
+                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="42" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="4f3-oc-ADz">
+                        <rect key="frame" x="16" y="409" width="361" height="34"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                        <textInputTraits key="textInputTraits" keyboardType="numberPad" enablesReturnKeyAutomatically="YES"/>
+                    </textField>
+                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DFC-vq-ST1">
+                        <rect key="frame" x="154.66666666666666" y="459" width="84" height="35"/>
+                        <state key="normal" title="Button"/>
+                        <buttonConfiguration key="configuration" style="plain" title="Preview"/>
+                        <connections>
+                            <action selector="submitMetadata:" destination="L70-TV-NV9" eventType="primaryActionTriggered" id="mfS-iD-MBH"/>
+                        </connections>
+                    </button>
                     <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Q4d-uy-gsG">
-                        <rect key="frame" x="16" y="297" width="361" height="201"/>
+                        <rect key="frame" x="204.66666666666663" y="164.66666666666669" width="172.33333333333337" height="170.66666666666669"/>
                         <color key="backgroundColor" red="0.60301224229999995" green="0.60301224229999995" blue="0.60301224229999995" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                         <color key="tintColor" systemColor="systemGray6Color"/>
                         <accessibility key="accessibilityConfiguration">
@@ -70,60 +82,55 @@
                         </accessibility>
                         <gestureRecognizers/>
                         <constraints>
-                            <constraint firstAttribute="width" secondItem="Q4d-uy-gsG" secondAttribute="height" multiplier="1920:1080" id="sK6-rI-2a9"/>
+                            <constraint firstAttribute="width" secondItem="Q4d-uy-gsG" secondAttribute="height" multiplier="1:1" id="sK6-rI-2a9"/>
                         </constraints>
                         <imageReference key="image" image="camera.viewfinder" catalog="system" symbolScale="default"/>
                         <connections>
                             <outletCollection property="gestureRecognizers" destination="MxT-jh-QBG" appends="YES" id="aIg-hP-kb7"/>
                         </connections>
                     </imageView>
-                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Then enter the numerical code of the logo you photographed:" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5y8-Z1-L0W">
-                        <rect key="frame" x="16" y="515" width="361" height="40.666666666666629"/>
-                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                        <nil key="textColor"/>
-                        <nil key="highlightedColor"/>
-                    </label>
-                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="42" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="4f3-oc-ADz">
-                        <rect key="frame" x="16" y="571.66666666666663" width="361" height="34"/>
-                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                        <textInputTraits key="textInputTraits" keyboardType="numberPad" enablesReturnKeyAutomatically="YES"/>
-                    </textField>
-                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DFC-vq-ST1">
-                        <rect key="frame" x="154.66666666666666" y="621.66666666666663" width="84" height="35"/>
-                        <state key="normal" title="Button"/>
-                        <buttonConfiguration key="configuration" style="plain" title="Preview"/>
-                    </button>
                 </subviews>
                 <viewLayoutGuide key="safeArea" id="Cp0-AF-cKT"/>
                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                <gestureRecognizers/>
                 <constraints>
-                    <constraint firstItem="kDv-Jo-jLR" firstAttribute="top" secondItem="Cp0-AF-cKT" secondAttribute="top" id="65X-sp-hiR"/>
-                    <constraint firstItem="Cp0-AF-cKT" firstAttribute="trailing" secondItem="Q4d-uy-gsG" secondAttribute="trailing" constant="16" id="8ds-YP-oPX"/>
-                    <constraint firstItem="DFC-vq-ST1" firstAttribute="centerX" secondItem="kz2-Dh-8ZP" secondAttribute="centerX" id="Aeo-zb-0dB"/>
-                    <constraint firstItem="5y8-Z1-L0W" firstAttribute="top" secondItem="Q4d-uy-gsG" secondAttribute="bottom" constant="16" id="FJL-ea-JBz"/>
+                    <constraint firstItem="Cp0-AF-cKT" firstAttribute="trailing" secondItem="Q4d-uy-gsG" secondAttribute="trailing" constant="16" id="0oR-yG-owd"/>
+                    <constraint firstItem="kDv-Jo-jLR" firstAttribute="top" secondItem="Cp0-AF-cKT" secondAttribute="top" constant="48" id="65X-sp-hiR"/>
+                    <constraint firstItem="Q4d-uy-gsG" firstAttribute="width" secondItem="Fkf-qr-01W" secondAttribute="width" id="6cu-8p-dzq"/>
+                    <constraint firstItem="Q4d-uy-gsG" firstAttribute="top" secondItem="kDv-Jo-jLR" secondAttribute="bottom" constant="16" id="9BD-rc-nBH"/>
                     <constraint firstItem="4f3-oc-ADz" firstAttribute="leading" secondItem="Cp0-AF-cKT" secondAttribute="leading" constant="16" id="IQO-st-ut5"/>
+                    <constraint firstItem="Q4d-uy-gsG" firstAttribute="leading" secondItem="Fkf-qr-01W" secondAttribute="trailing" constant="16" id="KBL-WG-hsX"/>
                     <constraint firstItem="4f3-oc-ADz" firstAttribute="top" secondItem="5y8-Z1-L0W" secondAttribute="bottom" constant="16" id="L6Z-cA-yKv"/>
+                    <constraint firstItem="DFC-vq-ST1" firstAttribute="centerX" secondItem="kz2-Dh-8ZP" secondAttribute="centerX" id="L8L-aQ-lxk"/>
                     <constraint firstItem="5y8-Z1-L0W" firstAttribute="leading" secondItem="Cp0-AF-cKT" secondAttribute="leading" constant="16" id="MkM-Gr-Wg3"/>
-                    <constraint firstItem="Cp0-AF-cKT" firstAttribute="trailing" secondItem="5ZX-Ia-b3N" secondAttribute="trailing" constant="16" id="S9B-VK-kG6"/>
+                    <constraint firstItem="5y8-Z1-L0W" firstAttribute="top" secondItem="Fkf-qr-01W" secondAttribute="bottom" constant="16" id="PcU-kS-Tri"/>
                     <constraint firstItem="Cp0-AF-cKT" firstAttribute="trailing" secondItem="4f3-oc-ADz" secondAttribute="trailing" constant="16" id="Z9L-Nc-fgY"/>
                     <constraint firstItem="Fkf-qr-01W" firstAttribute="leading" secondItem="Cp0-AF-cKT" secondAttribute="leading" constant="16" id="a4l-wm-RSp"/>
-                    <constraint firstItem="Q4d-uy-gsG" firstAttribute="leading" secondItem="Cp0-AF-cKT" secondAttribute="leading" constant="16" id="e7B-gP-lJA"/>
-                    <constraint firstItem="5ZX-Ia-b3N" firstAttribute="top" secondItem="Fkf-qr-01W" secondAttribute="bottom" constant="16" id="iKz-YP-BKq"/>
-                    <constraint firstAttribute="trailing" secondItem="5y8-Z1-L0W" secondAttribute="trailing" constant="16" id="ia5-Hk-dUB"/>
+                    <constraint firstAttribute="trailing" secondItem="5y8-Z1-L0W" secondAttribute="trailing" constant="16" id="cF9-JI-4QN"/>
                     <constraint firstItem="Cp0-AF-cKT" firstAttribute="trailing" secondItem="kDv-Jo-jLR" secondAttribute="trailing" constant="16" id="jss-rA-l6i"/>
                     <constraint firstItem="Fkf-qr-01W" firstAttribute="top" secondItem="kDv-Jo-jLR" secondAttribute="bottom" constant="16" id="nFW-aP-Aax"/>
                     <constraint firstItem="kDv-Jo-jLR" firstAttribute="leading" secondItem="Cp0-AF-cKT" secondAttribute="leading" constant="16" id="pcf-2I-XQM"/>
-                    <constraint firstItem="5ZX-Ia-b3N" firstAttribute="leading" secondItem="Cp0-AF-cKT" secondAttribute="leading" constant="16" id="wTB-vC-MCf"/>
-                    <constraint firstItem="Q4d-uy-gsG" firstAttribute="top" secondItem="5ZX-Ia-b3N" secondAttribute="bottom" constant="16" id="xPK-Or-IVy"/>
                     <constraint firstItem="DFC-vq-ST1" firstAttribute="top" secondItem="4f3-oc-ADz" secondAttribute="bottom" constant="16" id="yd5-7r-iHO"/>
                 </constraints>
+                <connections>
+                    <outletCollection property="gestureRecognizers" destination="VJy-3S-hm1" appends="YES" id="LFn-Dh-xWs"/>
+                </connections>
             </view>
             <modalFormSheetSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+            <connections>
+                <outlet property="logoImageView" destination="Q4d-uy-gsG" id="Yx1-Zb-PYp"/>
+                <outlet property="plasticTypeTextField" destination="4f3-oc-ADz" id="Ib7-3f-DAn"/>
+            </connections>
             <point key="canvasLocation" x="-367.17557251908397" y="-7.042253521126761"/>
         </viewController>
-        <tapGestureRecognizer id="MxT-jh-QBG">
+        <tapGestureRecognizer cancelsTouchesInView="NO" id="MxT-jh-QBG" userLabel="Photo touch handler">
             <connections>
                 <action selector="didTapLogoImageView:" destination="L70-TV-NV9" id="dty-hd-V9r"/>
+            </connections>
+        </tapGestureRecognizer>
+        <tapGestureRecognizer cancelsTouchesInView="NO" id="VJy-3S-hm1" userLabel="Keyboard dismiss handler">
+            <connections>
+                <action selector="didTouchBackground:" destination="L70-TV-NV9" id="SmP-Yg-Ae0"/>
             </connections>
         </tapGestureRecognizer>
     </objects>

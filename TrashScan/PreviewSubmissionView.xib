@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <viewController id="vJa-Pq-nXN" customClass="PreviewSubmisisonViewController" customModule="TrashScan" customModuleProvider="target">
+            <view key="view" contentMode="scaleToFill" id="XIj-cC-Vjm">
+                <rect key="frame" x="0.0" y="0.0" width="393" height="783"/>
+                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                <subviews>
+                    <imageView hidden="YES" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="play" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="F1e-Pi-Wk3">
+                        <rect key="frame" x="16" y="109.33333333333334" width="168.66666666666666" height="295.66666666666663"/>
+                        <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstAttribute="width" secondItem="F1e-Pi-Wk3" secondAttribute="height" multiplier="2160:3840" id="U02-cS-QHd"/>
+                            <constraint firstAttribute="height" constant="300" id="V8m-WO-e9l"/>
+                        </constraints>
+                    </imageView>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Polystyrene" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Bq5-Dg-a8e">
+                        <rect key="frame" x="200.66666666666663" y="107" width="176.33333333333337" height="34"/>
+                        <fontDescription key="fontDescription" style="UICTFontTextStyleTitle1"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="This is very recyclable" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Am0-3K-J9H">
+                        <rect key="frame" x="200.66666666666663" y="149" width="176.33333333333337" height="21"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="ehH-PM-LZh">
+                        <rect key="frame" x="16" y="439" width="51" height="31"/>
+                    </switch>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="This video can be used for commercial research purposes" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yUA-Sv-MVu">
+                        <rect key="frame" x="81" y="434.33333333333331" width="296" height="40.666666666666686"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="uq2-pe-WCC">
+                        <rect key="frame" x="328" y="75" width="49" height="35"/>
+                        <state key="normal" title="Button"/>
+                        <buttonConfiguration key="configuration" style="plain" image="square.and.arrow.up" catalog="system"/>
+                    </button>
+                    <button opaque="NO" contentMode="scaleToFill" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ZeG-Qb-VBk">
+                        <rect key="frame" x="298" y="483" width="79" height="35"/>
+                        <state key="normal" title="Button"/>
+                        <buttonConfiguration key="configuration" style="filled" title="Upload"/>
+                    </button>
+                    <progressView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Wnc-4m-S9j">
+                        <rect key="frame" x="16" y="498.33333333333331" width="266" height="4"/>
+                    </progressView>
+                </subviews>
+                <viewLayoutGuide key="safeArea" id="GNs-iI-XOl"/>
+                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                <constraints>
+                    <constraint firstItem="ZeG-Qb-VBk" firstAttribute="centerY" secondItem="Wnc-4m-S9j" secondAttribute="centerY" id="4G1-1i-rkv"/>
+                    <constraint firstItem="Wnc-4m-S9j" firstAttribute="leading" secondItem="GNs-iI-XOl" secondAttribute="leading" constant="16" id="624-1O-GaE"/>
+                    <constraint firstItem="ZeG-Qb-VBk" firstAttribute="top" secondItem="yUA-Sv-MVu" secondAttribute="bottom" constant="8" symbolic="YES" id="6ME-K6-4t3"/>
+                    <constraint firstItem="Am0-3K-J9H" firstAttribute="leading" secondItem="F1e-Pi-Wk3" secondAttribute="trailing" constant="16" id="9FT-JE-uv4"/>
+                    <constraint firstItem="Bq5-Dg-a8e" firstAttribute="leading" secondItem="F1e-Pi-Wk3" secondAttribute="trailing" constant="16" id="C6K-TQ-MB5"/>
+                    <constraint firstItem="ehH-PM-LZh" firstAttribute="top" secondItem="F1e-Pi-Wk3" secondAttribute="bottom" constant="32" id="DAE-VX-RpH"/>
+                    <constraint firstItem="GNs-iI-XOl" firstAttribute="trailing" secondItem="Am0-3K-J9H" secondAttribute="trailing" constant="16" id="FoJ-6Z-eUf"/>
+                    <constraint firstItem="ZeG-Qb-VBk" firstAttribute="leading" secondItem="Wnc-4m-S9j" secondAttribute="trailing" constant="16" id="GC5-Bf-6PX"/>
+                    <constraint firstItem="Am0-3K-J9H" firstAttribute="top" secondItem="Bq5-Dg-a8e" secondAttribute="bottom" constant="8" symbolic="YES" id="JX7-au-xrO"/>
+                    <constraint firstItem="uq2-pe-WCC" firstAttribute="top" secondItem="XIj-cC-Vjm" secondAttribute="topMargin" constant="16" id="OtW-JL-w5E"/>
+                    <constraint firstItem="yUA-Sv-MVu" firstAttribute="leading" secondItem="ehH-PM-LZh" secondAttribute="trailing" constant="16" id="Phk-Qq-a7u"/>
+                    <constraint firstItem="F1e-Pi-Wk3" firstAttribute="top" secondItem="XIj-cC-Vjm" secondAttribute="topMargin" constant="48" id="RaN-5W-qKt"/>
+                    <constraint firstItem="GNs-iI-XOl" firstAttribute="trailing" secondItem="ZeG-Qb-VBk" secondAttribute="trailing" constant="16" id="WEx-BW-xXn"/>
+                    <constraint firstAttribute="trailing" secondItem="yUA-Sv-MVu" secondAttribute="trailing" constant="16" id="XeG-BR-pw3"/>
+                    <constraint firstItem="F1e-Pi-Wk3" firstAttribute="leading" secondItem="GNs-iI-XOl" secondAttribute="leading" constant="16" id="eht-vY-Qqp"/>
+                    <constraint firstItem="Bq5-Dg-a8e" firstAttribute="top" secondItem="GNs-iI-XOl" secondAttribute="top" constant="48" id="gmZ-Ms-wgR"/>
+                    <constraint firstAttribute="trailingMargin" secondItem="uq2-pe-WCC" secondAttribute="trailing" id="hJq-vE-fOl"/>
+                    <constraint firstItem="ehH-PM-LZh" firstAttribute="leading" secondItem="GNs-iI-XOl" secondAttribute="leading" constant="16" id="kkn-75-5nG"/>
+                    <constraint firstItem="GNs-iI-XOl" firstAttribute="trailing" secondItem="Bq5-Dg-a8e" secondAttribute="trailing" constant="16" id="pmb-6P-LEj"/>
+                    <constraint firstItem="yUA-Sv-MVu" firstAttribute="centerY" secondItem="ehH-PM-LZh" secondAttribute="centerY" id="zpM-AA-mdb"/>
+                </constraints>
+            </view>
+            <modalFormSheetSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+            <connections>
+                <outlet property="videoPlayerPlaceholder" destination="F1e-Pi-Wk3" id="RGO-lC-kci"/>
+            </connections>
+            <point key="canvasLocation" x="-367.17557251908397" y="-8.4507042253521139"/>
+        </viewController>
+    </objects>
+    <resources>
+        <image name="play" catalog="system" width="120" height="128"/>
+        <image name="square.and.arrow.up" catalog="system" width="110" height="128"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
