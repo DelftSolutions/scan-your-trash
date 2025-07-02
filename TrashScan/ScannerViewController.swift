@@ -14,6 +14,7 @@ import ARKit
 class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataViewControllerDelegate, PreviewSubmissionViewControllerDelegate {
     @IBOutlet weak var renderView: MTKView!
     @IBOutlet weak var recordButton: UIButton!
+    @IBOutlet weak var recordPlaceholder: UIView!
     @IBOutlet weak var activityIndicator: UIActivityIndicatorView!
     var scanner: Scanner!
     var heavyFeedbackGenerator: UIImpactFeedbackGenerator!
@@ -60,6 +61,7 @@ class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataV
         scanner.start()
         renderView.device = MTLCreateSystemDefaultDevice()
         renderView.delegate = scanner!.visualizer
+        scanner!.visualizer.recordButton = recordPlaceholder
     }
     
     func failInitialization(message: String) {

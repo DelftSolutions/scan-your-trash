@@ -29,6 +29,8 @@ let kImagePlaneVertexData: [Float] = [
 
 
 class ScannerVisualizer : NSObject, MTKViewDelegate {
+    weak var recordButton: UIView?
+    
     func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {
         if (view.device != nil)
         {
@@ -40,8 +42,6 @@ class ScannerVisualizer : NSObject, MTKViewDelegate {
                 loadMetal()
             }
         }
-        
-        drawRectResized(size: size)
     }
     
     func draw(in view: MTKView) {
@@ -98,16 +98,8 @@ class ScannerVisualizer : NSObject, MTKViewDelegate {
     // Addresses to write shared uniforms to each frame
     var sharedUniformBufferAddress: UnsafeMutableRawPointer!
     
-    // The current viewport size
-    var viewportSize: CGSize = CGSize()
-    
     // Flag for viewport size changes
-    var viewportSizeDidChange: Bool = false
-    
-    func drawRectResized(size: CGSize) {
-        viewportSize = size
-        viewportSizeDidChange = true
-    }
+    var viewportSizeDidChange: Bool = true
     
     func update() {
         // Wait to ensure only kMaxBuffersInFlight are getting processed by any stage in the Metal
@@ -271,9 +263,10 @@ class ScannerVisualizer : NSObject, MTKViewDelegate {
         let uniforms = sharedUniformBufferAddress.assumingMemoryBound(to: SharedUniforms.self)
         
         let viewMatrix = frame.camera.viewMatrix(for: .portrait)
-        let projectionMatrix = frame.camera.projectionMatrix(for: .portrait, viewportSize: viewportSize, zNear: 0.001, zFar: 1000)
+        let projectionMatrix = frame.camera.projectionMatrix(for: .portrait, viewportSize: view.bounds.size, zNear: 0.001, zFar: 1000)
         
-        uniforms.pointee.viewportSize = vector2(Float(viewportSize.width), Float(viewportSize.height))
+        uniforms.pointee.viewportSize = vector2(Float(view.bounds.width), Float(view.bounds.height))
+        uniforms.pointee.viewportOffset = vector2(Float(view.frame.minX), Float(view.frame.minY));
         uniforms.pointee.cameraSize = vector2(Float(frame.camera.imageResolution.height), Float(frame.camera.imageResolution.width))
         
         uniforms.pointee.isRecording = isRecording ? 1 : 0
@@ -323,6 +316,14 @@ class ScannerVisualizer : NSObject, MTKViewDelegate {
         } else {
             uniforms.pointee.debugPoint = vector2(-1, -1);
         }
+        
+        if let recordButton = recordButton {
+            uniforms.pointee.recordButtonRadius = Float(min(recordButton.bounds.width, recordButton.bounds.height)) / 2.0;
+            uniforms.pointee.recordButtonCenter = vector2(Float(recordButton.frame.midX), Float(recordButton.frame.midY));
+        } else {
+            uniforms.pointee.recordButtonRadius = -1;
+            uniforms.pointee.recordButtonCenter = vector2(0.0, 0.0);
+        }
     }
     
     func updateCapturedImageTextures(frame: ARFrame) {
@@ -353,15 +354,14 @@ class ScannerVisualizer : NSObject, MTKViewDelegate {
     
     func updateImagePlane(frame: ARFrame) {
         // Update the texture coordinates of our image plane to aspect fill the viewport
-        let displayToCameraTransform = frame.displayTransform(for: .portrait, viewportSize: viewportSize).inverted()
+        let displayToCameraTransform = frame.displayTransform(for: .portrait, viewportSize: view.bounds.size).inverted()
 
         let vertexData = imagePlaneVertexBuffer.contents().assumingMemoryBound(to: Float.self)
         for index in 0...3 {
             let textureCoordIndex = 4 * index + 2
             let textureCoord = CGPoint(x: CGFloat(kImagePlaneVertexData[textureCoordIndex]), y: CGFloat(kImagePlaneVertexData[textureCoordIndex + 1]))
-            //let transformedCoord = textureCoord.applying(displayToCameraTransform)
-            vertexData[textureCoordIndex] = Float(textureCoord.y)
-            vertexData[textureCoordIndex + 1] = Float(1.0 - textureCoord.x)
+            vertexData[textureCoordIndex] = Float(textureCoord.x)
+            vertexData[textureCoordIndex + 1] = Float(textureCoord.y)
         }
     }
     

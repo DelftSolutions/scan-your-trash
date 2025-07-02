@@ -23,44 +23,73 @@ typedef struct {
     float4 position [[position]];
     float2 texCoord;
     float2 cameraCoord;
+    float2 deviceCoord;
+    float2 uiCoord;
 } ImageColorInOut;
 
+// Vieport space (0,0 top left; 1,1 bottom right)
+// Camera space, should be used to sample the texture
+float2 viewportSpaceToCameraSpace(float2 coord, bool fit, float2 viewportSize, float2 cameraSize)
+{
+    float screenAspect = viewportSize.x / viewportSize.y;
+    float cameraAspect = cameraSize.x / cameraSize.y;
+    
+    float ratio = screenAspect / cameraAspect;
+    float2 rotated = float2(coord.y, 1 - coord.x);
+    float2 centered = rotated * 2 - 1;
+    float2 result;
+    
+    if (ratio > 1)
+    {
+        result.x = centered.x / ratio;
+        result.y = centered.y;
+        if (!fit) {
+            result *= ratio;
+        }
+    } else {
+        result.x = centered.x;
+        result.y = centered.y * ratio;
+        if (!fit) {
+            result /= ratio;
+        }
+    }
+    return (result + 1) / 2;
+}
+
+// UIPixels are 0,0 in top left, width,height in bottom right
+float2 viewportSpaceToUIPixels(float2 coord, float2 viewportSize, float2 viewportOffset)
+{
+    return coord * viewportSize + viewportOffset;
+}
+
+// Device space ranges from -1,-1 in top left to 1,1 in bottom right
+float2 viewportSpaceToDeviceSpace(float2 coord)
+{
+    return coord * 2 - 1;
+}
 
 // Captured image vertex function
 vertex ImageColorInOut capturedImageVertexTransform(ImageVertex in [[stage_in]], constant SharedUniforms &sharedUniforms [[ buffer(kBufferIndexSharedUniforms) ]]) {
     ImageColorInOut out;
     
-    // Pass through the image vertex's position
+    // Pass through the image vertex's position.
     out.position = float4(in.position, 0.0, 1.0);
     
-    // Pass through the texture coordinate
-    out.texCoord = in.texCoord * 1.2 - 0.1;
+    // Pass through the texture coordinate.
+    // Viewport space: 0,0 top left; 1,1 bottom right.
+    out.texCoord = in.texCoord;
     
-    float screenAspect = sharedUniforms.viewportSize.x / sharedUniforms.viewportSize.y;
-    float cameraAspect = sharedUniforms.cameraSize.x / sharedUniforms.cameraSize.y;
-    
-    bool fit = false;
-    
-    float ratio = screenAspect / cameraAspect;
-    float2 centered = in.texCoord * 2 - 1;
-    
-    if (ratio > 1)
-    {
-        out.cameraCoord.x = centered.x / ratio;
-        out.cameraCoord.y = centered.y;
-        if (!fit) {
-            out.cameraCoord *= ratio;
-        }
-    } else {
-        out.cameraCoord.x = centered.x;
-        out.cameraCoord.y = centered.y * ratio;
-        if (!fit) {
-            out.cameraCoord /= ratio;
-        }
-    }
-    out.cameraCoord = (out.cameraCoord + 1) / 2;
+    out.cameraCoord = viewportSpaceToCameraSpace(in.texCoord, true, sharedUniforms.viewportSize, sharedUniforms.cameraSize);
+    out.deviceCoord = viewportSpaceToDeviceSpace(in.texCoord);
+    out.uiCoord = viewportSpaceToUIPixels(in.texCoord, sharedUniforms.viewportSize, sharedUniforms.viewportOffset);
     
     return out;
+}
+
+bool isInCircle(float2 pos, float2 center, float radius)
+{
+    float2 distance = (center - pos) / radius;
+    return length(distance) < 1;
 }
 
 // Captured image fragment function
@@ -126,25 +155,95 @@ fragment float4 capturedImageFragmentShader(ImageColorInOut in [[stage_in]],
     
     result = result * (1 - vignette) + vignette * vignetteColor;
     
-    float recordingSize = 0.4;
-    float2 recordArea = recordingSize * min(sharedUniforms.viewportSize.x, sharedUniforms.viewportSize.y) / sharedUniforms.viewportSize.yx / 2;
-    float2 squareTexCoord = 1 - abs(in.texCoord * 2 - 1);
-    //float2 squareCameraCoord = 1 - abs(in.cameraCoord * 2 - 1);
-    if (false && sharedUniforms.isRecording == 1 && (squareTexCoord.x < recordArea.x || squareTexCoord.y < recordArea.y))
-    {
-        float edgeDist = 1 - min(squareTexCoord.x / recordArea.x, squareTexCoord.y / recordArea.y);
-        float recordingIntensity = 1 - pow(sharedUniforms.recordingPercentage, 8);
-        float intensity = edgeDist * recordingIntensity;
-        
-        result = intensity * result * float4(1, 0.4, 0.4, 1) + (1 - intensity) * result;
-    }
-    
-    if (false && sharedUniforms.debugPoint.x > -0.5)
+    if (sharedUniforms.debugPoint.x > -0.5)
     {
         if (length(in.cameraCoord - sharedUniforms.debugPoint) < 0.05)
         {
             result = float4(1.0, 0, 0, 1);
         }
+    }
+    
+    if (sharedUniforms.recordButtonRadius > 0)
+    {
+        float2 relativePos = (in.uiCoord - sharedUniforms.recordButtonCenter) / sharedUniforms.recordButtonRadius;
+        float2 absPos = abs(relativePos);
+        
+        if (absPos.x <= 1 && absPos.y <= 1)
+        {
+            // Width of the outer ring as fraction of radius 0-1
+            float ringWidth = 0.35;
+            
+            // Space between ring and fully square recording button
+            float recordSquareMargin = 0.1;
+            
+            // Rounding of inner box as fraction 0-1
+            float recordSquareRounding = 0.5;
+            
+            float shouldDrawRingActive = 0;
+            float shouldDrawRingIdle = 0;
+            float shouldDrawRecordButton = 0;
+            
+            float outerDistance = 1 - length(absPos);
+            
+            if (outerDistance >= 0 && outerDistance < ringWidth)
+            {
+                // We're drawing inside the outer ring
+                float progress = (atan2(-relativePos.x, relativePos.y) / M_PI_F + 1) / 2;
+                
+                if (progress <= sharedUniforms.recordingPercentage)
+                {
+                    shouldDrawRingActive = 1;
+                } else {
+                    shouldDrawRingIdle = 1;
+                }
+                
+                float2 topCirclePos = float2(0, -1 + ringWidth / 2);
+                if (isInCircle(relativePos, topCirclePos, ringWidth / 2))
+                {
+                    shouldDrawRingIdle = 0;
+                    shouldDrawRingActive = 1;
+                }
+                
+                float dialCircleRotationRadius = 1 - ringWidth / 2;
+                float progressRadians = sharedUniforms.recordingPercentage * M_PI_F * 2 - M_PI_F / 2;
+                float2 dialCirclePos = float2(cos(progressRadians), sin(progressRadians)) * dialCircleRotationRadius;
+                
+                if (isInCircle(relativePos, dialCirclePos, ringWidth / 2))
+                {
+                    shouldDrawRingIdle = 0;
+                    shouldDrawRingActive = 1;
+                }
+            } else {
+                
+                float boxStart = 0.5 * sqrt(2.0) * (1 - ringWidth) - recordSquareMargin;
+                float2 boxCoord = 1.0 - absPos / boxStart;
+                if (boxCoord.x >= 0 && boxCoord.y >= 0)
+                {
+                    // We're drawing inside the inner box
+                    if (boxCoord.x < recordSquareRounding && boxCoord.y < recordSquareRounding)
+                    {
+                        float cornerDistance = length(1 - boxCoord / recordSquareRounding);
+                        if (cornerDistance < 1)
+                        {
+                            shouldDrawRecordButton = 1;
+                        } else {
+                            // outside of record button, discard
+                        }
+                    } else {
+                        shouldDrawRecordButton = 1;
+                    }
+                }
+            }
+            
+            float colorMask = 1 - shouldDrawRingIdle - shouldDrawRingActive - shouldDrawRecordButton;
+            result = colorMask * result;
+            result += shouldDrawRecordButton * float4(1.0, 0, 0, 1.0);
+            result += shouldDrawRingActive * float4(0, 1.0, 0, 1.0);
+            result += shouldDrawRingIdle * float4(0, 0, 1.0, 1.0);
+            
+        }
+        
+        
     }
     
     //result.r = capturedSaliency.sample(colorSampler, in.cameraCoord).x;

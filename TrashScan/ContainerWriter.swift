@@ -257,4 +257,37 @@ class ContainerWriter : NSObject
         self.recycleLogo = recycleLogo
         self.recycleType = recycleType
     }
+    
+    func analyzeAndRepack()
+    {
+        let asset = AVURLAsset(url: previewURL!)
+        
+        let reader = try! AVAssetReader(asset: asset)
+        
+        reader.asset.loadTracks(withMediaType: .video) { tracks, error in
+            guard let tracks = tracks else {
+                print("No video tracks")
+                return
+            }
+            
+            if tracks.count == 0 {
+                print("No video tracks")
+                return
+            }
+            
+            let colorTrack = tracks[0]
+            let output = AVAssetReaderTrackOutput(track: colorTrack, outputSettings: nil)
+            
+            reader.add(output)
+        
+            if !reader.startReading() {
+                print("Unable to open video")
+                return
+            }
+            
+            guard let buffer = output.copyNextSampleBuffer() else {
+                return
+            }
+        }
+    }
 }

@@ -48,6 +48,7 @@ typedef struct {
     //matrix_float4x4 viewMatrix;
     
     vector_float2 viewportSize;
+    vector_float2 viewportOffset;
     vector_float2 cameraSize;
     vector_float3 anchorPosition;
     int hasAnchor;
@@ -56,6 +57,9 @@ typedef struct {
     vector_float2 rectMins;
     vector_float2 rectMaxs;
     float recordingPercentage;
+    
+    vector_float2 recordButtonCenter;
+    float recordButtonRadius;
     
     vector_float2 debugPoint;
 } SharedUniforms;

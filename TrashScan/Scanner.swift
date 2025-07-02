@@ -277,8 +277,8 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
                 
                 if (self.recording)
                 {
-                    if let writer = self.containerWriter {
-                        writer.storeFrame(frame, saliency: result.pixelBuffer, targetPosition: targetPosition!)
+                    if let writer = self.containerWriter, let targetPosition = targetPosition {
+                        writer.storeFrame(frame, saliency: result.pixelBuffer, targetPosition: targetPosition)
                     }
                 }
                 

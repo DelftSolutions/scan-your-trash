@@ -2,7 +2,6 @@
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -34,6 +33,13 @@
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                                 <color key="backgroundColor" red="0.60301224226804129" green="0.60301224226804129" blue="0.60301224226804129" alpha="0.40069621598639454" colorSpace="custom" customColorSpace="displayP3"/>
                             </activityIndicatorView>
+                            <view alpha="0.050000000000000003" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="kXq-GC-IS8">
+                                <rect key="frame" x="0.0" y="495" width="316" height="128"/>
+                                <color key="backgroundColor" systemColor="linkColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="128" id="Qgw-WK-ExW"/>
+                                </constraints>
+                            </view>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -42,17 +48,21 @@
                             <constraint firstItem="sDh-BN-sXg" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="Bw0-VJ-le7"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="GqG-qP-qoj" secondAttribute="trailing" id="NTr-ap-bhm"/>
                             <constraint firstItem="GCM-zq-aYZ" firstAttribute="top" secondItem="GqG-qP-qoj" secondAttribute="bottom" constant="32" id="T7c-LV-MQi"/>
+                            <constraint firstItem="kXq-GC-IS8" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="XIn-JU-dnT"/>
                             <constraint firstItem="GqG-qP-qoj" firstAttribute="top" secondItem="8bC-Xf-vdC" secondAttribute="top" id="YBu-bE-PvW"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="kXq-GC-IS8" secondAttribute="trailing" constant="77" id="cZp-vm-Drh"/>
                             <constraint firstItem="sDh-BN-sXg" firstAttribute="trailing" secondItem="6Tk-OE-BBY" secondAttribute="trailing" id="kbp-M4-kSt"/>
                             <constraint firstAttribute="bottom" secondItem="sDh-BN-sXg" secondAttribute="bottom" id="tC5-yw-865"/>
                             <constraint firstItem="GCM-zq-aYZ" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="uW8-8Q-1aV"/>
                             <constraint firstItem="GqG-qP-qoj" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="vyn-P2-8ID"/>
                             <constraint firstAttribute="bottomMargin" secondItem="GCM-zq-aYZ" secondAttribute="bottom" constant="32" id="xRa-pa-qhr"/>
+                            <constraint firstItem="GCM-zq-aYZ" firstAttribute="top" secondItem="kXq-GC-IS8" secondAttribute="bottom" constant="94" id="y2v-47-1Pw"/>
                         </constraints>
                     </view>
                     <connections>
                         <outlet property="activityIndicator" destination="sDh-BN-sXg" id="jxu-gX-PQU"/>
                         <outlet property="recordButton" destination="GCM-zq-aYZ" id="kaz-wY-Pmf"/>
+                        <outlet property="recordPlaceholder" destination="kXq-GC-IS8" id="Scz-49-ku3"/>
                         <outlet property="renderView" destination="GqG-qP-qoj" id="E7f-Pl-uTK"/>
                     </connections>
                 </viewController>
@@ -62,6 +72,9 @@
         </scene>
     </scenes>
     <resources>
+        <systemColor name="linkColor">
+            <color red="0.0" green="0.47843137250000001" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
