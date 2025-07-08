@@ -16,8 +16,7 @@ enum ScannerError : Error
 
 protocol ScannerDelegate : AnyObject
 {
-    func onTrackingStateChanged(state: ARCamera.TrackingState);
-    
+    func onScannerInitialized();
     func onRecordingStartFailed();
     func onRecordingForciblyStopped();
     func onRecordingProcessing();
@@ -28,7 +27,7 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
 {
     let maxRecordDuration: TimeInterval = 10
     
-    let cameraTracker = ARSession()
+    var cameraTracker: ARSession!
     let arConfig = ARWorldTrackingConfiguration()
     let visualizer = ScannerVisualizer()
     let locationManager = CLLocationManager()
@@ -46,11 +45,18 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
     var containerWriter: ContainerWriter? = nil
     var lastRaycast: TimeInterval? = nil
     var previewUrl: URL?
+    var hasSignaledInitialization: Bool = false
+    
+    var analysisTask: Task<[Any], any Error>? = nil
     
     override init() {
         super.init()
         
-        visualizer.session = cameraTracker
+        locationManager.delegate = self
+    }
+    
+    func start() {
+        lastRaycast = nil
         
         if #available(iOS 16.0, *) {
             if let hiResFormat = ARWorldTrackingConfiguration.recommendedVideoFormatFor4KResolution
@@ -68,29 +74,30 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
         if ARWorldTrackingConfiguration.supportsSceneReconstruction(.mesh)
         {
             arConfig.sceneReconstruction = .mesh
-        } else {
-            if ARWorldTrackingConfiguration.supportsSceneReconstruction(.mesh)
-            {
-                
-            }
         }
         arConfig.planeDetection = [.horizontal, .vertical]
         
+        if let task = analysisTask {
+            task.cancel()
+        }
+        analysisTask = nil
+        cameraTracker = ARSession()
         cameraTracker.delegate = self
-        locationManager.delegate = self
-    }
-    
-    func start() {
-        lastRaycast = nil
+        visualizer.session = cameraTracker
+        cameraTracker.run(arConfig, options: [.resetTracking, .removeExistingAnchors, .resetSceneReconstruction, .stopTrackedRaycasts])
         
         locationManager.startUpdatingLocation()
-        cameraTracker.run(arConfig, options: [.resetTracking, .removeExistingAnchors, .resetSceneReconstruction, .stopTrackedRaycasts])
     }
     
     func stop()
     {
-        cameraTracker.pause()
         locationManager.stopUpdatingLocation()
+        
+        cameraTracker.run(arConfig, options: [.resetTracking, .removeExistingAnchors, .resetSceneReconstruction, .stopTrackedRaycasts])
+        cameraTracker.pause()
+        visualizer.session = nil
+        cameraTracker = nil
+        visualizer.releaseMemory()
     }
     
     func startRecord()
@@ -104,6 +111,9 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
         
     func startRecordingAt(screenPos: CGPoint)
     {
+        if cameraTracker.currentFrame == nil {
+            return
+        }
         containerWriter = try? ContainerWriter(lastFrame: cameraTracker.currentFrame!, saliency: visualizer.lastObjectSaliency!.pixelBuffer, location: locationManager.location?.coordinate, depthEnabled: arConfig.frameSemantics.contains(.sceneDepth))
         if containerWriter == nil
         {
@@ -138,6 +148,8 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
                 if let delegate = delegate {
                     cameraTracker.pause()
                     delegate.onRequestMetadata()
+                    
+                    analysisTask = containerWriter!.analyzeRecordedData();
                 }
             }
         }
@@ -161,9 +173,11 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
         if (frame.camera.trackingState != lastCameraState)
         {
             lastCameraState = frame.camera.trackingState
-            if (delegate != nil)
-            {
-                delegate!.onTrackingStateChanged(state: frame.camera.trackingState)
+            visualizer.canRecord = frame.camera.trackingState == .normal
+            if frame.camera.trackingState == .normal {
+                if let delegate = delegate {
+                    delegate.onScannerInitialized()
+                }
             }
         }
         
@@ -300,32 +314,10 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
 
                 let rotatedCoord = CGPoint(x: desiredIncludedCoord.y, y: 1 - desiredIncludedCoord.x)
                 salientObjects.forEach {
-                    print($0)
-                    //if $0.confidence < 0.2 { return }
-                    
-                    if $0.bottomLeft.x > rotatedCoord.x {
-                        print("discard bottomLeftX \($0.bottomLeft.x) > \(rotatedCoord.x)")
-                    } else if $0.bottomLeft.y > rotatedCoord.y {
-                        print("discard bottomLeftY")
-                    }
-                    
                     if $0.bottomLeft.x > rotatedCoord.x || $0.bottomLeft.y > rotatedCoord.y || $0.topRight.x < rotatedCoord.x || $0.topRight.y < rotatedCoord.y {
                         return
                     }
                     
-                    //let imageSpaceCenter = CGPoint(x: ($0.bottomLeft.x + $0.bottomRight.x) / 2, y: ($0.topLeft.y + $0.bottomLeft.y) / 2)
-                    //let cameraSpaceCenter = CGPoint(x: imageSpaceCenter.x * 2 - 1.0, y: imageSpaceCenter.y * 2 - 1.0)
-                    
-                    //let centerDistance = Float(cameraSpaceCenter.x * cameraSpaceCenter.x + cameraSpaceCenter.y * cameraSpaceCenter.y)
-                    
-                    //var focusOffset = CGPoint(x: 0, y: 0)
-                    //if let currentCenterPoint = self.currentCenterPoint {
-                    //    focusOffset.x = currentCenterPoint.x - imageSpaceCenter.x
-                    //    focusOffset.y = currentCenterPoint.y - imageSpaceCenter.y
-                    //}
-                    //let focusDistance: Float = Float(focusOffset.x * focusOffset.x + focusOffset.y * focusOffset.y)
-                    
-                    //let cost: Float = 1.0 * centerDistance + 10.0 * focusDistance + 1.0 * Float(1.0 - $0.confidence)
                     let cost: Float = Float(1.0 - $0.confidence)
                     
                     if (cost < bestCost)

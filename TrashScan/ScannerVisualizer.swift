@@ -29,7 +29,6 @@ let kImagePlaneVertexData: [Float] = [
 
 
 class ScannerVisualizer : NSObject, MTKViewDelegate {
-    weak var recordButton: UIView?
     
     func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {
         if (view.device != nil)
@@ -79,12 +78,17 @@ class ScannerVisualizer : NSObject, MTKViewDelegate {
     let trackingStiffness = Float(0.2)
     var lastObjectSaliency: VNSaliencyImageObservation? = nil
     var isRecording: Bool = false
+    var canRecord: Bool = false
+    var recordingCurrentTween = 0.0
     var saliencyBestRect: CGRect? = nil
     var salienceSmoothRect: CGRect! = nil
     var recordingPercentage: Float = 0.0
     
+    
     var debugPoint: CGPoint? = nil
     
+    weak var recordButton: UIView?
+
     // Captured image texture cache
     var capturedImageTextureCache: CVMetalTextureCache!
     
@@ -100,6 +104,14 @@ class ScannerVisualizer : NSObject, MTKViewDelegate {
     
     // Flag for viewport size changes
     var viewportSizeDidChange: Bool = true
+    
+    func releaseMemory()
+    {
+        device = nil
+        session = nil
+        commandQueue = nil
+        capturedImageTextureCache = nil
+    }
     
     func update() {
         // Wait to ensure only kMaxBuffersInFlight are getting processed by any stage in the Metal
@@ -310,6 +322,7 @@ class ScannerVisualizer : NSObject, MTKViewDelegate {
         }
         
         uniforms.pointee.recordingPercentage = recordingPercentage
+        uniforms.pointee.canRecord = canRecord ? 1 : 0
         
         if let debugPoint = debugPoint {
             uniforms.pointee.debugPoint = vector2(Float(1.0 - debugPoint.y), Float(1.0 - debugPoint.x))
@@ -324,6 +337,16 @@ class ScannerVisualizer : NSObject, MTKViewDelegate {
             uniforms.pointee.recordButtonRadius = -1;
             uniforms.pointee.recordButtonCenter = vector2(0.0, 0.0);
         }
+        
+        let speed = 0.1;
+        if isRecording {
+            recordingCurrentTween += speed
+            if recordingCurrentTween > 1 { recordingCurrentTween = 1.0 }
+        } else {
+            recordingCurrentTween -= speed
+            if recordingCurrentTween < 0 { recordingCurrentTween = 0.0 }
+        }
+        uniforms.pointee.recordingTweenProgress = Float(recordingCurrentTween)
     }
     
     func updateCapturedImageTextures(frame: ARFrame) {

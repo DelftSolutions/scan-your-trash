@@ -18,6 +18,12 @@ protocol ContainerWriterDelegate
 
 class ContainerWriter : NSObject
 {
+    enum ContainerError: Error
+    {
+        case NoVideoTracksError
+        case VideoOpenError
+    }
+    
     var uuid = UUID()
     var tempRecorder: AVAssetWriter
     var tempColorInput: AVAssetWriterInput
@@ -40,6 +46,7 @@ class ContainerWriter : NSObject
     
     var recycleLogo: UIImage?
     var recycleType: String?
+    var streamClosed: Bool = false
     
     init(lastFrame: ARFrame, saliency: CVPixelBuffer, location: CLLocationCoordinate2D?, depthEnabled: Bool) throws
     {
@@ -165,6 +172,7 @@ class ContainerWriter : NSObject
     
     func stopRecording() async
     {
+        streamClosed = true
         await tempRecorder.finishWriting()
         previewURL = tempRecorder.outputURL
     }
@@ -173,7 +181,6 @@ class ContainerWriter : NSObject
     {
         serialQueue.async { [self] in
             let context = CIContext()
-            print(tempRecorder.status.rawValue)
             if tempRecorder.status == .failed {
                 if let delegate = delegate {
                     print(tempRecorder.error)
@@ -182,8 +189,12 @@ class ContainerWriter : NSObject
                 return;
             }
             
+            if (streamClosed)
+            {
+                return
+            }
+            
             let time = CMTime(seconds: Double(frame.timestamp - recordingStart), preferredTimescale: 600)
-            print(time)
             
             if tempColorInput.isReadyForMoreMediaData {
                 tempColorConverter.append(frame.capturedImage, withPresentationTime: time)
@@ -258,36 +269,41 @@ class ContainerWriter : NSObject
         self.recycleType = recycleType
     }
     
-    func analyzeAndRepack()
+    func analyzeRecordedData() -> Task<[Any], any Error>
     {
-        let asset = AVURLAsset(url: previewURL!)
+        return Task(priority: .background) { () -> [Any] in
+            let asset = AVURLAsset(url: previewURL!)
+            
+            let reader = try! AVAssetReader(asset: asset)
+            
+            let tracks = try? await reader.asset.loadTracks(withMediaType: .video);
         
-        let reader = try! AVAssetReader(asset: asset)
-        
-        reader.asset.loadTracks(withMediaType: .video) { tracks, error in
             guard let tracks = tracks else {
-                print("No video tracks")
-                return
+                throw ContainerError.NoVideoTracksError
+                
             }
             
             if tracks.count == 0 {
-                print("No video tracks")
-                return
+                throw ContainerError.NoVideoTracksError
             }
             
             let colorTrack = tracks[0]
-            let output = AVAssetReaderTrackOutput(track: colorTrack, outputSettings: nil)
+            let output = AVAssetReaderTrackOutput(track: colorTrack, outputSettings: [String(kCVPixelBufferPixelFormatTypeKey): kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange])
             
             reader.add(output)
-        
+            
             if !reader.startReading() {
-                print("Unable to open video")
-                return
+                throw ContainerError.VideoOpenError
             }
             
             guard let buffer = output.copyNextSampleBuffer() else {
-                return
+                throw ContainerError.VideoOpenError
             }
+            
+            let imageBuffer = CMSampleBufferGetImageBuffer(buffer);
+            print(imageBuffer)
+            
+            return [1]
         }
     }
 }

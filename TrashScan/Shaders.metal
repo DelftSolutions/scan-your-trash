@@ -115,7 +115,7 @@ fragment float4 capturedImageFragmentShader(ImageColorInOut in [[stage_in]],
                           capturedImageTextureCbCr.sample(colorSampler, in.cameraCoord).rg, 1.0);
     
     
-    float vignetteScale = 4000;
+    float vignetteScale = 2000;
     float clearTreshold = 0.6;
     float4 vignetteColor = sharedUniforms.isRecording == 1 ? float4(0.1, 0.1, 0.1, 1.0) : float4(0.5, 0.5, 0.5, 1.0);
     float dist = clamp(length(((in.cameraCoord * 2 - 1) + sharedUniforms.anchorPosition.yx) / sharedUniforms.viewportSize) * vignetteScale * sharedUniforms.anchorPosition.z, 0.0f, 1.0f);
@@ -155,7 +155,7 @@ fragment float4 capturedImageFragmentShader(ImageColorInOut in [[stage_in]],
     
     result = result * (1 - vignette) + vignette * vignetteColor;
     
-    if (sharedUniforms.debugPoint.x > -0.5)
+    if (false && sharedUniforms.debugPoint.x > -0.5)
     {
         if (length(in.cameraCoord - sharedUniforms.debugPoint) < 0.05)
         {
@@ -171,13 +171,17 @@ fragment float4 capturedImageFragmentShader(ImageColorInOut in [[stage_in]],
         if (absPos.x <= 1 && absPos.y <= 1)
         {
             // Width of the outer ring as fraction of radius 0-1
-            float ringWidth = 0.35;
+            float ringWidth = 0.14;
             
             // Space between ring and fully square recording button
-            float recordSquareMargin = 0.1;
+            // 71px/1000 when recording
+            // 11px/1000 when idle
+            float recordSquareMargin = 0.142 * (sharedUniforms.recordingTweenProgress) + 0.022 * (1 - sharedUniforms.recordingTweenProgress);
             
             // Rounding of inner box as fraction 0-1
-            float recordSquareRounding = 0.5;
+            // 1 when recording
+            // 97/460 when idle
+            float recordSquareRounding = 1 * (1 - sharedUniforms.recordingTweenProgress) + 0.42 * sharedUniforms.recordingTweenProgress;
             
             float shouldDrawRingActive = 0;
             float shouldDrawRingIdle = 0;
@@ -187,31 +191,36 @@ fragment float4 capturedImageFragmentShader(ImageColorInOut in [[stage_in]],
             
             if (outerDistance >= 0 && outerDistance < ringWidth)
             {
-                // We're drawing inside the outer ring
-                float progress = (atan2(-relativePos.x, relativePos.y) / M_PI_F + 1) / 2;
-                
-                if (progress <= sharedUniforms.recordingPercentage)
+                if (sharedUniforms.isRecording == 1)
                 {
-                    shouldDrawRingActive = 1;
+                    // We're drawing inside the outer ring
+                    float progress = (atan2(-relativePos.x, relativePos.y) / M_PI_F + 1) / 2;
+                    
+                    if (progress <= sharedUniforms.recordingPercentage)
+                    {
+                        shouldDrawRingActive = 1;
+                    } else {
+                        shouldDrawRingIdle = 1;
+                    }
+                    
+                    float2 topCirclePos = float2(0, -1 + ringWidth / 2);
+                    if (isInCircle(relativePos, topCirclePos, ringWidth / 2))
+                    {
+                        shouldDrawRingIdle = 0;
+                        shouldDrawRingActive = 1;
+                    }
+                    
+                    float dialCircleRotationRadius = 1 - ringWidth / 2;
+                    float progressRadians = sharedUniforms.recordingPercentage * M_PI_F * 2 - M_PI_F / 2;
+                    float2 dialCirclePos = float2(cos(progressRadians), sin(progressRadians)) * dialCircleRotationRadius;
+                    
+                    if (isInCircle(relativePos, dialCirclePos, ringWidth / 2))
+                    {
+                        shouldDrawRingIdle = 0;
+                        shouldDrawRingActive = 1;
+                    }
                 } else {
                     shouldDrawRingIdle = 1;
-                }
-                
-                float2 topCirclePos = float2(0, -1 + ringWidth / 2);
-                if (isInCircle(relativePos, topCirclePos, ringWidth / 2))
-                {
-                    shouldDrawRingIdle = 0;
-                    shouldDrawRingActive = 1;
-                }
-                
-                float dialCircleRotationRadius = 1 - ringWidth / 2;
-                float progressRadians = sharedUniforms.recordingPercentage * M_PI_F * 2 - M_PI_F / 2;
-                float2 dialCirclePos = float2(cos(progressRadians), sin(progressRadians)) * dialCircleRotationRadius;
-                
-                if (isInCircle(relativePos, dialCirclePos, ringWidth / 2))
-                {
-                    shouldDrawRingIdle = 0;
-                    shouldDrawRingActive = 1;
                 }
             } else {
                 
@@ -237,9 +246,14 @@ fragment float4 capturedImageFragmentShader(ImageColorInOut in [[stage_in]],
             
             float colorMask = 1 - shouldDrawRingIdle - shouldDrawRingActive - shouldDrawRecordButton;
             result = colorMask * result;
-            result += shouldDrawRecordButton * float4(1.0, 0, 0, 1.0);
-            result += shouldDrawRingActive * float4(0, 1.0, 0, 1.0);
-            result += shouldDrawRingIdle * float4(0, 0, 1.0, 1.0);
+            if (sharedUniforms.canRecord == 1 || sharedUniforms.isRecording == 1)
+            {
+                result += shouldDrawRecordButton * float4(0.75, 0, 0, 1.0);
+            } else {
+                result += shouldDrawRecordButton * float4(0.7, 0.7, 0.7, 1.0);
+            }
+            result += shouldDrawRingActive * float4(0.75, 0, 0, 1.0);
+            result += shouldDrawRingIdle * float4(0.7, 0.7, 0.7, 1.0);
             
         }
         

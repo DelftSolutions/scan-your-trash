@@ -53,7 +53,9 @@ typedef struct {
     vector_float3 anchorPosition;
     int hasAnchor;
     int isRecording;
+    float recordingTweenProgress;
     int hasRect;
+    int canRecord;
     vector_float2 rectMins;
     vector_float2 rectMaxs;
     float recordingPercentage;

@@ -13,8 +13,7 @@ import ARKit
 
 class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataViewControllerDelegate, PreviewSubmissionViewControllerDelegate {
     @IBOutlet weak var renderView: MTKView!
-    @IBOutlet weak var recordButton: UIButton!
-    @IBOutlet weak var recordPlaceholder: UIView!
+    @IBOutlet weak var recordButton: UIView!
     @IBOutlet weak var activityIndicator: UIActivityIndicatorView!
     var scanner: Scanner!
     var heavyFeedbackGenerator: UIImpactFeedbackGenerator!
@@ -61,7 +60,7 @@ class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataV
         scanner.start()
         renderView.device = MTLCreateSystemDefaultDevice()
         renderView.delegate = scanner!.visualizer
-        scanner!.visualizer.recordButton = recordPlaceholder
+        scanner!.visualizer.recordButton = recordButton
     }
     
     func failInitialization(message: String) {
@@ -80,22 +79,17 @@ class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataV
         }
     }
     
-    func onTrackingStateChanged(state: ARCamera.TrackingState) {
-        if (state == .normal)
-        {
-            recordButton.isEnabled = true;
-        } else {
-            recordButton.isEnabled = false;
-        }
-    }
-    
     func onRecordingStartFailed() {
         //Maybe shake button too?
         heavyFeedbackGenerator.impactOccurred()
     }
     
     func onRecordingProcessing() {
-        activityIndicator.startAnimating()
+        
+    }
+    
+    func onScannerInitialized() {
+        activityIndicator.stopAnimating()
     }
 
     override func viewDidDisappear(_ animated: Bool) {
@@ -118,7 +112,7 @@ class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataV
         viewController.delegate = self
         self.present(viewController, animated: true)
         
-        activityIndicator.stopAnimating()
+        
     }
     
     func requestMetadataViewDidClose(_ viewController: RequestMetadataViewController) {
