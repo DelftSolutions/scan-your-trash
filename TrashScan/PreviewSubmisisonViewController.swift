@@ -55,6 +55,8 @@ class PreviewSubmisisonViewController: UIViewController {
     func setVideo(url: URL, sampleDescription: RecyclingCode?) {
         shareVideoURL = url
         self.sampleDescription = sampleDescription
+        materialDescriptionLabel.text = sampleDescription?.description ?? "Unknown"
+        materialRecyclabilityLabel.text = sampleDescription?.recyclability ?? "We don't know what this is."
         let item = AVPlayerItem(url: url)
         let player = AVQueuePlayer(items: [])
         looper = AVPlayerLooper(player: player, templateItem: item)
