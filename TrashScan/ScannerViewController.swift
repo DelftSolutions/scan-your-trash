@@ -12,6 +12,7 @@ import CoreLocation
 import ARKit
 
 class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataViewControllerDelegate, PreviewSubmissionViewControllerDelegate {
+    
 
     @IBOutlet weak var renderView: MTKView!
     @IBOutlet weak var recordButton: UIView!
@@ -105,19 +106,21 @@ class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataV
         scanner.start();
     }
     
+    func previewViewDidClose(_ viewController: PreviewSubmisisonViewController) {
+        print("preview view closed")
+        scanner.start()
+    }
+    
     func onRecordingForciblyStopped() {
         lightFeedbackGenerator.impactOccurred()
     }
     
     func onRequestMetadata() {
-        
         let nibContents = Bundle.main.loadNibNamed("RequestMetadataView", owner: self, options: nil)!
         
         let viewController = nibContents[0] as! RequestMetadataViewController
         viewController.delegate = self
         self.present(viewController, animated: true)
-        
-        
     }
     
     func requestMetadataViewDidClose(_ viewController: RequestMetadataViewController) {
@@ -140,14 +143,6 @@ class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataV
         Task {
             await scanner.writeMetadata(recycleType: plasticType, recycleLogo: image)
         }
-    }
-    
-    func requestMetadataViewDidClose(_ viewController: PreviewSubmisisonViewController) {
-        
-    }
-    
-    func requestMetadataViewDidComplete(_ viewController: PreviewSubmisisonViewController) {
-        
     }
     
     func onVideoWritingProgress(progress: Double) {

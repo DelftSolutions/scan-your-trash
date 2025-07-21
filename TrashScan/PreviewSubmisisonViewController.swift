@@ -11,9 +11,7 @@ import AWSS3
 
 protocol PreviewSubmissionViewControllerDelegate
 {
-    func requestMetadataViewDidClose(_ viewController: PreviewSubmisisonViewController)
-    
-    func requestMetadataViewDidComplete(_ viewController: PreviewSubmisisonViewController)
+    func previewViewDidClose(_ viewController: PreviewSubmisisonViewController)
 }
 
 class PreviewSubmisisonViewController: UIViewController {
@@ -66,8 +64,17 @@ class PreviewSubmisisonViewController: UIViewController {
     }
     
     override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
         if let presentation = sheetPresentationController {
             presentation.prefersGrabberVisible = true
+        }
+    }
+    
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        
+        if let delegate = delegate {
+            delegate.previewViewDidClose(self)
         }
     }
     
