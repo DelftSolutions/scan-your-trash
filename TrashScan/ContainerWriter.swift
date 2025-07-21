@@ -576,6 +576,9 @@ class ContainerWriter : NSObject
             let videoTracks = try await reader.asset.loadTracks(withMediaType: .video);
             let metaTracks = try await reader.asset.loadTracks(withMediaType: .metadata);
             
+            if FileManager.default.fileExists(atPath: resultPath.path) {
+                try FileManager.default.removeItem(at: resultPath)
+            }
             let writer = try AVAssetWriter(outputURL: resultPath, fileType: .mov)
             writer.shouldOptimizeForNetworkUse = false
             writer.overallDurationHint = duration

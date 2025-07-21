@@ -272,17 +272,19 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
                 
                 let query = ARRaycastQuery(origin: SIMD3<Float>(cameraOrigin.x, cameraOrigin.y, cameraOrigin.z), direction: SIMD3<Float>(direction.x, direction.y, direction.z), allowing: .estimatedPlane, alignment: .any)
                 
-                let hits = cameraTracker.raycast(query)
-                if let target = hits.first {
-                    if let prevAnchor = subjectAnchor {
-                        cameraTracker.remove(anchor: prevAnchor)
+                if let tracker = cameraTracker {
+                    let hits = tracker.raycast(query)
+                    if let target = hits.first {
+                        if let prevAnchor = subjectAnchor {
+                            tracker.remove(anchor: prevAnchor)
+                        }
+                        let anchor = ARAnchor(transform: target.worldTransform)
+                        tracker.add(anchor: anchor)
+                        subjectAnchor = anchor
+                        let trackingPosition = matrix_multiply(anchor.transform, SIMD4<Float>(0, 0, 0, 1))
+                        
+                        visualizer.trackingPosition = trackingPosition
                     }
-                    let anchor = ARAnchor(transform: target.worldTransform)
-                    cameraTracker.add(anchor: anchor)
-                    subjectAnchor = anchor
-                    let trackingPosition = matrix_multiply(anchor.transform, SIMD4<Float>(0, 0, 0, 1))
-
-                    visualizer.trackingPosition = trackingPosition
                 }
             }
         }
