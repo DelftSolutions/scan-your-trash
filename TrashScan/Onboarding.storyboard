@@ -42,6 +42,7 @@
                                 <constraints>
                                     <constraint firstAttribute="width" constant="240" id="P3w-r9-eAi"/>
                                 </constraints>
+                                <color key="tintColor" systemColor="systemYellowColor"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Start Scan">
                                     <backgroundConfiguration key="background" image="Button_Inset33" imageContentMode="redraw"/>
@@ -76,7 +77,7 @@
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Learn more about ScanYourTrash"/>
                                 <connections>
-                                    <segue destination="bsn-eo-U4B" kind="show" id="xBG-IW-Aql"/>
+                                    <segue destination="Ffb-oR-bjA" kind="custom" identifier="https://trashscan.de" customClass="OpenURLSegue" customModule="TrashScan" customModuleProvider="target" animates="NO" id="uey-P0-Vvu"/>
                                 </connections>
                             </button>
                         </subviews>
@@ -108,6 +109,14 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="7rR-Ct-GwU" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1356.4885496183206" y="45.774647887323944"/>
+        </scene>
+        <!--Storyboard Reference-->
+        <scene sceneID="XMx-U5-OcU">
+            <objects>
+                <viewControllerPlaceholder id="Ffb-oR-bjA" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="bbU-dA-ZIG" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1315" y="512"/>
         </scene>
         <!--View Controller-->
         <scene sceneID="xNK-Ll-1d3">
@@ -189,22 +198,6 @@ a good scan</string>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="6PR-6V-TGb" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="2265" y="46"/>
-        </scene>
-        <!--View Controller-->
-        <scene sceneID="p5M-bT-Wsk">
-            <objects>
-                <viewController id="bsn-eo-U4B" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="dKG-wm-lFN">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <viewLayoutGuide key="safeArea" id="5CF-qt-CZn"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                    </view>
-                    <navigationItem key="navigationItem" id="MLP-DT-99r"/>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="tz0-gW-r13" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="1356" y="835"/>
         </scene>
         <!--Request Camera Permission View Controller-->
         <scene sceneID="bOr-p9-YPs">
@@ -408,7 +401,7 @@ a good scan</string>
                                 <nil key="highlightedColor"/>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="4G9-vD-gBo">
-                                <rect key="frame" x="155.33333333333334" y="371.33333333333331" width="82.666666666666657" height="34.333333333333314"/>
+                                <rect key="frame" x="64" y="371.33333333333331" width="265" height="34.333333333333314"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Tell me!">
                                     <backgroundConfiguration key="background" image="Button_Inset33" imageContentMode="redraw"/>
@@ -441,6 +434,7 @@ a good scan</string>
                             <constraint firstItem="F8c-Ph-e5U" firstAttribute="trailing" secondItem="wGa-h1-xFI" secondAttribute="trailing" constant="32" id="d7W-lQ-dcS"/>
                             <constraint firstItem="wGa-h1-xFI" firstAttribute="bottom" secondItem="MoK-O5-e7f" secondAttribute="bottom" constant="32" id="eHV-ZO-45z"/>
                             <constraint firstItem="EUJ-uU-JIx" firstAttribute="leading" secondItem="wGa-h1-xFI" secondAttribute="leading" constant="32" id="eSy-A8-wbM"/>
+                            <constraint firstItem="4G9-vD-gBo" firstAttribute="width" secondItem="uvJ-HS-Jbr" secondAttribute="width" id="emh-Zx-LMP"/>
                             <constraint firstItem="8rd-VC-iX5" firstAttribute="top" secondItem="fYq-0Y-ZHL" secondAttribute="top" id="jem-CN-dda"/>
                             <constraint firstItem="uvJ-HS-Jbr" firstAttribute="leading" secondItem="wGa-h1-xFI" secondAttribute="leading" constant="32" id="mU8-YY-4eU"/>
                             <constraint firstItem="uvJ-HS-Jbr" firstAttribute="top" secondItem="EUJ-uU-JIx" secondAttribute="bottom" constant="16" id="sdf-z0-Hb5"/>
@@ -540,6 +534,9 @@ a good scan</string>
         <image name="Yellow" width="441" height="956"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemYellowColor">
+            <color red="1" green="0.80000000000000004" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

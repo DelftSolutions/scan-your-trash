@@ -16,14 +16,16 @@ enum ScannerError : Error
 
 protocol ScannerDelegate : AnyObject
 {
-    func onScannerInitialized();
-    func onRecordingStartFailed();
-    func onRecordingForciblyStopped();
-    func onRecordingProcessing();
+    func onScannerInitialized()
+    func onRecordingStartFailed()
+    func onRecordingForciblyStopped()
+    func onRecordingProcessing()
     func onRequestMetadata()
+    func onVideoWritingProgress(progress: Double)
+    func onVideoWritten(video: URL)
 }
 
-class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocationManagerDelegate
+class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocationManagerDelegate, AnalysisProgressDelegate, MetadataWriterProgressDelegate
 {
     let maxRecordDuration: TimeInterval = 10
     
@@ -46,8 +48,9 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
     var lastRaycast: TimeInterval? = nil
     var previewUrl: URL?
     var hasSignaledInitialization: Bool = false
+    var hasStarted = false
     
-    var analysisTask: Task<[Any], any Error>? = nil
+    var analysisTask: Task<[ContainerWriter.AnalysisSample], any Error>? = nil
     
     override init() {
         super.init()
@@ -56,6 +59,12 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
     }
     
     func start() {
+        print("start")
+        if hasStarted {
+            print("already running")
+            return
+        }
+        hasStarted = true
         lastRaycast = nil
         
         if #available(iOS 16.0, *) {
@@ -91,6 +100,12 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
     
     func stop()
     {
+        print("stop")
+        if !hasStarted
+        {
+            return
+        }
+        hasStarted = false
         locationManager.stopUpdatingLocation()
         
         cameraTracker.run(arConfig, options: [.resetTracking, .removeExistingAnchors, .resetSceneReconstruction, .stopTrackedRaycasts])
@@ -114,7 +129,9 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
         if cameraTracker.currentFrame == nil {
             return
         }
-        containerWriter = try? ContainerWriter(lastFrame: cameraTracker.currentFrame!, saliency: visualizer.lastObjectSaliency!.pixelBuffer, location: locationManager.location?.coordinate, depthEnabled: arConfig.frameSemantics.contains(.sceneDepth))
+        let worldPos = subjectAnchor!.transform.columns.3
+        
+        containerWriter = try? ContainerWriter(lastFrame: cameraTracker.currentFrame!, saliency: visualizer.lastObjectSaliency!.pixelBuffer, location: locationManager.location?.coordinate, depthEnabled: arConfig.frameSemantics.contains(.sceneDepth), targetWorldPosition: SIMD3<Float>(worldPos.x, worldPos.y, worldPos.z))
         if containerWriter == nil
         {
             if let delegate = delegate {
@@ -143,14 +160,18 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
                 delegate.onRecordingProcessing()
             }
             Task { @MainActor in
-                await container.stopRecording()
-                previewUrl = container.previewURL
-                if let delegate = delegate {
-                    cameraTracker.pause()
-                    delegate.onRequestMetadata()
-                    
-                    analysisTask = containerWriter!.analyzeRecordedData();
-                }
+                container.stopRecording(callback: {
+                    Task { @MainActor in
+                        self.previewUrl = container.previewURL
+                        if let delegate = self.delegate {
+                            self.hasStarted = false
+                            self.cameraTracker.pause()
+                            delegate.onRequestMetadata()
+                            
+                            self.analysisTask = self.containerWriter!.analyzeRecordedData(delegate: self);
+                        }
+                    }
+                })
             }
         }
     }
@@ -356,10 +377,30 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
         start()
     }
     
-    func setMetadata(recycleType: String, recycleLogo: UIImage?)
+    func writeMetadata(recycleType: String, recycleLogo: UIImage?) async
     {
         if let containerWriter = containerWriter {
-            containerWriter.setMetadata(recycleType: recycleType, recycleLogo: recycleLogo)
+            await containerWriter.writeMetadata(recycleType: recycleType, recycleLogo: recycleLogo, analysis: self.analysisTask!, delegate: self)
+        }
+    }
+    
+    func onAnalysisProgress(_ progress: Double) {
+        print("Analysis: \(progress * 0.7)")
+        if let delegate = delegate {
+            delegate.onVideoWritingProgress(progress: progress * 0.7)
+        }
+    }
+    
+    func onMetadataWriterProgress(_ progress: Double) {
+        print("Writing: \(progress * 0.3 + 0.7)")
+        if let delegate = delegate {
+            delegate.onVideoWritingProgress(progress: progress * 0.3 + 0.7)
+        }
+    }
+    
+    func onMetadataWritten(video: URL) {
+        if let delegate = delegate {
+            delegate.onVideoWritten(video: video)
         }
     }
 }

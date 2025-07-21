@@ -38,6 +38,9 @@
                     </label>
                     <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="ehH-PM-LZh">
                         <rect key="frame" x="16" y="439" width="51" height="31"/>
+                        <connections>
+                            <action selector="onPermissionToggled:" destination="vJa-Pq-nXN" eventType="valueChanged" id="aS0-bR-4uZ"/>
+                        </connections>
                     </switch>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="This video can be used for commercial research purposes" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yUA-Sv-MVu">
                         <rect key="frame" x="81" y="434.33333333333331" width="296" height="40.666666666666686"/>
@@ -45,18 +48,24 @@
                         <nil key="textColor"/>
                         <nil key="highlightedColor"/>
                     </label>
-                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="uq2-pe-WCC">
+                    <button opaque="NO" contentMode="scaleToFill" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="uq2-pe-WCC">
                         <rect key="frame" x="328" y="75" width="49" height="35"/>
                         <state key="normal" title="Button"/>
                         <buttonConfiguration key="configuration" style="plain" image="square.and.arrow.up" catalog="system"/>
+                        <connections>
+                            <action selector="shareVideo" destination="vJa-Pq-nXN" eventType="primaryActionTriggered" id="vhA-G4-Ebf"/>
+                        </connections>
                     </button>
                     <button opaque="NO" contentMode="scaleToFill" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ZeG-Qb-VBk">
-                        <rect key="frame" x="298" y="483" width="79" height="35"/>
+                        <rect key="frame" x="298.33333333333331" y="483" width="78.666666666666686" height="35"/>
                         <state key="normal" title="Button"/>
                         <buttonConfiguration key="configuration" style="filled" title="Upload"/>
+                        <connections>
+                            <action selector="uploadVideo:" destination="vJa-Pq-nXN" eventType="primaryActionTriggered" id="pBo-1U-N9d"/>
+                        </connections>
                     </button>
                     <progressView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Wnc-4m-S9j">
-                        <rect key="frame" x="16" y="498.33333333333331" width="266" height="4"/>
+                        <rect key="frame" x="16" y="498.33333333333331" width="266.33333333333331" height="4"/>
                     </progressView>
                 </subviews>
                 <viewLayoutGuide key="safeArea" id="GNs-iI-XOl"/>
@@ -86,6 +95,12 @@
             </view>
             <modalFormSheetSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
             <connections>
+                <outlet property="materialDescriptionLabel" destination="Bq5-Dg-a8e" id="VBY-Pk-ZTh"/>
+                <outlet property="materialRecyclabilityLabel" destination="Am0-3K-J9H" id="mnQ-Ov-3Q4"/>
+                <outlet property="permissionToggle" destination="ehH-PM-LZh" id="808-ZN-cNM"/>
+                <outlet property="progressBar" destination="Wnc-4m-S9j" id="YON-LA-LSm"/>
+                <outlet property="shareButton" destination="uq2-pe-WCC" id="fdE-6Q-qah"/>
+                <outlet property="uploadButton" destination="ZeG-Qb-VBk" id="VNR-Tg-E0E"/>
                 <outlet property="videoPlayerPlaceholder" destination="F1e-Pi-Wk3" id="RGO-lC-kci"/>
             </connections>
             <point key="canvasLocation" x="-367.17557251908397" y="-8.4507042253521139"/>

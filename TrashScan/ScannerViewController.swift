@@ -12,6 +12,7 @@ import CoreLocation
 import ARKit
 
 class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataViewControllerDelegate, PreviewSubmissionViewControllerDelegate {
+
     @IBOutlet weak var renderView: MTKView!
     @IBOutlet weak var recordButton: UIView!
     @IBOutlet weak var activityIndicator: UIActivityIndicatorView!
@@ -19,8 +20,11 @@ class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataV
     var heavyFeedbackGenerator: UIImpactFeedbackGenerator!
     var lightFeedbackGenerator: UIImpactFeedbackGenerator!
     
+    weak var previewViewController: PreviewSubmisisonViewController?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
+        print("viewDidLoad")
         
         if #available(iOS 17.5, *) {
             heavyFeedbackGenerator = UIImpactFeedbackGenerator(style: .heavy, view: self.view)
@@ -54,13 +58,12 @@ class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataV
             return;
         }
         
-        scanner = Scanner()
-        
-        scanner.delegate = self
-        scanner.start()
-        renderView.device = MTLCreateSystemDefaultDevice()
-        renderView.delegate = scanner!.visualizer
-        scanner!.visualizer.recordButton = recordButton
+        self.scanner = Scanner()
+            
+        self.scanner.delegate = self
+        self.renderView.device = MTLCreateSystemDefaultDevice()
+        self.renderView.delegate = self.scanner!.visualizer
+        self.scanner!.visualizer.recordButton = self.recordButton
     }
     
     func failInitialization(message: String) {
@@ -91,12 +94,14 @@ class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataV
     func onScannerInitialized() {
         activityIndicator.stopAnimating()
     }
-
+    
     override func viewDidDisappear(_ animated: Bool) {
-        scanner!.stop();
+        print("viewDidDisappear")
+        scanner.stop();
     }
     
     override func viewDidAppear(_ animated: Bool) {
+        print("viewDidAppear")
         scanner.start();
     }
     
@@ -120,19 +125,21 @@ class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataV
     }
     
     func requestMetadataViewDidComplete(_ viewController: RequestMetadataViewController, plasticType: String, image: UIImage?) {
-        scanner.setMetadata(recycleType: plasticType, recycleLogo: image)
-        
         let nibContents = Bundle.main.loadNibNamed("PreviewSubmissionView", owner: self, options: nil)!
         
         let newViewController = nibContents[0] as! PreviewSubmisisonViewController
         newViewController.delegate = self
         if let url = scanner.previewUrl {
-            newViewController.setVideo(url: url)
+            newViewController.setVideo(url: url, sampleDescription: RecyclingCode.create(fromString: plasticType))
         }
+        previewViewController = newViewController
         viewController.dismiss(animated: true) {
             self.present(newViewController, animated: true)
         }
-
+        
+        Task {
+            await scanner.writeMetadata(recycleType: plasticType, recycleLogo: image)
+        }
     }
     
     func requestMetadataViewDidClose(_ viewController: PreviewSubmisisonViewController) {
@@ -142,5 +149,16 @@ class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataV
     func requestMetadataViewDidComplete(_ viewController: PreviewSubmisisonViewController) {
         
     }
+    
+    func onVideoWritingProgress(progress: Double) {
+        if let controller = previewViewController {
+            controller.onVideoWritingProgress(progress: progress)
+        }
+    }
+    
+    func onVideoWritten(video: URL) {
+        if let controller = previewViewController {
+            controller.onVideoWritten(video: video)
+        }
+    }
 }
-

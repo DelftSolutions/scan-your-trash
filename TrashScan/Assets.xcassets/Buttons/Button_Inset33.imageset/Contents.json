@@ -12,7 +12,7 @@
         },
         "center" : {
           "height" : 1,
-          "mode" : "stretch",
+          "mode" : "tile",
           "width" : 1
         },
         "mode" : "9-part"
