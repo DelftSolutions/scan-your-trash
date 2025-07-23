@@ -1,7 +1,7 @@
 {
   "images" : [
     {
-      "filename" : "Recycling_Codes_Paper_20_PAP-1.svg",
+      "filename" : "Recycling_Codes_Paper_20_PAP-white.svg",
       "idiom" : "universal",
       "scale" : "1x"
     },
@@ -12,7 +12,6 @@
           "value" : "light"
         }
       ],
-      "filename" : "Recycling_Codes_Paper_20_PAP-1 1.svg",
       "idiom" : "universal",
       "scale" : "1x"
     },
@@ -23,7 +22,6 @@
           "value" : "dark"
         }
       ],
-      "filename" : "Recycling_Codes_Paper_20_PAP-white.svg",
       "idiom" : "universal",
       "scale" : "1x"
     },

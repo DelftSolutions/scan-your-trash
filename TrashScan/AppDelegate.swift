@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import Sentry
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -13,6 +14,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        
+        SentrySDK.start { options in
+            options.dsn = "https://0a2895041c4d415391a9a224264e652b@sentry.ws.maxmaton.nl/69"
+            options.tracesSampleRate = nil
+            options.enableAppHangTrackingV2 = true
+        }
         
         registerDefaultsFromSettingsBundle()
         

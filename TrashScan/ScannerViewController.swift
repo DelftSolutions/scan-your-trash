@@ -12,11 +12,10 @@ import CoreLocation
 import ARKit
 
 class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataViewControllerDelegate, PreviewSubmissionViewControllerDelegate {
-    
-
     @IBOutlet weak var renderView: MTKView!
     @IBOutlet weak var recordButton: UIView!
     @IBOutlet weak var activityIndicator: UIActivityIndicatorView!
+    @IBOutlet weak var pandaHead: UIImageView!
     var scanner: Scanner!
     var heavyFeedbackGenerator: UIImpactFeedbackGenerator!
     var lightFeedbackGenerator: UIImpactFeedbackGenerator!
@@ -67,13 +66,6 @@ class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataV
         self.scanner!.visualizer.recordButton = self.recordButton
     }
     
-    func failInitialization(message: String) {
-        let controller = UIAlertController(title: "Error", message: message, preferredStyle: .alert);
-        controller.addAction(UIAlertAction(title: "OK", style: .default, handler: { action in
-            //TODO: start from scratch?
-        }))
-    }
-    
     @IBAction func onRecordButtonPressed(_ sender: Any) {
         if (scanner.recording)
         {
@@ -84,7 +76,6 @@ class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataV
     }
     
     func onRecordingStartFailed() {
-        //Maybe shake button too?
         heavyFeedbackGenerator.impactOccurred()
     }
     
@@ -154,6 +145,20 @@ class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataV
     func onVideoWritten(video: URL) {
         if let controller = previewViewController {
             controller.onVideoWritten(video: video)
+        }
+    }
+    
+    func onScannerState(state: ScannerState) {
+        switch (state)
+        {
+        case .initializing:
+            pandaHead.image = UIImage(named: "PandaHeadWink")
+            break
+        case .ready:
+            pandaHead.image = UIImage(named: "PandaHeadHappy")
+            break
+        case .excessiveMotion, .insufficientFeatures, .notAvailable:
+            pandaHead.image = UIImage(named: "PandaHeadTalk")
         }
     }
 }

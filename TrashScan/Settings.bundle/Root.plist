@@ -20,7 +20,7 @@
 			<key>Key</key>
 			<string>storage_server_preference</string>
 			<key>DefaultValue</key>
-			<string>https://storage.trashscan.de</string>
+			<string>https://storage.hutspotnet.nl</string>
 			<key>IsSecure</key>
 			<false/>
 			<key>KeyboardType</key>
@@ -38,7 +38,7 @@
 			<key>Key</key>
 			<string>storage_bucket_preference</string>
 			<key>DefaultValue</key>
-			<string>aalen_trashscan</string>
+			<string>ds-dummy-01</string>
 		</dict>
 		<dict>
 			<key>Type</key>
@@ -48,7 +48,7 @@
 			<key>Key</key>
 			<string>storage_key_preference</string>
 			<key>DefaultValue</key>
-			<string>foo</string>
+			<string>3LN15GYBGXM8JEP2J7D9</string>
 			<key>IsSecure</key>
 			<true/>
 		</dict>
@@ -60,7 +60,7 @@
 			<key>Key</key>
 			<string>storage_secret_preference</string>
 			<key>DefaultValue</key>
-			<string>bar</string>
+			<string>4tgVnXW14O9LC1KS20pxOCYAdj0c7BN83Mah0Nzf</string>
 			<key>IsSecure</key>
 			<true/>
 		</dict>

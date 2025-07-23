@@ -8,6 +8,7 @@
 import UIKit
 import AVKit
 import AWSS3
+import Network
 
 protocol PreviewSubmissionViewControllerDelegate
 {
@@ -15,13 +16,14 @@ protocol PreviewSubmissionViewControllerDelegate
 }
 
 class PreviewSubmisisonViewController: UIViewController {
-    @IBOutlet var videoPlayerPlaceholder: UIView!
-    @IBOutlet var progressBar: UIProgressView!
-    @IBOutlet var shareButton: UIButton!
-    @IBOutlet var uploadButton: UIButton!
-    @IBOutlet var permissionToggle: UISwitch!
-    @IBOutlet var materialDescriptionLabel: UILabel!
-    @IBOutlet var materialRecyclabilityLabel: UILabel!
+    @IBOutlet weak var videoPlayerPlaceholder: UIView!
+    @IBOutlet weak var progressBar: UIProgressView!
+    @IBOutlet weak var shareButton: UIButton!
+    @IBOutlet weak var uploadButton: UIButton!
+    @IBOutlet weak var permissionToggle: UISwitch!
+    @IBOutlet weak var materialDescriptionLabel: UILabel!
+    @IBOutlet weak var materialRecyclabilityLabel: UILabel!
+    @IBOutlet weak var recyclingCodeView: RecyclingCodeView!
     
     var videoPlayer =  AVPlayerViewController()
     var test: AVQueuePlayer!
@@ -31,6 +33,8 @@ class PreviewSubmisisonViewController: UIViewController {
     var videoWriteFinished = false
     var sampleDescription: RecyclingCode?
     let uuid = UUID()
+    let networkMonitor = NWPathMonitor()
+    var path: NWPath?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -48,6 +52,35 @@ class PreviewSubmisisonViewController: UIViewController {
         videoPlayer.speeds = [AVPlaybackSpeed(rate: 1.0, localizedName: "1x"), AVPlaybackSpeed(rate: 0.1, localizedName: "0.1x")]
         addChild(videoPlayer)
         videoPlayer.didMove(toParent: self)
+        
+        networkMonitor.pathUpdateHandler = self.onNetworkChange(path:)
+        networkMonitor.start(queue: .global(qos: .background))
+    }
+    
+    func onNetworkChange(path: NWPath) {
+        DispatchQueue.main.async {
+            self.path = path
+            
+            var image: String? = nil
+            
+            if path.usesInterfaceType(.wifi) {
+                image = "wifi"
+            }
+            if path.usesInterfaceType(.cellular) {
+                image = "antenna.radiowaves.left.and.right"
+            }
+            if path.status == .unsatisfied {
+                image = "antenna.radiowaves.left.and.right.slash"
+            }
+            
+            var config = self.uploadButton.configuration!
+            config.image = nil
+            if let key = image {
+                config.image = UIImage(systemName: key)
+            }
+            self.uploadButton.configuration = config
+            self.onPermissionToggled(self)
+        }
     }
     
     func setVideo(url: URL, sampleDescription: RecyclingCode?) {
@@ -55,6 +88,17 @@ class PreviewSubmisisonViewController: UIViewController {
         self.sampleDescription = sampleDescription
         materialDescriptionLabel.text = sampleDescription?.description ?? "Unknown"
         materialRecyclabilityLabel.text = sampleDescription?.recyclability ?? "We don't know what this is."
+        recyclingCodeView.isHidden = sampleDescription == nil
+        recyclingCodeView.recyclingCode = ""
+        recyclingCodeView.recyclingIdentifier = ""
+        if let code = sampleDescription?.code {
+            recyclingCodeView.recyclingCode = String(code)
+        }
+        if let identifier = sampleDescription?.label {
+            recyclingCodeView.recyclingIdentifier = identifier
+        }
+        
+        
         let item = AVPlayerItem(url: url)
         let player = AVQueuePlayer(items: [])
         looper = AVPlayerLooper(player: player, templateItem: item)
@@ -70,8 +114,8 @@ class PreviewSubmisisonViewController: UIViewController {
         }
     }
     
-    override func viewWillDisappear(_ animated: Bool) {
-        super.viewWillDisappear(animated)
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
         
         if let delegate = delegate {
             delegate.previewViewDidClose(self)
@@ -112,6 +156,9 @@ class PreviewSubmisisonViewController: UIViewController {
         
         if permissionToggle.isOn {
             uploadButton.isEnabled = true
+            if let path = self.path {
+                uploadButton.isEnabled = path.status != .unsatisfied
+            }
         } else {
             uploadButton.isEnabled = false
         }
@@ -119,6 +166,43 @@ class PreviewSubmisisonViewController: UIViewController {
     
     @IBAction func uploadVideo(_ sender: Any)
     {
+        let bytesize = try? FileManager.default.attributesOfItem(atPath: shareVideoURL!.path)[.size]
+        var mbsize: Int? = nil
+        if let bytesize = bytesize {
+            let mbfloat = Float(bytesize as! Int) / 1024.0 / 1024.0
+            mbsize = Int(ceil(mbfloat))
+        }
+        if let path = self.path {
+            if path.isConstrained {
+                let alert = UIAlertController(title: "Constrained Bandwidth", message: "This will upload this video of \(mbsize ?? 500)MB over a constrained connection. Are you sure?", preferredStyle: .alert)
+                alert.addAction(UIAlertAction(title: "OK", style: .default, handler: { (_) in
+                    self.startUploadVideo()
+                }))
+                alert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: { (_) in
+                    
+                }))
+                self.present(alert, animated: true)
+                return
+            }
+            if path.isExpensive {
+                let alert = UIAlertController(title: "Expensive Bandwidth", message: "This will upload this video of \(mbsize ?? 500)MB over an expensive connection. Are you sure?", preferredStyle: .alert)
+                alert.addAction(UIAlertAction(title: "OK", style: .default, handler: { (_) in
+                    self.startUploadVideo()
+                }))
+                alert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: { (_) in
+                    
+                }))
+                self.present(alert, animated: true)
+                return
+            }
+        }
+        startUploadVideo()
+    }
+    
+    func startUploadVideo()
+    {
+        print("uploading video")
+        
         permissionToggle.isEnabled = false
         uploadButton.isEnabled = false
         var config = uploadButton.configuration!
@@ -150,12 +234,11 @@ class PreviewSubmisisonViewController: UIViewController {
                 self.progressBar.progress = Float(progress.completedUnitCount) / Float(progress.totalUnitCount)
             }
         }
-        let task = transferUtility.uploadFile(shareVideoURL!, bucket: bucket, key: uploadKey, contentType: "video/quicktime", expression: delegate)
-        task.continueWith { task in
-            let result = task.result as AWSS3TransferUtilityUploadTask?
-            if task.isFaulted || result!.status != .completed {
-                print(task.error)
-                print(result?.status)
+        let task = transferUtility.uploadFile(shareVideoURL!, bucket: bucket, key: uploadKey, contentType: "video/quicktime", expression: delegate) { task, error in
+            
+            if let error = error
+            {
+                print(error)
                 DispatchQueue.main.async {
                     self.progressBar.progress = 0
                     
@@ -167,7 +250,6 @@ class PreviewSubmisisonViewController: UIViewController {
                     self.permissionToggle.isEnabled = true
                 }
             } else {
-                print(task.result)
                 DispatchQueue.main.async {
                     self.progressBar.progress = 1
                     
@@ -177,7 +259,6 @@ class PreviewSubmisisonViewController: UIViewController {
                     self.uploadButton.configuration = buttonConfig
                 }
             }
-            return 0
         }
     }
 }

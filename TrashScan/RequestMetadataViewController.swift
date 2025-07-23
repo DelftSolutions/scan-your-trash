@@ -19,8 +19,8 @@ protocol RequestMetadataViewControllerDelegate
     var delegate: RequestMetadataViewControllerDelegate? = nil
     var suppressCloseCallback = false
     var result: UIImage? = nil
-    @IBOutlet var logoImageView: UIImageView!
-    @IBOutlet var plasticTypeTextField: UITextField!
+    @IBOutlet weak var logoImageView: UIImageView!
+    @IBOutlet weak var plasticTypeTextField: UITextField!
     
     @IBAction func didTapLogoImageView(_ sender: Any)
     {

@@ -1,12 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="8yq-Kb-GZv">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <accessibilityOverrides dynamicTypePreference="3"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
+    <customFonts key="customFonts">
+        <array key="ShareTech-Regular.ttf">
+            <string>ShareTech-Regular</string>
+        </array>
+        <array key="SourceCodePro-Regular.ttf">
+            <string>SourceCodePro-Regular</string>
+        </array>
+    </customFonts>
     <scenes>
         <!--Onboarding Controller-->
         <scene sceneID="wyb-qC-2h3">
@@ -37,21 +47,22 @@
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="White" translatesAutoresizingMaskIntoConstraints="NO" id="Utx-8d-YkG">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                             </imageView>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="0Gr-Sl-o54">
-                                <rect key="frame" x="76.666666666666686" y="600.66666666666663" width="240" height="34.333333333333371"/>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="0Gr-Sl-o54" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
+                                <rect key="frame" x="76.666666666666686" y="603" width="240" height="34"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="240" id="P3w-r9-eAi"/>
                                 </constraints>
-                                <color key="tintColor" systemColor="systemYellowColor"/>
+                                <color key="tintColor" name="Yellow"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Start Scan">
                                     <backgroundConfiguration key="background" image="Button_Inset33" imageContentMode="redraw"/>
+                                    <fontDescription key="titleFontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
                                 </buttonConfiguration>
                                 <connections>
                                     <segue destination="nCj-0b-Smx" kind="show" id="OfS-Y9-RcD"/>
                                 </connections>
                             </button>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="FullPanda" translatesAutoresizingMaskIntoConstraints="NO" id="ZyF-Cn-4Bc">
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="PandaFullTalk" translatesAutoresizingMaskIntoConstraints="NO" id="ZyF-Cn-4Bc">
                                 <rect key="frame" x="8" y="48" width="377" height="300"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="300" id="NHl-Hc-Hbo"/>
@@ -66,16 +77,17 @@
                                     <constraint firstAttribute="height" constant="140" id="RFb-gM-Pfi"/>
                                 </constraints>
                             </imageView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Help us teach Trashpanda how to recognize trash and recycle " textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="wfw-e8-bei">
-                                <rect key="frame" x="32" y="512" width="329" height="40.666666666666629"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Help us teach Trashpanda how to recognize trash and recycle " textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="wfw-e8-bei" customClass="ScalableLabel" customModule="TrashScan" customModuleProvider="target">
+                                <rect key="frame" x="32" y="512" width="329" height="43"/>
+                                <fontDescription key="fontDescription" name="SourceCodePro-Regular" family="Source Code Pro" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ks0-zy-MsN">
-                                <rect key="frame" x="48" y="741" width="297" height="35"/>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="Learn more about ScanYourTrash"/>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="detailDisclosure" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ks0-zy-MsN" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
+                                <rect key="frame" x="48" y="741.66666666666663" width="297" height="34.333333333333371"/>
+                                <buttonConfiguration key="configuration" style="plain" title="Learn more about ScanYourTrash">
+                                    <fontDescription key="titleFontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
+                                </buttonConfiguration>
                                 <connections>
                                     <segue destination="Ffb-oR-bjA" kind="custom" identifier="https://trashscan.de" customClass="OpenURLSegue" customModule="TrashScan" customModuleProvider="target" animates="NO" id="uey-P0-Vvu"/>
                                 </connections>
@@ -88,6 +100,7 @@
                             <constraint firstItem="ZyF-Cn-4Bc" firstAttribute="leading" secondItem="JFA-vw-pxu" secondAttribute="leading" constant="8" id="A7V-uX-udJ"/>
                             <constraint firstItem="0Gr-Sl-o54" firstAttribute="top" secondItem="wfw-e8-bei" secondAttribute="bottom" constant="48" id="Fxa-aK-dHP"/>
                             <constraint firstItem="0Gr-Sl-o54" firstAttribute="centerX" secondItem="JFA-vw-pxu" secondAttribute="centerX" id="HQ3-fM-419"/>
+                            <constraint firstItem="ks0-zy-MsN" firstAttribute="top" relation="greaterThanOrEqual" secondItem="0Gr-Sl-o54" secondAttribute="bottom" id="HQV-gN-PVb"/>
                             <constraint firstAttribute="bottom" secondItem="Utx-8d-YkG" secondAttribute="bottom" id="IIQ-2S-ygw"/>
                             <constraint firstItem="wfw-e8-bei" firstAttribute="leading" secondItem="KV2-HT-fBv" secondAttribute="leading" constant="32" id="N03-pe-aWf"/>
                             <constraint firstAttribute="trailing" secondItem="ZyF-Cn-4Bc" secondAttribute="trailing" constant="8" id="Oem-Iv-2cb"/>
@@ -118,10 +131,10 @@
             </objects>
             <point key="canvasLocation" x="1315" y="512"/>
         </scene>
-        <!--View Controller-->
+        <!--Skippable Onboarding View Controller-->
         <scene sceneID="xNK-Ll-1d3">
             <objects>
-                <viewController id="nCj-0b-Smx" sceneMemberID="viewController">
+                <viewController id="nCj-0b-Smx" customClass="SkippableOnboardingViewController" customModule="TrashScan" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="GtK-me-ngE">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -130,11 +143,11 @@
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                             </imageView>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="redraw" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="SpeechFrame" translatesAutoresizingMaskIntoConstraints="NO" id="5eb-KE-HKl">
-                                <rect key="frame" x="32" y="226.00000000000003" width="329" height="262.66666666666674"/>
+                                <rect key="frame" x="32" y="226" width="329" height="257"/>
                             </imageView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="You want to start scanning?" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tYR-Cq-RgD">
-                                <rect key="frame" x="64" y="258" width="265" height="20.333333333333314"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="You want to start scanning?" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tYR-Cq-RgD" customClass="ScalableLabel" customModule="TrashScan" customModuleProvider="target">
+                                <rect key="frame" x="64" y="258" width="265" height="19.333333333333314"/>
+                                <fontDescription key="fontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
@@ -145,29 +158,39 @@
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="eWs-aX-B9l">
-                                <rect key="frame" x="64" y="294.33333333333331" width="265" height="61"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="eWs-aX-B9l" customClass="ScalableLabel" customModule="TrashScan" customModuleProvider="target">
+                                <rect key="frame" x="64" y="293.33333333333331" width="265" height="57.666666666666686"/>
                                 <string key="text">First we need to review
 some rules for what makes
 a good scan</string>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <fontDescription key="fontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="hNk-Rz-Oze">
-                                <rect key="frame" x="155.33333333333334" y="371.33333333333331" width="82.666666666666657" height="34.333333333333314"/>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="hNk-Rz-Oze" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
+                                <rect key="frame" x="76.666666666666686" y="367" width="240" height="34"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="240" id="4mT-FX-GvY"/>
+                                </constraints>
+                                <color key="tintColor" name="Yellow"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Tell me!">
                                     <backgroundConfiguration key="background" image="Button_Inset33" imageContentMode="redraw"/>
+                                    <fontDescription key="titleFontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
                                 </buttonConfiguration>
                                 <connections>
                                     <segue destination="3KC-HV-inJ" kind="show" id="5J7-5s-HQK"/>
                                 </connections>
                             </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="9rV-5G-Bgy">
-                                <rect key="frame" x="169" y="421.66666666666669" width="55" height="35"/>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="9rV-5G-Bgy" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
+                                <rect key="frame" x="171" y="417" width="51.333333333333343" height="34"/>
                                 <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="skip"/>
+                                <buttonConfiguration key="configuration" style="plain" title="skip">
+                                    <fontDescription key="titleFontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="skipOnboarding:" destination="nCj-0b-Smx" eventType="primaryActionTriggered" id="qXZ-I5-2w6"/>
+                                </connections>
                             </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="m3h-Ds-nhi"/>
@@ -194,15 +217,22 @@ a good scan</string>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="9Oa-Eb-8e7"/>
+                    <connections>
+                        <segue destination="guk-EM-qie" kind="show" identifier="onCameraRestricted" id="UZN-vG-xEB"/>
+                        <segue destination="5rX-qj-Oyv" kind="show" identifier="onCameraDenied" id="KSx-7E-M8c"/>
+                        <segue destination="Cky-vc-EuM" kind="show" identifier="requestLocationPermission" id="AAg-Ja-Sv0"/>
+                        <segue destination="3KC-HV-inJ" kind="show" identifier="requestCameraPermission" id="QEu-yV-ae4"/>
+                        <segue destination="9XY-ew-02H" kind="custom" identifier="startScanner" customClass="ReplaceRootViewSegue" customModule="TrashScan" customModuleProvider="target" id="XSS-zg-Zua"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="6PR-6V-TGb" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="2265" y="46"/>
+            <point key="canvasLocation" x="2264.8854961832062" y="45.774647887323944"/>
         </scene>
         <!--Request Camera Permission View Controller-->
         <scene sceneID="bOr-p9-YPs">
             <objects>
-                <viewController id="3KC-HV-inJ" customClass="RequestCameraPermissionViewController" customModule="TrashScan" sceneMemberID="viewController">
+                <viewController id="3KC-HV-inJ" customClass="RequestCameraPermissionViewController" customModule="TrashScan" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="LuM-bj-KGt">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -213,9 +243,9 @@ a good scan</string>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="redraw" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" image="SpeechFrame" translatesAutoresizingMaskIntoConstraints="NO" id="5N9-KV-AZz">
                                 <rect key="frame" x="32" y="226" width="329" height="237"/>
                             </imageView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Guidance here" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Arl-D6-6Hi">
-                                <rect key="frame" x="64" y="258" width="265" height="20.333333333333314"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Guidance here" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Arl-D6-6Hi" customClass="ScalableLabel" customModule="TrashScan" customModuleProvider="target">
+                                <rect key="frame" x="64" y="258" width="265" height="19.333333333333314"/>
+                                <fontDescription key="fontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
@@ -226,17 +256,22 @@ a good scan</string>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="This is how you should scan:" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2dk-O0-YUX">
-                                <rect key="frame" x="64" y="294.33333333333331" width="265" height="20.333333333333314"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="This is how you should scan:" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2dk-O0-YUX" customClass="ScalableLabel" customModule="TrashScan" customModuleProvider="target">
+                                <rect key="frame" x="64" y="293.33333333333331" width="265" height="19.333333333333314"/>
+                                <fontDescription key="fontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="J7T-gA-D1j">
-                                <rect key="frame" x="143.33333333333334" y="346.66666666666669" width="106.33333333333334" height="34"/>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="J7T-gA-D1j" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
+                                <rect key="frame" x="76.666666666666686" y="344.66666666666669" width="240" height="34"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="240" id="DpV-8I-zXF"/>
+                                </constraints>
+                                <color key="tintColor" name="Yellow"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Let's scan!">
                                     <backgroundConfiguration key="background" image="Button_Inset33" imageContentMode="redraw"/>
+                                    <fontDescription key="titleFontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
                                 </buttonConfiguration>
                                 <connections>
                                     <action selector="requestCameraPermission:" destination="3KC-HV-inJ" eventType="primaryActionTriggered" id="2YM-L8-isq"/>
@@ -273,7 +308,7 @@ a good scan</string>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="IRW-vQ-8wR" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="3116.7938931297708" y="45.774647887323944"/>
+            <point key="canvasLocation" x="2592" y="935"/>
         </scene>
         <!--Request Location Permission View Controller-->
         <scene sceneID="YzC-m7-KRm">
@@ -287,11 +322,11 @@ a good scan</string>
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                             </imageView>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="redraw" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="SpeechFrame" translatesAutoresizingMaskIntoConstraints="NO" id="Nwy-LK-r6X">
-                                <rect key="frame" x="32" y="226" width="329" height="242.33333333333337"/>
+                                <rect key="frame" x="32" y="226" width="329" height="236.33333333333337"/>
                             </imageView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="We would like to store the rough location of the trash you find." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oeB-Ed-cxO">
-                                <rect key="frame" x="64" y="258" width="265" height="40.666666666666686"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="We would like to store the rough location of the trash you find." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oeB-Ed-cxO">
+                                <rect key="frame" x="64" y="258" width="265" height="38.333333333333314"/>
+                                <fontDescription key="fontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
@@ -302,26 +337,33 @@ a good scan</string>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Would that be ok?" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="YaS-Ze-Kd6">
-                                <rect key="frame" x="64" y="314.66666666666669" width="265" height="20.333333333333314"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Would that be ok?" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="YaS-Ze-Kd6">
+                                <rect key="frame" x="64" y="312.33333333333331" width="265" height="19.333333333333314"/>
+                                <fontDescription key="fontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="3Rh-gc-bhx">
-                                <rect key="frame" x="171" y="351" width="51.333333333333343" height="34.333333333333314"/>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="3Rh-gc-bhx" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
+                                <rect key="frame" x="76.666666666666686" y="347.66666666666669" width="240" height="33.333333333333314"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="240" id="NMJ-f3-Xdv"/>
+                                </constraints>
+                                <color key="tintColor" name="Yellow"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Yes">
                                     <backgroundConfiguration key="background" image="Button_Inset33" imageContentMode="redraw"/>
+                                    <fontDescription key="titleFontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
                                 </buttonConfiguration>
                                 <connections>
                                     <action selector="requestLocationPermission:" destination="Cky-vc-EuM" eventType="primaryActionTriggered" id="w9Y-wf-xfu"/>
                                 </connections>
                             </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wsp-El-ZIR">
-                                <rect key="frame" x="175" y="401.33333333333331" width="43.333333333333343" height="35"/>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wsp-El-ZIR" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
+                                <rect key="frame" x="176" y="397" width="41" height="33.333333333333314"/>
                                 <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="no"/>
+                                <buttonConfiguration key="configuration" style="plain" title="no">
+                                    <fontDescription key="titleFontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
+                                </buttonConfiguration>
                                 <connections>
                                     <segue destination="9XY-ew-02H" kind="custom" customClass="ReplaceRootViewSegue" customModule="TrashScan" customModuleProvider="target" id="9wF-NF-0WH"/>
                                 </connections>
@@ -368,7 +410,7 @@ a good scan</string>
                 </viewControllerPlaceholder>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="7Yt-et-htx" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="4999" y="468"/>
+            <point key="canvasLocation" x="4807" y="84"/>
         </scene>
         <!--View Controller-->
         <scene sceneID="8sQ-aQ-ryn">
@@ -379,7 +421,7 @@ a good scan</string>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="redraw" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="SpeechFrame" translatesAutoresizingMaskIntoConstraints="NO" id="wGa-h1-xFI">
-                                <rect key="frame" x="32" y="226.00000000000003" width="329" height="262.66666666666674"/>
+                                <rect key="frame" x="32" y="226" width="329" height="262"/>
                             </imageView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="You did not give camera permission, we are unable to record samples without that." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="EUJ-uU-JIx">
                                 <rect key="frame" x="64" y="258" width="265" height="61"/>
@@ -408,13 +450,20 @@ a good scan</string>
                                 </buttonConfiguration>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MoK-O5-e7f">
-                                <rect key="frame" x="169" y="421.66666666666669" width="55" height="35"/>
+                                <rect key="frame" x="169" y="421.66666666666669" width="55" height="34.333333333333314"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="skip"/>
                             </button>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Yellow" translatesAutoresizingMaskIntoConstraints="NO" id="8rd-VC-iX5">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                             </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Camera permission denied" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fcD-4h-0oz">
+                                <rect key="frame" x="94" y="229" width="204" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="F8c-Ph-e5U"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -455,7 +504,7 @@ a good scan</string>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="redraw" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="SpeechFrame" translatesAutoresizingMaskIntoConstraints="NO" id="muJ-rO-xFu">
-                                <rect key="frame" x="32" y="226" width="329" height="242.33333333333337"/>
+                                <rect key="frame" x="32" y="226" width="329" height="241.66666666666663"/>
                             </imageView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your camera is currently restricted so we are unable to take samples." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4ax-de-biy">
                                 <rect key="frame" x="64" y="258" width="265" height="40.666666666666686"/>
@@ -484,13 +533,20 @@ a good scan</string>
                                 </buttonConfiguration>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="FHu-dv-gsr">
-                                <rect key="frame" x="169" y="401.33333333333331" width="55" height="35"/>
+                                <rect key="frame" x="169" y="401.33333333333331" width="55" height="34.333333333333314"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="skip"/>
                             </button>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Yellow" translatesAutoresizingMaskIntoConstraints="NO" id="RfC-NJ-3Xi">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                             </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Camera permission denied" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rv6-Wn-jE3">
+                                <rect key="frame" x="84" y="257" width="204" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="E2h-Nv-lru"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -523,20 +579,24 @@ a good scan</string>
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="9wF-NF-0WH"/>
+        <segue reference="UZN-vG-xEB"/>
+        <segue reference="KSx-7E-M8c"/>
+        <segue reference="XSS-zg-Zua"/>
+        <segue reference="AAg-Ja-Sv0"/>
+        <segue reference="QEu-yV-ae4"/>
     </inferredMetricsTieBreakers>
     <resources>
         <image name="Button_Inset33" width="46" height="38.333332061767578"/>
-        <image name="FullPanda" width="578" height="574"/>
+        <image name="PandaFullTalk" width="440" height="440"/>
         <image name="ScanYourTrash" width="594" height="228"/>
         <image name="SpeechFrame" width="61" height="122"/>
         <image name="White" width="441" height="956"/>
         <image name="Yellow" width="441" height="956"/>
+        <namedColor name="Yellow">
+            <color red="0.99607843137254903" green="0.89411764705882357" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-        </systemColor>
-        <systemColor name="systemYellowColor">
-            <color red="1" green="0.80000000000000004" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

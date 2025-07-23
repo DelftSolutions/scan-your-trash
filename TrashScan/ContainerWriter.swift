@@ -370,7 +370,6 @@ class ContainerWriter : NSObject
     {
         serialQueue.async {
             self.streamClosed = true
-            //TODO: do on serialQueue
             Task {
                 await self.tempRecorder.finishWriting()
                 self.previewURL = self.tempRecorder.outputURL
@@ -408,20 +407,24 @@ class ContainerWriter : NSObject
             
             if self.depthEnabled {
                 if tempDepthInput!.isReadyForMoreMediaData {
-                    if tempDepthConverter!.pixelBufferPool != nil {
-                        var depthPixelBuffer: CVPixelBuffer?
-                        if CVPixelBufferPoolCreatePixelBuffer(nil, tempDepthConverter!.pixelBufferPool!, &depthPixelBuffer) == kCVReturnSuccess {
-                            let depthImage = CIImage(cvPixelBuffer: frame.sceneDepth!.depthMap)
-                            context.render(depthImage, to: depthPixelBuffer!)
+                    if let sceneDepth = frame.sceneDepth {
+                        if tempDepthConverter!.pixelBufferPool != nil {
+                            var depthPixelBuffer: CVPixelBuffer?
+                            if CVPixelBufferPoolCreatePixelBuffer(nil, tempDepthConverter!.pixelBufferPool!, &depthPixelBuffer) == kCVReturnSuccess {
+                                let depthImage = CIImage(cvPixelBuffer: frame.sceneDepth!.depthMap)
+                                context.render(depthImage, to: depthPixelBuffer!)
+                                
+                                if (streamClosed) { return }
+                                tempDepthConverter!.append(depthPixelBuffer!, withPresentationTime: time)
+                            } else {
+                                print("Depth pixel buffer alloc failed")
+                            }
                             
-                            if (streamClosed) { return }
-                            tempDepthConverter!.append(depthPixelBuffer!, withPresentationTime: time)
                         } else {
-                            print("Depth pixel buffer alloc failed")
+                            print("No depth pixel buffer pool")
                         }
-                        
                     } else {
-                        print("No depth pixel buffer pool")
+                        print("No scene depth")
                     }
                 } else {
                     print("Depth converter not ready")
@@ -673,6 +676,30 @@ class ContainerWriter : NSObject
                         ] as NSDictionary
                         
                         items.append(barcodeMeta)
+                    }
+                    
+                    nextSample.textElements.forEach { textElement in
+                        let textMeta = AVMutableMetadataItem()
+                        textMeta.identifier = AVMetadataItem.identifier(forKey: "nl.delftsolutions.trashScan.text_element", keySpace: .quickTimeMetadata)
+                        textMeta.dataType = String(kCMMetadataBaseDataType_JSON)
+                        var boundingBox: NSDictionary?
+                        if let computedBox = try? textElement.boundingBox(for: textElement.string.startIndex..<textElement.string.endIndex) {
+                            boundingBox = [
+                                "top": computedBox.topLeft.y as NSNumber,
+                                "left": computedBox.topLeft.x as NSNumber,
+                                "bottom": computedBox.bottomRight.y as NSNumber,
+                                "right": computedBox.bottomRight.x as NSNumber,
+                            ] as NSDictionary
+                        }
+                        textMeta.value = [
+                            "text": textElement.string,
+                            "confidence": textElement.confidence,
+                            "boundingBox": boundingBox as Any,
+                            
+                        ] as NSDictionary
+                        
+                        items.append(textMeta)
+
                     }
                     
                     let classificationMeta = AVMutableMetadataItem()

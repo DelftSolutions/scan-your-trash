@@ -14,6 +14,15 @@ enum ScannerError : Error
     case runtimeError(String)
 }
 
+enum ScannerState
+{
+    case initializing
+    case ready
+    case notAvailable
+    case excessiveMotion
+    case insufficientFeatures
+}
+
 protocol ScannerDelegate : AnyObject
 {
     func onScannerInitialized()
@@ -23,6 +32,7 @@ protocol ScannerDelegate : AnyObject
     func onRequestMetadata()
     func onVideoWritingProgress(progress: Double)
     func onVideoWritten(video: URL)
+    func onScannerState(state: ScannerState)
 }
 
 class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocationManagerDelegate, AnalysisProgressDelegate, MetadataWriterProgressDelegate
@@ -74,7 +84,7 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
             }
             arConfig.videoHDRAllowed = true
         }
-        if ARConfiguration.supportsFrameSemantics(.sceneDepth)
+        if ARWorldTrackingConfiguration.supportsFrameSemantics(.sceneDepth)
         {
             arConfig.frameSemantics.insert(.sceneDepth)
         }
@@ -198,6 +208,31 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
             if frame.camera.trackingState == .normal {
                 if let delegate = delegate {
                     delegate.onScannerInitialized()
+                }
+            }
+            
+            if let delegate = delegate {
+                switch (frame.camera.trackingState)
+                {
+                case .normal:
+                    delegate.onScannerState(state: .ready)
+                    break
+                case .notAvailable:
+                    delegate.onScannerState(state: .notAvailable)
+                    break
+                case .limited(.excessiveMotion):
+                    delegate.onScannerState(state: .excessiveMotion)
+                    break
+                case .limited(.initializing), .limited(.relocalizing):
+                    delegate.onScannerState(state: .initializing)
+                    break
+                case .limited(.insufficientFeatures):
+                    delegate.onScannerState(state: .insufficientFeatures)
+                    break
+                    
+                default:
+                    // Do nothing
+                    break
                 }
             }
         }

@@ -4,7 +4,6 @@
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
-        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
@@ -33,16 +32,25 @@
                             <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" animating="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="iQ0-Vf-grL">
                                 <rect key="frame" x="0.0" y="-68" width="393" height="920"/>
                             </activityIndicatorView>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="PandaHeadHappy" translatesAutoresizingMaskIntoConstraints="NO" id="ByX-Tc-wdC">
+                                <rect key="frame" x="171" y="677" width="307" height="149"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="307" id="FC3-uV-cCX"/>
+                                    <constraint firstAttribute="height" constant="149" id="QTq-j0-mi5"/>
+                                </constraints>
+                            </imageView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
                             <constraint firstItem="iQ0-Vf-grL" firstAttribute="top" secondItem="8bC-Xf-vdC" secondAttribute="top" constant="-68" id="6hD-pK-Qwd"/>
                             <constraint firstItem="iQ0-Vf-grL" firstAttribute="leading" secondItem="8bC-Xf-vdC" secondAttribute="leading" id="Ax4-G7-5dc"/>
                             <constraint firstAttribute="bottom" secondItem="GqG-qP-qoj" secondAttribute="bottom" constant="68" id="BAw-DW-Dxy"/>
                             <constraint firstAttribute="bottom" secondItem="iQ0-Vf-grL" secondAttribute="bottom" id="GZf-yl-2Sr"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="GqG-qP-qoj" secondAttribute="trailing" id="NTr-ap-bhm"/>
+                            <constraint firstAttribute="bottom" secondItem="ByX-Tc-wdC" secondAttribute="bottom" constant="26" id="SCC-rj-5ju"/>
                             <constraint firstItem="GqG-qP-qoj" firstAttribute="top" secondItem="8bC-Xf-vdC" secondAttribute="top" id="YBu-bE-PvW"/>
+                            <constraint firstAttribute="trailing" secondItem="ByX-Tc-wdC" secondAttribute="trailing" constant="-85" id="d2j-Ee-AOb"/>
                             <constraint firstItem="gKF-J9-BLH" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="hJ0-ry-aiN"/>
                             <constraint firstAttribute="trailing" secondItem="iQ0-Vf-grL" secondAttribute="trailing" id="kwp-B7-3jh"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="gKF-J9-BLH" secondAttribute="bottom" constant="64" id="tlX-Zp-mZp"/>
@@ -51,6 +59,7 @@
                     </view>
                     <connections>
                         <outlet property="activityIndicator" destination="iQ0-Vf-grL" id="Xef-Bk-u2s"/>
+                        <outlet property="pandaHead" destination="ByX-Tc-wdC" id="xmD-fQ-aYR"/>
                         <outlet property="recordButton" destination="gKF-J9-BLH" id="z77-T8-T9K"/>
                         <outlet property="renderView" destination="GqG-qP-qoj" id="E7f-Pl-uTK"/>
                     </connections>
@@ -66,8 +75,6 @@
         </scene>
     </scenes>
     <resources>
-        <systemColor name="systemBackgroundColor">
-            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-        </systemColor>
+        <image name="PandaHeadHappy" width="440" height="440"/>
     </resources>
 </document>

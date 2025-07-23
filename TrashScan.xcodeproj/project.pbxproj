@@ -8,7 +8,11 @@
 
 /* Begin PBXBuildFile section */
 		50176EBA2E2E563F00CFD9AD /* AWSS3 in Frameworks */ = {isa = PBXBuildFile; productRef = 50176EB92E2E563F00CFD9AD /* AWSS3 */; };
+		50176ED32E2F0C5600CFD9AD /* TrashScanClip.app in Embed App Clips */ = {isa = PBXBuildFile; fileRef = 50176EBF2E2F0C5500CFD9AD /* TrashScanClip.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		507CCAC22E2A9DC300F6711A /* AWSCore in Frameworks */ = {isa = PBXBuildFile; productRef = 507CCAC12E2A9DC300F6711A /* AWSCore */; };
+		50EB6EA52E2F11D000A1FE15 /* AWSCore in Frameworks */ = {isa = PBXBuildFile; productRef = 50EB6EA42E2F11D000A1FE15 /* AWSCore */; };
+		50EB6EA72E2F11D000A1FE15 /* AWSS3 in Frameworks */ = {isa = PBXBuildFile; productRef = 50EB6EA62E2F11D000A1FE15 /* AWSS3 */; };
+		50EB6EAD2E31056F00A1FE15 /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = 50EB6EAC2E31056F00A1FE15 /* Sentry */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -26,21 +30,105 @@
 			remoteGlobalIDString = 50171BEC2DDBD69E0088D899;
 			remoteInfo = TrashScan;
 		};
+		50176ED12E2F0C5600CFD9AD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 50171BE52DDBD69E0088D899 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 50176EBE2E2F0C5500CFD9AD;
+			remoteInfo = TrashScanClip;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		50176ED82E2F0C5600CFD9AD /* Embed App Clips */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/AppClips";
+			dstSubfolderSpec = 16;
+			files = (
+				50176ED32E2F0C5600CFD9AD /* TrashScanClip.app in Embed App Clips */,
+			);
+			name = "Embed App Clips";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		50171BED2DDBD69E0088D899 /* TrashScan.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TrashScan.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		50171C032DDBD69F0088D899 /* TrashScanTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TrashScanTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		50171C0D2DDBD69F0088D899 /* TrashScanUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TrashScanUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		50176EBF2E2F0C5500CFD9AD /* TrashScanClip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TrashScanClip.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		50EB6EA92E2FBC4B00A1FE15 /* README.md */ = {isa = PBXFileReference; explicitFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
 		50171C152DDBD69F0088D899 /* Exceptions for "TrashScan" folder in "TrashScan" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				"Fonts/PixelifySans OFL.txt",
+				"Fonts/PixelifySans README.txt",
+				"Fonts/PixelifySans-Bold.ttf",
+				"Fonts/PixelifySans-Medium.ttf",
+				"Fonts/PixelifySans-SemiBold.ttf",
+				"Fonts/Share_Tech OFL.txt",
+				"Fonts/SourceCodePro-Black.ttf",
+				"Fonts/SourceCodePro-BlackItalic.ttf",
+				"Fonts/SourceCodePro-Bold.ttf",
+				"Fonts/SourceCodePro-BoldItalic.ttf",
+				"Fonts/SourceCodePro-ExtraBold.ttf",
+				"Fonts/SourceCodePro-ExtraBoldItalic.ttf",
+				"Fonts/SourceCodePro-ExtraLight.ttf",
+				"Fonts/SourceCodePro-ExtraLightItalic.ttf",
+				"Fonts/SourceCodePro-Italic.ttf",
+				"Fonts/SourceCodePro-Light.ttf",
+				"Fonts/SourceCodePro-LightItalic.ttf",
+				"Fonts/SourceCodePro-Medium.ttf",
+				"Fonts/SourceCodePro-MediumItalic.ttf",
+				"Fonts/SourceCodePro-SemiBold.ttf",
+				"Fonts/SourceCodePro-SemiBoldItalic.ttf",
 				Info.plist,
 			);
 			target = 50171BEC2DDBD69E0088D899 /* TrashScan */;
+		};
+		50176ED72E2F0C5600CFD9AD /* Exceptions for "TrashScanClip" folder in "TrashScanClip" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 50176EBE2E2F0C5500CFD9AD /* TrashScanClip */;
+		};
+		50176EDA2E2F0C7900CFD9AD /* Exceptions for "TrashScan" folder in "TrashScanClip" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"/Localized: LaunchScreen.storyboard",
+				"/Localized: ScannerView.storyboard",
+				AppDelegate.swift,
+				Assets.xcassets,
+				ContainerWriter.swift,
+				"Fonts/PixelifySans-Regular.ttf",
+				"Fonts/ShareTech-Regular.ttf",
+				"Fonts/SourceCodePro-Regular.ttf",
+				Onboarding.storyboard,
+				OpenURLSegue.swift,
+				PreviewSubmisisonViewController.swift,
+				PreviewSubmissionView.xib,
+				RecyclingCode.swift,
+				RecyclingCodeView.swift,
+				ReplaceRootViewSegue.swift,
+				RequestCameraPermissionViewController.swift,
+				RequestLocationPermissionViewController.swift,
+				RequestMetadataView.xib,
+				RequestMetadataViewController.swift,
+				ScalableButton.swift,
+				ScalableLabel.swift,
+				Scanner.swift,
+				ScannerViewController.swift,
+				ScannerVisualizer.swift,
+				SceneDelegate.swift,
+				Shaders.metal,
+				SkippableOnboardingViewController.swift,
+			);
+			target = 50176EBE2E2F0C5500CFD9AD /* TrashScanClip */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -49,6 +137,7 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				50171C152DDBD69F0088D899 /* Exceptions for "TrashScan" folder in "TrashScan" target */,
+				50176EDA2E2F0C7900CFD9AD /* Exceptions for "TrashScan" folder in "TrashScanClip" target */,
 			);
 			path = TrashScan;
 			sourceTree = "<group>";
@@ -63,6 +152,14 @@
 			path = TrashScanUITests;
 			sourceTree = "<group>";
 		};
+		50176EC02E2F0C5500CFD9AD /* TrashScanClip */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				50176ED72E2F0C5600CFD9AD /* Exceptions for "TrashScanClip" folder in "TrashScanClip" target */,
+			);
+			path = TrashScanClip;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -72,6 +169,7 @@
 			files = (
 				50176EBA2E2E563F00CFD9AD /* AWSS3 in Frameworks */,
 				507CCAC22E2A9DC300F6711A /* AWSCore in Frameworks */,
+				50EB6EAD2E31056F00A1FE15 /* Sentry in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -89,15 +187,26 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		50176EBC2E2F0C5500CFD9AD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				50EB6EA72E2F11D000A1FE15 /* AWSS3 in Frameworks */,
+				50EB6EA52E2F11D000A1FE15 /* AWSCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		50171BE42DDBD69E0088D899 = {
 			isa = PBXGroup;
 			children = (
+				50EB6EA92E2FBC4B00A1FE15 /* README.md */,
 				50171BEF2DDBD69E0088D899 /* TrashScan */,
 				50171C062DDBD69F0088D899 /* TrashScanTests */,
 				50171C102DDBD69F0088D899 /* TrashScanUITests */,
+				50176EC02E2F0C5500CFD9AD /* TrashScanClip */,
 				50D27E942E0C290A000D0731 /* Frameworks */,
 				50171BEE2DDBD69E0088D899 /* Products */,
 			);
@@ -109,6 +218,7 @@
 				50171BED2DDBD69E0088D899 /* TrashScan.app */,
 				50171C032DDBD69F0088D899 /* TrashScanTests.xctest */,
 				50171C0D2DDBD69F0088D899 /* TrashScanUITests.xctest */,
+				50176EBF2E2F0C5500CFD9AD /* TrashScanClip.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -130,10 +240,12 @@
 				50171BE92DDBD69E0088D899 /* Sources */,
 				50171BEA2DDBD69E0088D899 /* Frameworks */,
 				50171BEB2DDBD69E0088D899 /* Resources */,
+				50176ED82E2F0C5600CFD9AD /* Embed App Clips */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				50176ED22E2F0C5600CFD9AD /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				50171BEF2DDBD69E0088D899 /* TrashScan */,
@@ -142,6 +254,7 @@
 			packageProductDependencies = (
 				507CCAC12E2A9DC300F6711A /* AWSCore */,
 				50176EB92E2E563F00CFD9AD /* AWSS3 */,
+				50EB6EAC2E31056F00A1FE15 /* Sentry */,
 			);
 			productName = TrashScan;
 			productReference = 50171BED2DDBD69E0088D899 /* TrashScan.app */;
@@ -193,6 +306,30 @@
 			productReference = 50171C0D2DDBD69F0088D899 /* TrashScanUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		50176EBE2E2F0C5500CFD9AD /* TrashScanClip */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 50176ED42E2F0C5600CFD9AD /* Build configuration list for PBXNativeTarget "TrashScanClip" */;
+			buildPhases = (
+				50176EBB2E2F0C5500CFD9AD /* Sources */,
+				50176EBC2E2F0C5500CFD9AD /* Frameworks */,
+				50176EBD2E2F0C5500CFD9AD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				50176EC02E2F0C5500CFD9AD /* TrashScanClip */,
+			);
+			name = TrashScanClip;
+			packageProductDependencies = (
+				50EB6EA42E2F11D000A1FE15 /* AWSCore */,
+				50EB6EA62E2F11D000A1FE15 /* AWSS3 */,
+			);
+			productName = TrashScanClip;
+			productReference = 50176EBF2E2F0C5500CFD9AD /* TrashScanClip.app */;
+			productType = "com.apple.product-type.application.on-demand-install-capable";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -200,7 +337,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1630;
+				LastSwiftUpdateCheck = 1640;
 				LastUpgradeCheck = 1630;
 				TargetAttributes = {
 					50171BEC2DDBD69E0088D899 = {
@@ -213,6 +350,9 @@
 					50171C0C2DDBD69F0088D899 = {
 						CreatedOnToolsVersion = 16.3;
 						TestTargetID = 50171BEC2DDBD69E0088D899;
+					};
+					50176EBE2E2F0C5500CFD9AD = {
+						CreatedOnToolsVersion = 16.4;
 					};
 				};
 			};
@@ -227,6 +367,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				507CCAC02E2A9DC300F6711A /* XCRemoteSwiftPackageReference "aws-sdk-ios-spm" */,
+				50EB6EAB2E31056F00A1FE15 /* XCRemoteSwiftPackageReference "sentry-cocoa" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 50171BEE2DDBD69E0088D899 /* Products */;
@@ -236,6 +377,7 @@
 				50171BEC2DDBD69E0088D899 /* TrashScan */,
 				50171C022DDBD69F0088D899 /* TrashScanTests */,
 				50171C0C2DDBD69F0088D899 /* TrashScanUITests */,
+				50176EBE2E2F0C5500CFD9AD /* TrashScanClip */,
 			);
 		};
 /* End PBXProject section */
@@ -256,6 +398,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		50171C0B2DDBD69F0088D899 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		50176EBD2E2F0C5500CFD9AD /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -286,6 +435,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		50176EBB2E2F0C5500CFD9AD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -298,6 +454,11 @@
 			isa = PBXTargetDependency;
 			target = 50171BEC2DDBD69E0088D899 /* TrashScan */;
 			targetProxy = 50171C0E2DDBD69F0088D899 /* PBXContainerItemProxy */;
+		};
+		50176ED22E2F0C5600CFD9AD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 50176EBE2E2F0C5500CFD9AD /* TrashScanClip */;
+			targetProxy = 50176ED12E2F0C5600CFD9AD /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -321,6 +482,7 @@
 				INFOPLIST_KEY_UIMainStoryboardFile = Onboarding;
 				INFOPLIST_KEY_UIRequiredDeviceCapabilities = arkit;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -355,6 +517,7 @@
 				INFOPLIST_KEY_UIMainStoryboardFile = Onboarding;
 				INFOPLIST_KEY_UIRequiredDeviceCapabilities = arkit;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -563,6 +726,78 @@
 			};
 			name = Release;
 		};
+		50176ED52E2F0C5600CFD9AD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = TrashScanClip/TrashScanClip.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 82FWW43MKF;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TrashScanClip/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = TrashScan;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSCameraUsageDescription = "We use the camera to record samples for use in machine learning";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "We use rough location for mapping regional differences in found trash.";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Onboarding;
+				INFOPLIST_KEY_UIRequiredDeviceCapabilities = arkit;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = nl.delftsolutions.TrashScan.Clip;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "TrashScanClip/TrashScanClip-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		50176ED62E2F0C5600CFD9AD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = TrashScanClip/TrashScanClip.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 82FWW43MKF;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TrashScanClip/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = TrashScan;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSCameraUsageDescription = "We use the camera to record samples for use in machine learning";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "We use rough location for mapping regional differences in found trash.";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Onboarding;
+				INFOPLIST_KEY_UIRequiredDeviceCapabilities = arkit;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = nl.delftsolutions.TrashScan.Clip;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "TrashScanClip/TrashScanClip-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -602,6 +837,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		50176ED42E2F0C5600CFD9AD /* Build configuration list for PBXNativeTarget "TrashScanClip" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				50176ED52E2F0C5600CFD9AD /* Debug */,
+				50176ED62E2F0C5600CFD9AD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
@@ -611,6 +855,14 @@
 			requirement = {
 				kind = upToNextMinorVersion;
 				minimumVersion = 2.41.0;
+			};
+		};
+		50EB6EAB2E31056F00A1FE15 /* XCRemoteSwiftPackageReference "sentry-cocoa" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/getsentry/sentry-cocoa";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.53.2;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
@@ -625,6 +877,21 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 507CCAC02E2A9DC300F6711A /* XCRemoteSwiftPackageReference "aws-sdk-ios-spm" */;
 			productName = AWSCore;
+		};
+		50EB6EA42E2F11D000A1FE15 /* AWSCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 507CCAC02E2A9DC300F6711A /* XCRemoteSwiftPackageReference "aws-sdk-ios-spm" */;
+			productName = AWSCore;
+		};
+		50EB6EA62E2F11D000A1FE15 /* AWSS3 */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 507CCAC02E2A9DC300F6711A /* XCRemoteSwiftPackageReference "aws-sdk-ios-spm" */;
+			productName = AWSS3;
+		};
+		50EB6EAC2E31056F00A1FE15 /* Sentry */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 50EB6EAB2E31056F00A1FE15 /* XCRemoteSwiftPackageReference "sentry-cocoa" */;
+			productName = Sentry;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
