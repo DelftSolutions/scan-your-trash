@@ -9,17 +9,20 @@ import UIKit
 
 class ScalableButton: UIButton {
     
+    var originalFont: UIFont!
+    
     required init?(coder: NSCoder) {
         super.init(coder: coder)
         
         if let titleLabel = titleLabel {
-            titleLabel.font = UIFontMetrics.default.scaledFont(for: titleLabel.font)
+            originalFont = titleLabel.font
+            titleLabel.font = UIFontMetrics.default.scaledFont(for: originalFont)
             titleLabel.adjustsFontForContentSizeCategory = true
         }
         
         registerForTraitChanges([UITraitUserInterfaceStyle.self], handler: { (self: Self, previousTraitCollection: UITraitCollection) in
             if let titleLabel = self.titleLabel {
-                titleLabel.font = UIFontMetrics.default.scaledFont(for: titleLabel.font)
+                titleLabel.font = UIFontMetrics.default.scaledFont(for: self.originalFont)
                 titleLabel.adjustsFontForContentSizeCategory = true
             }
         })

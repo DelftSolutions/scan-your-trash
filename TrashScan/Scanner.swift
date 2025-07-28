@@ -59,9 +59,9 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
     var previewUrl: URL?
     var hasSignaledInitialization: Bool = false
     var hasStarted = false
-    
     var analysisTask: Task<[ContainerWriter.AnalysisSample], any Error>? = nil
-    
+    let serialQueue = DispatchQueue(label: "Scanner")
+
     override init() {
         super.init()
         
@@ -69,69 +69,80 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
     }
     
     func start() {
-        print("start")
-        if hasStarted {
-            print("already running")
-            return
-        }
-        hasStarted = true
-        lastRaycast = nil
-        
-        if #available(iOS 16.0, *) {
-            if let hiResFormat = ARWorldTrackingConfiguration.recommendedVideoFormatFor4KResolution
-            {
-                arConfig.videoFormat = hiResFormat
+        serialQueue.async { [self] in
+            print("start")
+            if hasStarted {
+                print("already running")
+                return
             }
-            arConfig.videoHDRAllowed = true
+            hasStarted = true
+            lastRaycast = nil
+            
+            if #available(iOS 16.0, *) {
+                if let hiResFormat = ARWorldTrackingConfiguration.recommendedVideoFormatFor4KResolution
+                {
+                    arConfig.videoFormat = hiResFormat
+                }
+                arConfig.videoHDRAllowed = true
+            }
+            if ARWorldTrackingConfiguration.supportsFrameSemantics(.sceneDepth)
+            {
+                arConfig.frameSemantics.insert(.sceneDepth)
+            }
+            arConfig.isAutoFocusEnabled = true
+            arConfig.worldAlignment = .gravityAndHeading
+            if ARWorldTrackingConfiguration.supportsSceneReconstruction(.mesh)
+            {
+                arConfig.sceneReconstruction = .mesh
+            }
+            arConfig.planeDetection = [.horizontal, .vertical]
+            
+            if let task = analysisTask {
+                task.cancel()
+            }
+            analysisTask = nil
+            cameraTracker = ARSession()
+            cameraTracker.delegate = self
+            cameraTracker.delegateQueue = serialQueue
+            visualizer.session = cameraTracker
+            cameraTracker.run(arConfig, options: [.resetTracking, .removeExistingAnchors, .resetSceneReconstruction, .stopTrackedRaycasts])
+            
+            locationManager.startUpdatingLocation()
         }
-        if ARWorldTrackingConfiguration.supportsFrameSemantics(.sceneDepth)
-        {
-            arConfig.frameSemantics.insert(.sceneDepth)
-        }
-        arConfig.isAutoFocusEnabled = true
-        arConfig.worldAlignment = .gravityAndHeading
-        if ARWorldTrackingConfiguration.supportsSceneReconstruction(.mesh)
-        {
-            arConfig.sceneReconstruction = .mesh
-        }
-        arConfig.planeDetection = [.horizontal, .vertical]
-        
-        if let task = analysisTask {
-            task.cancel()
-        }
-        analysisTask = nil
-        cameraTracker = ARSession()
-        cameraTracker.delegate = self
-        visualizer.session = cameraTracker
-        cameraTracker.run(arConfig, options: [.resetTracking, .removeExistingAnchors, .resetSceneReconstruction, .stopTrackedRaycasts])
-        
-        locationManager.startUpdatingLocation()
     }
     
     func stop()
     {
-        print("stop")
-        if !hasStarted
-        {
-            return
+        serialQueue.async { [self] in
+            print("stop")
+            if !hasStarted
+            {
+                return
+            }
+            hasStarted = false
+            locationManager.stopUpdatingLocation()
+            
+            cameraTracker.pause()
+            cameraTracker.run(arConfig, options: [.resetTracking, .removeExistingAnchors, .resetSceneReconstruction, .stopTrackedRaycasts])
+            cameraTracker.pause()
+            visualizer.session = nil
+            cameraTracker = nil
+            
+            // Make sure we don't release memory that's in use
+            let _ = visualizer.inFlightSemaphore.wait(timeout: DispatchTime.distantFuture)
+            visualizer.releaseMemory()
         }
-        hasStarted = false
-        locationManager.stopUpdatingLocation()
-        
-        cameraTracker.run(arConfig, options: [.resetTracking, .removeExistingAnchors, .resetSceneReconstruction, .stopTrackedRaycasts])
-        cameraTracker.pause()
-        visualizer.session = nil
-        cameraTracker = nil
-        visualizer.releaseMemory()
     }
     
     func startRecord()
     {
-        guard let center = currentCenterPoint else
-        {
-            return;
+        serialQueue.async { [self] in
+            guard let center = currentCenterPoint else
+            {
+                return;
+            }
+            startRecordingAt(screenPos: CGPoint(x: center.x * 2 - 1, y: center.y * 2 - 1))
         }
-        startRecordingAt(screenPos: CGPoint(x: center.x * 2 - 1, y: center.y * 2 - 1))
     }
         
     func startRecordingAt(screenPos: CGPoint)
@@ -145,7 +156,9 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
         if containerWriter == nil
         {
             if let delegate = delegate {
-                delegate.onRecordingForciblyStopped()
+                DispatchQueue.main.async {
+                    delegate.onRecordingForciblyStopped()
+                }
             }
             stopRecord();
         }
@@ -157,31 +170,37 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
     
     func stopRecord()
     {
-        recording = false
-        subjectAnchor = nil
-        currentCenterPoint = nil
-        visualizer.trackingPosition = nil
-        visualizer.lastObjectSaliency = nil
-        recordingStartTimestamp = nil
-        visualizer.isRecording = false
-        cameraTracker.run(arConfig, options: [.resetTracking, .removeExistingAnchors, .resetSceneReconstruction, .stopTrackedRaycasts])
-        if let container = containerWriter {
-            if let delegate = delegate {
-                delegate.onRecordingProcessing()
-            }
-            Task { @MainActor in
-                container.stopRecording(callback: {
-                    Task { @MainActor in
-                        self.previewUrl = container.previewURL
-                        if let delegate = self.delegate {
-                            self.hasStarted = false
-                            self.cameraTracker.pause()
-                            delegate.onRequestMetadata()
-                            
-                            self.analysisTask = self.containerWriter!.analyzeRecordedData(delegate: self);
-                        }
+        serialQueue.async { [self] in
+            recording = false
+            subjectAnchor = nil
+            currentCenterPoint = nil
+            visualizer.trackingPosition = nil
+            visualizer.lastObjectSaliency = nil
+            recordingStartTimestamp = nil
+            visualizer.isRecording = false
+            cameraTracker.run(arConfig, options: [.resetTracking, .removeExistingAnchors, .resetSceneReconstruction, .stopTrackedRaycasts])
+            if let container = containerWriter {
+                if let delegate = delegate {
+                    DispatchQueue.main.async {
+                        delegate.onRecordingProcessing()
                     }
-                })
+                }
+                Task { @MainActor in
+                    container.stopRecording(callback: {
+                        Task { @MainActor in
+                            self.previewUrl = container.previewURL
+                            if let delegate = self.delegate {
+                                self.hasStarted = false
+                                self.cameraTracker.pause()
+                                DispatchQueue.main.async {
+                                    delegate.onRequestMetadata()
+                                }
+                                
+                                self.analysisTask = self.containerWriter!.analyzeRecordedData(delegate: self);
+                            }
+                        }
+                    })
+                }
             }
         }
     }
@@ -207,32 +226,36 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
             visualizer.canRecord = frame.camera.trackingState == .normal
             if frame.camera.trackingState == .normal {
                 if let delegate = delegate {
-                    delegate.onScannerInitialized()
+                    DispatchQueue.main.async {
+                        delegate.onScannerInitialized()
+                    }
                 }
             }
             
             if let delegate = delegate {
-                switch (frame.camera.trackingState)
-                {
-                case .normal:
-                    delegate.onScannerState(state: .ready)
-                    break
-                case .notAvailable:
-                    delegate.onScannerState(state: .notAvailable)
-                    break
-                case .limited(.excessiveMotion):
-                    delegate.onScannerState(state: .excessiveMotion)
-                    break
-                case .limited(.initializing), .limited(.relocalizing):
-                    delegate.onScannerState(state: .initializing)
-                    break
-                case .limited(.insufficientFeatures):
-                    delegate.onScannerState(state: .insufficientFeatures)
-                    break
-                    
-                default:
-                    // Do nothing
-                    break
+                DispatchQueue.main.async {
+                    switch (frame.camera.trackingState)
+                    {
+                    case .normal:
+                        delegate.onScannerState(state: .ready)
+                        break
+                    case .notAvailable:
+                        delegate.onScannerState(state: .notAvailable)
+                        break
+                    case .limited(.excessiveMotion):
+                        delegate.onScannerState(state: .excessiveMotion)
+                        break
+                    case .limited(.initializing), .limited(.relocalizing):
+                        delegate.onScannerState(state: .initializing)
+                        break
+                    case .limited(.insufficientFeatures):
+                        delegate.onScannerState(state: .insufficientFeatures)
+                        break
+                        
+                    default:
+                        // Do nothing
+                        break
+                    }
                 }
             }
         }
@@ -269,7 +292,9 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
                 {
                     stopRecord()
                     if let delegate = delegate {
-                        delegate.onRecordingForciblyStopped()
+                        DispatchQueue.main.async {
+                            delegate.onRecordingForciblyStopped()
+                        }
                     }
                 }
                 
@@ -280,12 +305,14 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
                 recordingStartTimestamp = frame.timestamp
             }
             let recordingDuration = frame.timestamp - recordingStartTimestamp!;
-            visualizer.recordingPercentage = Float(min(recordingDuration / maxRecordDuration, 1.0)) 
+            visualizer.recordingPercentage = Float(min(recordingDuration / maxRecordDuration, 1.0))
             
             if (recordingDuration > maxRecordDuration)
             {
                 if let delegate = delegate {
-                    delegate.onRecordingForciblyStopped()
+                    DispatchQueue.main.async {
+                        delegate.onRecordingForciblyStopped()
+                    }
                 }
                 stopRecord();
                 return
@@ -335,7 +362,7 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
             cameraTracker.run(arConfig, options: [.removeExistingAnchors, .resetSceneReconstruction, .stopTrackedRaycasts])
         }
         
-        recordVisionRequest = VNImageRequestHandler(cvPixelBuffer: cameraTracker.currentFrame!.capturedImage, orientation: .up, options: [.cameraIntrinsics: cameraTracker.currentFrame!.camera.intrinsics])
+        recordVisionRequest = VNImageRequestHandler(cvPixelBuffer: frame.capturedImage, orientation: .up, options: [.cameraIntrinsics: frame.camera.intrinsics])
         
         let saliencyRequest = VNGenerateObjectnessBasedSaliencyImageRequest { request, error in
             if let error = error {
@@ -369,7 +396,7 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
                         desiredIncludedCoord = Scanner.cameraPosition(from: subjectWorldPos, in: frame.camera)
                     }
                 }
-
+                
                 let rotatedCoord = CGPoint(x: desiredIncludedCoord.y, y: 1 - desiredIncludedCoord.x)
                 salientObjects.forEach {
                     if $0.bottomLeft.x > rotatedCoord.x || $0.bottomLeft.y > rotatedCoord.y || $0.topRight.x < rotatedCoord.x || $0.topRight.y < rotatedCoord.y {
@@ -397,15 +424,15 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
         } catch {
             print("Saliency failed")
         }
-        
-        //print("frame \(frame.timestamp) \(frame.worldMappingStatus) \(frame.camera.trackingState)")
     }
     
     func onRecordingFailed() {
         containerWriter = nil
         stopRecord()
         if let delegate = delegate {
-            delegate.onRecordingStartFailed()
+            DispatchQueue.main.async {
+                delegate.onRecordingStartFailed()
+            }
         }
     }
     
@@ -422,22 +449,26 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
     }
     
     func onAnalysisProgress(_ progress: Double) {
-        print("Analysis: \(progress * 0.7)")
         if let delegate = delegate {
-            delegate.onVideoWritingProgress(progress: progress * 0.7)
+            DispatchQueue.main.async {
+                delegate.onVideoWritingProgress(progress: progress * 0.7)
+            }
         }
     }
     
     func onMetadataWriterProgress(_ progress: Double) {
-        print("Writing: \(progress * 0.3 + 0.7)")
         if let delegate = delegate {
-            delegate.onVideoWritingProgress(progress: progress * 0.3 + 0.7)
+            DispatchQueue.main.async {
+                delegate.onVideoWritingProgress(progress: progress * 0.3 + 0.7)
+            }
         }
     }
     
     func onMetadataWritten(video: URL) {
         if let delegate = delegate {
-            delegate.onVideoWritten(video: video)
+            DispatchQueue.main.async {
+                delegate.onVideoWritten(video: video)
+            }
         }
     }
 }

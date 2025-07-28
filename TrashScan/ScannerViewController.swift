@@ -99,7 +99,6 @@ class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataV
     
     func previewViewDidClose(_ viewController: PreviewSubmisisonViewController) {
         print("preview view closed")
-        scanner.start()
     }
     
     func onRecordingForciblyStopped() {
@@ -111,11 +110,12 @@ class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataV
         
         let viewController = nibContents[0] as! RequestMetadataViewController
         viewController.delegate = self
-        self.present(viewController, animated: true)
+        if let navController = navigationController {
+            navController.pushViewController(viewController, animated: true)
+        }
     }
     
     func requestMetadataViewDidClose(_ viewController: RequestMetadataViewController) {
-        scanner.start()
     }
     
     func requestMetadataViewDidComplete(_ viewController: RequestMetadataViewController, plasticType: String, image: UIImage?) {
@@ -127,8 +127,8 @@ class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataV
             newViewController.setVideo(url: url, sampleDescription: RecyclingCode.create(fromString: plasticType))
         }
         previewViewController = newViewController
-        viewController.dismiss(animated: true) {
-            self.present(newViewController, animated: true)
+        if let navController = navigationController {
+            navController.pushViewController(newViewController, animated: true)
         }
         
         Task {

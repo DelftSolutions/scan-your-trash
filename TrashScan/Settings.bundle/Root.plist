@@ -20,7 +20,7 @@
 			<key>Key</key>
 			<string>storage_server_preference</string>
 			<key>DefaultValue</key>
-			<string>https://storage.hutspotnet.nl</string>
+			<string>https://s3.vincent.dev.delftsolutions.nl</string>
 			<key>IsSecure</key>
 			<false/>
 			<key>KeyboardType</key>
@@ -114,7 +114,7 @@
 			<key>Key</key>
 			<string>storage_region_preference</string>
 			<key>DefaultValue</key>
-			<string>unknown</string>
+			<string>us-east-1</string>
 			<key>Titles</key>
 			<array>
 				<string>unknown</string>

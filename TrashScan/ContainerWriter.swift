@@ -78,7 +78,7 @@ class ContainerWriter : NSObject
     var recordingStart: TimeInterval
     var previewURL: URL?
     
-    let serialQueue = DispatchQueue(label: "TempRequestMedia")
+    let serialQueue = DispatchQueue(label: "ContainerWriter")
     var lastColorFrame: CVPixelBuffer? = nil
     var lastColorFrameTime: CMTime = .zero
     

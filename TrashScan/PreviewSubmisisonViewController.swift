@@ -234,6 +234,7 @@ class PreviewSubmisisonViewController: UIViewController {
                 self.progressBar.progress = Float(progress.completedUnitCount) / Float(progress.totalUnitCount)
             }
         }
+        print("start")
         let task = transferUtility.uploadFile(shareVideoURL!, bucket: bucket, key: uploadKey, contentType: "video/quicktime", expression: delegate) { task, error in
             
             if let error = error
@@ -260,5 +261,9 @@ class PreviewSubmisisonViewController: UIViewController {
                 }
             }
         }
+        print(task)
+        print(task.isCancelled)
+        print(task.isCompleted)
+        print(task.isFaulted)
     }
 }

@@ -27,7 +27,9 @@ let kImagePlaneVertexData: [Float] = [
     1.0,  1.0,  1.0, 0.0,
 ]
 
-
+// This has a memory leak of about 50mb each time it's created
+// I'm not sure how to prevent it. Seems to be due to IOSurfaces leaking
+// Likely the `view.currentDrawable`.
 class ScannerVisualizer : NSObject, MTKViewDelegate {
     
     func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {
@@ -144,7 +146,7 @@ class ScannerVisualizer : NSObject, MTKViewDelegate {
             
             if let renderPassDescriptor = view.currentRenderPassDescriptor, let currentDrawable = view.currentDrawable, let renderEncoder = commandBuffer.makeRenderCommandEncoder(descriptor: renderPassDescriptor) {
                 
-                renderEncoder.label = "MyRenderEncoder"
+                renderEncoder.label = "ScannerVisualizer"
                 
                 drawCapturedImage(renderEncoder: renderEncoder)
                 

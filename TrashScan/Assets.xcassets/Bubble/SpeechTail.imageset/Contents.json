@@ -1,22 +1,8 @@
 {
   "images" : [
     {
-      "filename" : "SpeechBalloon_bottomright_Inset47.png",
+      "filename" : "Speech_Tail.png",
       "idiom" : "universal",
-      "resizing" : {
-        "cap-insets" : {
-          "bottom" : 61,
-          "left" : 13,
-          "right" : 47,
-          "top" : 60
-        },
-        "center" : {
-          "height" : 1,
-          "mode" : "tile",
-          "width" : 1
-        },
-        "mode" : "9-part"
-      },
       "scale" : "1x"
     },
     {
@@ -26,25 +12,12 @@
           "value" : "dark"
         }
       ],
-      "filename" : "SpeechBalloon_bottomright_inverted.png",
+      "filename" : "Speech_Tail_dark.png",
       "idiom" : "universal",
-      "resizing" : {
-        "cap-insets" : {
-          "bottom" : 61,
-          "left" : 13,
-          "right" : 47,
-          "top" : 60
-        },
-        "center" : {
-          "height" : 1,
-          "mode" : "tile",
-          "width" : 1
-        },
-        "mode" : "9-part"
-      },
       "scale" : "1x"
     },
     {
+      "filename" : "Speech_Tail@2x.png",
       "idiom" : "universal",
       "scale" : "2x"
     },
@@ -55,10 +28,12 @@
           "value" : "dark"
         }
       ],
+      "filename" : "Speech_Tail_dark@2x.png",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
+      "filename" : "Speech_Tail@3x.png",
       "idiom" : "universal",
       "scale" : "3x"
     },
@@ -69,6 +44,7 @@
           "value" : "dark"
         }
       ],
+      "filename" : "Speech_Tail_dark@3x.png",
       "idiom" : "universal",
       "scale" : "3x"
     }

@@ -116,7 +116,7 @@ fragment float4 capturedImageFragmentShader(ImageColorInOut in [[stage_in]],
     
     
     float vignetteScale = 2000;
-    float clearTreshold = 0.6;
+    float clearTreshold = 0.99;
     float4 vignetteColor = sharedUniforms.isRecording == 1 ? float4(0.1, 0.1, 0.1, 1.0) : float4(0.5, 0.5, 0.5, 1.0);
     float dist = clamp(length(((in.cameraCoord * 2 - 1) + sharedUniforms.anchorPosition.yx) / sharedUniforms.viewportSize) * vignetteScale * sharedUniforms.anchorPosition.z, 0.0f, 1.0f);
     
