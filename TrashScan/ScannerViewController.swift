@@ -69,13 +69,16 @@ class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataV
     @IBAction func onRecordButtonPressed(_ sender: Any) {
         if (scanner.recording)
         {
+            recordButton.accessibilityLabel = "Record"
             scanner.stopRecord();
         } else {
+            recordButton.accessibilityLabel = "Stop"
             scanner.startRecord();
         }
     }
     
     func onRecordingStartFailed() {
+        recordButton.accessibilityLabel = "Record"
         heavyFeedbackGenerator.impactOccurred()
     }
     
@@ -102,6 +105,7 @@ class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataV
     }
     
     func onRecordingForciblyStopped() {
+        recordButton.accessibilityLabel = "Record"
         lightFeedbackGenerator.impactOccurred()
     }
     
@@ -152,13 +156,20 @@ class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataV
         switch (state)
         {
         case .initializing:
-            pandaHead.image = UIImage(named: "PandaHeadWink")
+            pandaHead.image = UIImage(named: "Panda_wink_cropped")
             break
         case .ready:
-            pandaHead.image = UIImage(named: "PandaHeadHappy")
+            pandaHead.image = UIImage(named: "Panda_normal_cropped")
             break
-        case .excessiveMotion, .insufficientFeatures, .notAvailable:
-            pandaHead.image = UIImage(named: "PandaHeadTalk")
+        case .excessiveMotion:
+            pandaHead.image = UIImage(named: "Panda_excessiveMotion_cropped")
+            break
+        case .insufficientFeatures:
+            pandaHead.image = UIImage(named: "Panda_insufficientFeatures_cropped")
+            break
+        case .notAvailable:
+            pandaHead.image = UIImage(named: "Panda_notAvailable_cropped")
+            break
         }
     }
 }

@@ -113,6 +113,7 @@ class ScannerVisualizer : NSObject, MTKViewDelegate {
         session = nil
         commandQueue = nil
         capturedImageTextureCache = nil
+        lastObjectSaliency = nil
     }
     
     func update() {
@@ -282,6 +283,12 @@ class ScannerVisualizer : NSObject, MTKViewDelegate {
         uniforms.pointee.viewportSize = vector2(Float(view.bounds.width), Float(view.bounds.height))
         uniforms.pointee.viewportOffset = vector2(Float(view.frame.minX), Float(view.frame.minY));
         uniforms.pointee.cameraSize = vector2(Float(frame.camera.imageResolution.height), Float(frame.camera.imageResolution.width))
+        
+        if let saliency = lastObjectSaliency {
+            uniforms.pointee.saliencySize = vector2(Float(CVPixelBufferGetWidth(saliency.pixelBuffer)), Float(CVPixelBufferGetHeight(saliency.pixelBuffer)))
+        } else {
+            uniforms.pointee.saliencySize = vector2(Float(0), Float(0))
+        }
         
         uniforms.pointee.isRecording = isRecording ? 1 : 0
         if let worldPosition = trackingPosition {

@@ -23,8 +23,18 @@ import UIKit
 @IBDesignable class RecyclingCodeView : UIView
 {
     @IBInspectable var recyclingIdentifier: String = "AIR"
+    {
+        didSet {
+            updateAccessibilityLabel()
+        }
+    }
     @IBInspectable var recyclingCode: String = "42"
-    
+    {
+        didSet {
+            updateAccessibilityLabel()
+        }
+    }
+
     var recyclingLogo: UIImage!
     var recyclingCodeFont: UIFont?
     var recyclingIdentifierFont: UIFont?
@@ -68,8 +78,24 @@ import UIKit
     func commonInit()
     {
         recyclingLogo = UIImage(named: "RecyclingCodeExample") ?? UIImage(systemName: "clear")
+        isAccessibilityElement = true
+        updateAccessibilityLabel()
     }
     
+    func updateAccessibilityLabel() {
+        if recyclingIdentifier == "" && recyclingCode == "" {
+            accessibilityLabel = "Empty recycling logo"
+        } else {
+            if recyclingIdentifier != "" && recyclingCode != "" {
+                accessibilityLabel = "Recycling code with number \(recyclingCode) and identifier \(recyclingIdentifier)"
+            } else if recyclingIdentifier != "" {
+                accessibilityLabel = "Recycling code with identifier \(recyclingIdentifier)"
+            } else {
+                accessibilityLabel = "Recycling code with number \(recyclingCode)"
+            }
+        }
+    }
+
     override func sizeThatFits(_ size: CGSize) -> CGSize {
         let scale = min(size.width, size.height)
         return CGSize(width: scale, height: scale)

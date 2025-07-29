@@ -18,7 +18,7 @@ protocol PreviewSubmissionViewControllerDelegate
 class PreviewSubmisisonViewController: UIViewController {
     @IBOutlet weak var videoPlayerPlaceholder: UIView!
     @IBOutlet weak var progressBar: UIProgressView!
-    @IBOutlet weak var shareButton: UIButton!
+    @IBOutlet weak var shareButton: UIBarButtonItem!
     @IBOutlet weak var uploadButton: UIButton!
     @IBOutlet weak var permissionToggle: UISwitch!
     @IBOutlet weak var materialDescriptionLabel: UILabel!

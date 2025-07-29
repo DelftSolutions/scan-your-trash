@@ -103,6 +103,10 @@ fragment float4 capturedImageFragmentShader(ImageColorInOut in [[stage_in]],
                                    mag_filter::linear,
                                    min_filter::linear);
     
+    constexpr sampler discreteSampler(mip_filter::none,
+                                      mag_filter::nearest,
+                                      min_filter::nearest);
+    
     const float4x4 ycbcrToRGBTransform = float4x4(
         float4(+1.0000f, +1.0000f, +1.0000f, +0.0000f),
         float4(+0.0000f, -0.3441f, +1.7720f, +0.0000f),
@@ -128,11 +132,31 @@ fragment float4 capturedImageFragmentShader(ImageColorInOut in [[stage_in]],
     
     float4 result = ycbcrToRGBTransform * ycbcr;
     
-    if (sharedUniforms.hasRect == 1)
+    if (sharedUniforms.hasRect == 1 && !is_null_texture(capturedSaliency))
     {
-        if (is_null_texture(capturedSaliency))
-            return ycbcrToRGBTransform * ycbcr;
+        float2 saliencyCoord = in.cameraCoord * sharedUniforms.saliencySize;
+        float2 saliencyFrac = fract(saliencyCoord) - 0.5;
         
+        float2 saliencyPixelUISize = viewportSpaceToUIPixels(float2(1.0, 1.0) / sharedUniforms.saliencySize, sharedUniforms.viewportSize, float2(0, 0));
+        saliencyFrac /= saliencyPixelUISize;
+        saliencyFrac *= max(saliencyPixelUISize.x, saliencyPixelUISize.y);
+        
+        if (in.cameraCoord.x >= sharedUniforms.rectMins.x && in.cameraCoord.x <= sharedUniforms.rectMaxs.x)
+        {
+            if (in.cameraCoord.y >= sharedUniforms.rectMins.y && in.cameraCoord.y <= sharedUniforms.rectMaxs.y)
+            {
+                float saliencyValue = capturedSaliency.sample(discreteSampler, in.cameraCoord).r;
+                float saliencyPixelDist = length(saliencyFrac);
+                if (saliencyPixelDist < 0.3 * (saliencyValue * saliencyValue))
+                {
+                    if (saliencyValue > 0.05)
+                    {
+                        result = result * 0.5 + 0.5 * float4(0.0, saliencyValue, 0.0, 0.0);
+                    }
+                }
+            }
+        }
+        /*
         float2 sampleOffset = 0.01 * min(sharedUniforms.viewportSize.x, sharedUniforms.viewportSize.y) / sharedUniforms.viewportSize;
         if (in.cameraCoord.x >= sharedUniforms.rectMins.x && in.cameraCoord.x <= sharedUniforms.rectMaxs.x)
         {
@@ -150,7 +174,7 @@ fragment float4 capturedImageFragmentShader(ImageColorInOut in [[stage_in]],
                     result = result * float4(0.1, 1, 0.1, 1) * delta + (1 - delta) * result;
                 }
             }
-        }
+        }*/
     }
     
     result = result * (1 - vignette) + vignette * vignetteColor;

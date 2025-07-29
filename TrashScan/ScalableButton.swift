@@ -14,16 +14,26 @@ class ScalableButton: UIButton {
     required init?(coder: NSCoder) {
         super.init(coder: coder)
         
-        if let titleLabel = titleLabel {
-            originalFont = titleLabel.font
-            titleLabel.font = UIFontMetrics.default.scaledFont(for: originalFont)
-            titleLabel.adjustsFontForContentSizeCategory = true
+        if let label = titleLabel {
+            
+            let height = NSLayoutConstraint(item: self,
+                                            attribute: .height,
+                                            relatedBy: .greaterThanOrEqual,
+                                            toItem: label,
+                                            attribute: .height,
+                                            multiplier: 1,
+                                            constant: 0)
+            height.priority = .defaultLow
+            self.addConstraint(height)
+            
+            originalFont = label.font
+            label.font = UIFontMetrics.default.scaledFont(for: originalFont)
         }
         
-        registerForTraitChanges([UITraitUserInterfaceStyle.self], handler: { (self: Self, previousTraitCollection: UITraitCollection) in
-            if let titleLabel = self.titleLabel {
-                titleLabel.font = UIFontMetrics.default.scaledFont(for: self.originalFont)
-                titleLabel.adjustsFontForContentSizeCategory = true
+        registerForTraitChanges([UITraitPreferredContentSizeCategory.self], handler: { (self_something: Self, previousTraitCollection: UITraitCollection) in
+            let newFont = UIFontMetrics.default.scaledFont(for: self.originalFont)
+            if let label = self.titleLabel {
+                label.font = newFont
             }
         })
     }

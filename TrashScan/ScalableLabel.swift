@@ -16,11 +16,9 @@ class ScalableLabel: UILabel {
         
         originalFont = self.font
         self.font = UIFontMetrics.default.scaledFont(for: originalFont)
-        self.adjustsFontForContentSizeCategory = true
         
-        registerForTraitChanges([UITraitUserInterfaceStyle.self], handler: { (self: Self, previousTraitCollection: UITraitCollection) in
+        /*registerForTraitChanges([UITraitPreferredContentSizeCategory.self], handler: { (self: Self, previousTraitCollection: UITraitCollection) in
             self.font = UIFontMetrics.default.scaledFont(for: self.originalFont)
-            self.adjustsFontForContentSizeCategory = true
-        })
+        })*/
     }
 }

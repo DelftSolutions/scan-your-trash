@@ -51,6 +51,7 @@ typedef struct {
     vector_float2 viewportOffset;
     vector_float2 cameraSize;
     vector_float3 anchorPosition;
+    vector_float2 saliencySize;
     int hasAnchor;
     int isRecording;
     float recordingTweenProgress;

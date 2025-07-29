@@ -563,7 +563,7 @@ class ContainerWriter : NSObject
         
         var previewImageMeta: AVMutableMetadataItem? = nil
         if let logo = recycleLogo {
-            if let png = logo.pngData() {
+            if let png = logo.jpegData(compressionQuality: 0.95) {
                 previewImageMeta = AVMutableMetadataItem()
                 previewImageMeta!.identifier = AVMetadataIdentifier.commonIdentifierArtwork
                 previewImageMeta!.value = png as NSData
