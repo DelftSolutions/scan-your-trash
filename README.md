@@ -2,6 +2,8 @@
 This is an application that helps create high quality computer vision datasets by making full use of available iPhone sensors.
 
 ## Media Format
+[![Example captured sample](./example.jpg)](./example.mov "Example captured sample")
+
 The recording optimizes consistent frame quality at the expense of regular framerate. Framerate is variable but all frames are keyframes to reduce artifacts during training. Samples are stored in a `video/quicktime` container and contain the following streams:
 
 1. Main video stream from back of the camera: `prores (LT) (apcs / 0x73637061), yuv422p10le(tv, smpte170m/bt709/bt709, progressive), 3840x2160, 378799 kb/s, 29.31 fps, 30 tbr, 600 tbn, 600 tbc (default)`
