@@ -60,7 +60,19 @@ class ContainerWriter : NSObject
             ] as NSArray
         ] as NSDictionary
     }
-    
+    static func matrix4x4toJson(_ m: simd_float4x4, json: JSONEncoder) -> NSString
+    {
+        let data = try! json.encode([
+            "matrix4x4": [
+                [m.columns.0.x, m.columns.1.x, m.columns.2.x, m.columns.3.x],
+                [m.columns.0.y, m.columns.1.y, m.columns.2.y, m.columns.3.y],
+                [m.columns.0.z, m.columns.1.z, m.columns.2.z, m.columns.3.z],
+                [m.columns.0.w, m.columns.1.w, m.columns.2.w, m.columns.3.w],
+            ]
+        ])
+        return NSString(data: data, encoding: NSUTF8StringEncoding)!
+    }
+
     var uuid = UUID()
     var tempRecorder: AVAssetWriter
     var tempColorInput: AVAssetWriterInput
@@ -98,8 +110,6 @@ class ContainerWriter : NSObject
         tempRecorder.shouldOptimizeForNetworkUse = false
         tempRecorder.overallDurationHint = CMTime(value: 10, timescale: 600)
 
-        
-        
         if let location = location {
             // https://en.wikipedia.org/wiki/ISO_6709
             // Truncated precision to indicate rough accuracy
@@ -116,7 +126,6 @@ class ContainerWriter : NSObject
                     .sign(strategy: .always())
             )
             let isoRepr = "\(latRepr)\(lngRepr)/"
-            print(isoRepr)
             
             let locationAttribute = AVMutableMetadataItem()
             locationAttribute.identifier = AVMetadataIdentifier.commonIdentifierLocation
@@ -126,37 +135,39 @@ class ContainerWriter : NSObject
             tempRecorder.metadata.append(locationAttribute)
         }
         
-        
+        // These metadata items should actually have dataType = kCMMetadataBaseDataType_JSON
+        // Unfortunately python LibAV doesn't support json metadata items
+        let json = JSONEncoder()
+        json.outputFormatting = []
         
         let targetWorldPosAttribute = AVMutableMetadataItem()
         targetWorldPosAttribute.identifier = AVMetadataItem.identifier(forKey: "nl.delftsolutions.trashScan.targetPosition.world_space", keySpace: .quickTimeMetadata)
-        targetWorldPosAttribute.dataType = String(kCMMetadataBaseDataType_JSON)
-        targetWorldPosAttribute.value = [
+        targetWorldPosAttribute.dataType = String(kCMMetadataBaseDataType_UTF8)
+        targetWorldPosAttribute.value = try! json.encode([
             "x": targetWorldPosition.x,
             "y": targetWorldPosition.y,
             "z": targetWorldPosition.z
-        ] as NSDictionary
+        ]) as NSData
         tempRecorder.metadata.append(targetWorldPosAttribute)
         
         let cameraProjectionMatrixAttribute = AVMutableMetadataItem()
         cameraProjectionMatrixAttribute.identifier = AVMetadataItem.identifier(forKey: "nl.delftsolutions.trashScan.camera.projection_matrix", keySpace: .quickTimeMetadata)
-        cameraProjectionMatrixAttribute.dataType = String(kCMMetadataBaseDataType_JSON)
+        cameraProjectionMatrixAttribute.dataType = String(kCMMetadataBaseDataType_UTF8)
         
-        let m = lastFrame.camera.projectionMatrix
-        cameraProjectionMatrixAttribute.value = ContainerWriter.matrix4x4toDict(lastFrame.camera.projectionMatrix)
+        cameraProjectionMatrixAttribute.value = ContainerWriter.matrix4x4toJson(lastFrame.camera.projectionMatrix, json: json)
         tempRecorder.metadata.append(cameraProjectionMatrixAttribute)
         
         let cameraIntrinsicsAttribute = AVMutableMetadataItem()
         cameraIntrinsicsAttribute.identifier = AVMetadataItem.identifier(forKey: "nl.delftsolutions.trashScan.camera.intrinsics", keySpace: .quickTimeMetadata)
-        cameraIntrinsicsAttribute.dataType = String(kCMMetadataBaseDataType_JSON)
+        cameraIntrinsicsAttribute.dataType = String(kCMMetadataBaseDataType_UTF8)
         let i = lastFrame.camera.intrinsics
-        cameraIntrinsicsAttribute.value = [
+        cameraIntrinsicsAttribute.value = try! json.encode([
             "matrix3x3": [
-                [i.columns.0.x, i.columns.1.x, i.columns.2.x] as NSArray,
-                [i.columns.0.y, i.columns.1.y, i.columns.2.y] as NSArray,
-                [i.columns.0.z, i.columns.1.z, i.columns.2.z] as NSArray,
-            ] as NSArray
-        ] as NSDictionary
+                [i.columns.0.x, i.columns.1.x, i.columns.2.x],
+                [i.columns.0.y, i.columns.1.y, i.columns.2.y],
+                [i.columns.0.z, i.columns.1.z, i.columns.2.z],
+            ]
+        ]) as NSData
         tempRecorder.metadata.append(cameraIntrinsicsAttribute)
         
         let creationTimeAttribute = AVMutableMetadataItem()
@@ -166,8 +177,8 @@ class ContainerWriter : NSObject
         
         let lensSpecificationAttribute = AVMutableMetadataItem()
         lensSpecificationAttribute.identifier = AVMetadataItem.identifier(forKey: "nl.delftsolutions.trashScan.camera.lens_specification", keySpace: .quickTimeMetadata)
-        lensSpecificationAttribute.dataType = String(kCMMetadataBaseDataType_JSON)
-        lensSpecificationAttribute.value = lastFrame.exifData["LensSpecification"] as! NSArray
+        lensSpecificationAttribute.dataType = String(kCMMetadataBaseDataType_UTF8)
+        lensSpecificationAttribute.value = try! json.encode(lastFrame.exifData["LensSpecification"] as! [Float32]) as NSData
         tempRecorder.metadata.append(lensSpecificationAttribute)
         
         let codec = AVVideoCodecType.proRes422LT

@@ -150,6 +150,14 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
         if cameraTracker.currentFrame == nil {
             return
         }
+        guard subjectAnchor != nil else {
+            if let delegate = delegate {
+                DispatchQueue.main.async {
+                    delegate.onRecordingForciblyStopped()
+                }
+            }
+            return
+        }
         let worldPos = subjectAnchor!.transform.columns.3
         
         containerWriter = try? ContainerWriter(lastFrame: cameraTracker.currentFrame!, saliency: visualizer.lastObjectSaliency!.pixelBuffer, location: locationManager.location?.coordinate, depthEnabled: arConfig.frameSemantics.contains(.sceneDepth), targetWorldPosition: SIMD3<Float>(worldPos.x, worldPos.y, worldPos.z))
