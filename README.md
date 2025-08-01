@@ -1,4 +1,6 @@
 # TrashScan
+![Scan Your Trash Logo](TrashScan/Assets.xcassets/Panda/Panda_normal.imageset/Panda_normal.png)
+
 This is an application that helps create high quality computer vision datasets by making full use of available iPhone sensors.
 
 ## Media Format
