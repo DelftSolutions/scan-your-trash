@@ -176,11 +176,12 @@ class ContainerWriter : NSObject
         creationTimeAttribute.value = Date() as NSDate
         tempRecorder.metadata.append(creationTimeAttribute)
         
-        if let lensData = lastFrame.exifData["LensSpecification"] as? [Float32] {
+        if let lensData = lastFrame.exifData["LensSpecification"] as? [NSNumber] {
             let lensSpecificationAttribute = AVMutableMetadataItem()
             lensSpecificationAttribute.identifier = AVMetadataItem.identifier(forKey: "nl.delftsolutions.trashScan.camera.lens_specification", keySpace: .quickTimeMetadata)
             lensSpecificationAttribute.dataType = String(kCMMetadataBaseDataType_UTF8)
-            lensSpecificationAttribute.value = try! json.encode(lensData) as NSData
+            let mapped = lensData.map { $0.floatValue }
+            lensSpecificationAttribute.value = try! json.encode(mapped) as NSData
             tempRecorder.metadata.append(lensSpecificationAttribute)
         }
         
