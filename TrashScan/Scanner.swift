@@ -158,7 +158,16 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
         }
         let worldPos = subjectAnchor!.transform.columns.3
         
-        containerWriter = try? ContainerWriter(lastFrame: frame, saliency: visualizer.lastObjectSaliency!.pixelBuffer, location: locationManager.location?.coordinate, depthEnabled: arConfig.frameSemantics.contains(.sceneDepth), targetWorldPosition: SIMD3<Float>(worldPos.x, worldPos.y, worldPos.z))
+        guard let saliency = visualizer.lastObjectSaliency?.pixelBuffer else {
+            if let delegate = viewDelegate {
+                DispatchQueue.main.async {
+                    delegate.onRecordingForciblyStopped()
+                }
+            }
+            return
+        }
+        
+        containerWriter = try? ContainerWriter(lastFrame: frame, saliency: saliency, location: locationManager.location?.coordinate, depthEnabled: arConfig.frameSemantics.contains(.sceneDepth), targetWorldPosition: SIMD3<Float>(worldPos.x, worldPos.y, worldPos.z))
         if containerWriter == nil
         {
             if let delegate = viewDelegate {
