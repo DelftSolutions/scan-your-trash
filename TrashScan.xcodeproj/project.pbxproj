@@ -65,13 +65,12 @@
 			membershipExceptions = (
 				"Fonts/PixelifySans OFL.txt",
 				"Fonts/PixelifySans README.txt",
-				"Fonts/PixelifySans-Bold.ttf",
 				"Fonts/PixelifySans-Medium.ttf",
+				"Fonts/PixelifySans-Regular.ttf",
 				"Fonts/PixelifySans-SemiBold.ttf",
 				"Fonts/Share_Tech OFL.txt",
 				"Fonts/SourceCodePro-Black.ttf",
 				"Fonts/SourceCodePro-BlackItalic.ttf",
-				"Fonts/SourceCodePro-Bold.ttf",
 				"Fonts/SourceCodePro-BoldItalic.ttf",
 				"Fonts/SourceCodePro-ExtraBold.ttf",
 				"Fonts/SourceCodePro-ExtraBoldItalic.ttf",
@@ -106,8 +105,9 @@
 				CompletedViewController.swift,
 				ConsentViewController.swift,
 				ContainerWriter.swift,
-				"Fonts/PixelifySans-Regular.ttf",
+				"Fonts/PixelifySans-Bold.ttf",
 				"Fonts/ShareTech-Regular.ttf",
+				"Fonts/SourceCodePro-Bold.ttf",
 				"Fonts/SourceCodePro-Regular.ttf",
 				Onboarding.storyboard,
 				OpenURLSegue.swift,
@@ -473,7 +473,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 10;
 				DEVELOPMENT_TEAM = 82FWW43MKF;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TrashScan/Info.plist;
@@ -511,7 +511,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 10;
 				DEVELOPMENT_TEAM = 82FWW43MKF;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TrashScan/Info.plist;
@@ -755,7 +755,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = TrashScanClip/TrashScanClip.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 10;
 				DEVELOPMENT_TEAM = 82FWW43MKF;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TrashScanClip/Info.plist;
@@ -794,7 +794,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = TrashScanClip/TrashScanClip.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 10;
 				DEVELOPMENT_TEAM = 82FWW43MKF;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TrashScanClip/Info.plist;

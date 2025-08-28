@@ -176,11 +176,13 @@ class ContainerWriter : NSObject
         creationTimeAttribute.value = Date() as NSDate
         tempRecorder.metadata.append(creationTimeAttribute)
         
-        let lensSpecificationAttribute = AVMutableMetadataItem()
-        lensSpecificationAttribute.identifier = AVMetadataItem.identifier(forKey: "nl.delftsolutions.trashScan.camera.lens_specification", keySpace: .quickTimeMetadata)
-        lensSpecificationAttribute.dataType = String(kCMMetadataBaseDataType_UTF8)
-        lensSpecificationAttribute.value = try! json.encode(lastFrame.exifData["LensSpecification"] as! [Float32]) as NSData
-        tempRecorder.metadata.append(lensSpecificationAttribute)
+        if let lensData = lastFrame.exifData["LensSpecification"] as? [Float32] {
+            let lensSpecificationAttribute = AVMutableMetadataItem()
+            lensSpecificationAttribute.identifier = AVMetadataItem.identifier(forKey: "nl.delftsolutions.trashScan.camera.lens_specification", keySpace: .quickTimeMetadata)
+            lensSpecificationAttribute.dataType = String(kCMMetadataBaseDataType_UTF8)
+            lensSpecificationAttribute.value = try! json.encode(lensData) as NSData
+            tempRecorder.metadata.append(lensSpecificationAttribute)
+        }
         
         let codec = AVVideoCodecType.proRes422LT
 
@@ -192,29 +194,42 @@ class ContainerWriter : NSObject
         tempColorInput.expectsMediaDataInRealTime = true
         tempColorInput.transform = CGAffineTransform(rotationAngle: CGFloat.pi / 2)
         
-        let lensModelAttribute = AVMutableMetadataItem()
-        lensModelAttribute.identifier = AVMetadataItem.identifier(forKey: "com.apple.quicktime.camera.lens_model", keySpace: .quickTimeMetadata)
-        lensModelAttribute.dataType = String(kCMMetadataBaseDataType_UTF8)
-        lensModelAttribute.value = lastFrame.exifData["LensModel"] as! NSString
-        tempColorInput.metadata.append(lensModelAttribute)
+        if let lensModel = lastFrame.exifData["LensModel"] as? NSString
+        {
+            let lensModelAttribute = AVMutableMetadataItem()
+            lensModelAttribute.identifier = AVMetadataItem.identifier(forKey: "com.apple.quicktime.camera.lens_model", keySpace: .quickTimeMetadata)
+            lensModelAttribute.dataType = String(kCMMetadataBaseDataType_UTF8)
+            lensModelAttribute.value = lensModel
+            tempColorInput.metadata.append(lensModelAttribute)
+        }
         
-        let makeAttribute = AVMutableMetadataItem()
-        makeAttribute.identifier = AVMetadataItem.identifier(forKey: "com.apple.quicktime.make", keySpace: .quickTimeMetadata)
-        makeAttribute.dataType = String(kCMMetadataBaseDataType_UTF8)
-        makeAttribute.value = lastFrame.exifData["LensMake"] as! NSString
-        tempColorInput.metadata.append(makeAttribute)
+        if let lensMake = lastFrame.exifData["LensMake"] as? NSString
+        {
+            let makeAttribute = AVMutableMetadataItem()
+            makeAttribute.identifier = AVMetadataItem.identifier(forKey: "com.apple.quicktime.make", keySpace: .quickTimeMetadata)
+            makeAttribute.dataType = String(kCMMetadataBaseDataType_UTF8)
+            makeAttribute.value = lensMake
+            tempColorInput.metadata.append(makeAttribute)
+        }
         
-        let modelAttribute = AVMutableMetadataItem()
-        modelAttribute.identifier = AVMetadataItem.identifier(forKey: "com.apple.quicktime.model", keySpace: .quickTimeMetadata)
-        modelAttribute.dataType = String(kCMMetadataBaseDataType_UTF8)
-        let lensInfo = lastFrame.exifData["LensModel"] as! String
-        modelAttribute.value = (lensInfo.components(separatedBy: " back").first ?? UIDevice.current.model) as NSString
-        tempColorInput.metadata.append(modelAttribute)
+        if let lensModel = lastFrame.exifData["LensModel"] as? NSString
+        {
+            let modelAttribute = AVMutableMetadataItem()
+            modelAttribute.identifier = AVMetadataItem.identifier(forKey: "com.apple.quicktime.model", keySpace: .quickTimeMetadata)
+            modelAttribute.dataType = String(kCMMetadataBaseDataType_UTF8)
+            let lensInfo = lensModel
+            modelAttribute.value = (lensInfo.components(separatedBy: " back").first ?? UIDevice.current.model) as NSString
+            tempColorInput.metadata.append(modelAttribute)
+        }
         
-        let focalLength35EquivAttribute = AVMutableMetadataItem()
-        focalLength35EquivAttribute.identifier = AVMetadataItem.identifier(forKey: "com.apple.quicktime.camera.focal_length.35mm_equivalent", keySpace: .quickTimeMetadata)
-        focalLength35EquivAttribute.dataType = String(kCMMetadataBaseDataType_Float32)
-        focalLength35EquivAttribute.value = lastFrame.exifData["FocalLenIn35mmFilm"] as! NSNumber
+        if let focalLength = lastFrame.exifData["FocalLenIn35mmFilm"] as? NSNumber
+        {
+            let focalLength35EquivAttribute = AVMutableMetadataItem()
+            focalLength35EquivAttribute.identifier = AVMetadataItem.identifier(forKey: "com.apple.quicktime.camera.focal_length.35mm_equivalent", keySpace: .quickTimeMetadata)
+            focalLength35EquivAttribute.dataType = String(kCMMetadataBaseDataType_Float32)
+            focalLength35EquivAttribute.value = focalLength
+            tempColorInput.metadata.append(focalLength35EquivAttribute)
+        }
         
         let colorPixelBufferAttributes: [String: Any] = [
             String(kCVPixelBufferIOSurfacePropertiesKey): [:],
@@ -512,60 +527,72 @@ class ContainerWriter : NSObject
                     "z": frame.camera.transform.columns.3.z
                 ] as NSDictionary
                 
-                let exposureBiasMeta = AVMutableMetadataItem()
-                exposureBiasMeta.identifier = AVMetadataItem.identifier(forKey: "nl.delftsolutions.trashScan.camera.exposure_bias", keySpace: .quickTimeMetadata)
-                exposureBiasMeta.dataType = String(kCMMetadataBaseDataType_Float32)
-                exposureBiasMeta.value = frame.exifData["ExposureBiasValue"] as! NSNumber
+                var items: [AVMutableMetadataItem] = [positionMetadata, cameraRotationMetadata, cameraPositionMetadata]
                 
-                let focalLengthMeta = AVMutableMetadataItem()
-                focalLengthMeta.identifier = AVMetadataItem.identifier(forKey: "nl.delftsolutions.trashScan.camera.focal_length", keySpace: .quickTimeMetadata)
-                focalLengthMeta.dataType = String(kCMMetadataBaseDataType_Float32)
-                focalLengthMeta.value = frame.exifData["FocalLength"] as! NSNumber
+                if let exposureBias = frame.exifData["ExposureBiasValue"] as? NSNumber {
+                    let exposureBiasMeta = AVMutableMetadataItem()
+                    exposureBiasMeta.identifier = AVMetadataItem.identifier(forKey: "nl.delftsolutions.trashScan.camera.exposure_bias", keySpace: .quickTimeMetadata)
+                    exposureBiasMeta.dataType = String(kCMMetadataBaseDataType_Float32)
+                    exposureBiasMeta.value = exposureBias
+                    items.append(exposureBiasMeta)
+                }
                 
-                let exposureTimeMeta = AVMutableMetadataItem()
-                exposureTimeMeta.identifier = AVMetadataItem.identifier(forKey: "nl.delftsolutions.trashScan.camera.exposure_time", keySpace: .quickTimeMetadata)
-                exposureTimeMeta.dataType = String(kCMMetadataBaseDataType_Float32)
-                exposureTimeMeta.value = frame.exifData["ExposureTime"] as! NSNumber
+                if let focalLength = frame.exifData["FocalLength"] as? NSNumber {
+                    let focalLengthMeta = AVMutableMetadataItem()
+                    focalLengthMeta.identifier = AVMetadataItem.identifier(forKey: "nl.delftsolutions.trashScan.camera.focal_length", keySpace: .quickTimeMetadata)
+                    focalLengthMeta.dataType = String(kCMMetadataBaseDataType_Float32)
+                    focalLengthMeta.value = focalLength
+                    items.append(focalLengthMeta)
+                }
                 
-                let appertureValueMeta = AVMutableMetadataItem()
-                appertureValueMeta.identifier = AVMetadataItem.identifier(forKey: "nl.delftsolutions.trashScan.camera.aperture_value", keySpace: .quickTimeMetadata)
-                appertureValueMeta.dataType = String(kCMMetadataBaseDataType_Float32)
-                appertureValueMeta.value = frame.exifData["ApertureValue"] as! NSNumber
+                if let exposureTime = frame.exifData["ExposureTime"] as? NSNumber {
+                    let exposureTimeMeta = AVMutableMetadataItem()
+                    exposureTimeMeta.identifier = AVMetadataItem.identifier(forKey: "nl.delftsolutions.trashScan.camera.exposure_time", keySpace: .quickTimeMetadata)
+                    exposureTimeMeta.dataType = String(kCMMetadataBaseDataType_Float32)
+                    exposureTimeMeta.value = exposureTime
+                    items.append(exposureTimeMeta)
+                }
                 
-                let whiteBalanceMeta = AVMutableMetadataItem()
-                whiteBalanceMeta.identifier = AVMetadataItem.identifier(forKey: "nl.delftsolutions.trashScan.camera.white_balance", keySpace: .quickTimeMetadata)
-                whiteBalanceMeta.dataType = String(kCMMetadataBaseDataType_Float32)
-                whiteBalanceMeta.value = frame.exifData["WhiteBalance"] as! NSNumber
+                if let apertureValue = frame.exifData["ApertureValue"] as? NSNumber {
+                    let apertureValueMeta = AVMutableMetadataItem()
+                    apertureValueMeta.identifier = AVMetadataItem.identifier(forKey: "nl.delftsolutions.trashScan.camera.aperture_value", keySpace: .quickTimeMetadata)
+                    apertureValueMeta.dataType = String(kCMMetadataBaseDataType_Float32)
+                    apertureValueMeta.value = apertureValue
+                    items.append(apertureValueMeta)
+                }
+
+                if let whiteBalance = frame.exifData["WhiteBalance"] as? NSNumber {
+                    let whiteBalanceMeta = AVMutableMetadataItem()
+                    whiteBalanceMeta.identifier = AVMetadataItem.identifier(forKey: "nl.delftsolutions.trashScan.camera.white_balance", keySpace: .quickTimeMetadata)
+                    whiteBalanceMeta.dataType = String(kCMMetadataBaseDataType_Float32)
+                    whiteBalanceMeta.value = whiteBalance
+                    items.append(whiteBalanceMeta)
+                }
                 
-                let shutterSpeedMeta = AVMutableMetadataItem()
-                shutterSpeedMeta.identifier = AVMetadataItem.identifier(forKey: "nl.delftsolutions.trashScan.camera.shutter_speed", keySpace: .quickTimeMetadata)
-                shutterSpeedMeta.dataType = String(kCMMetadataBaseDataType_Float32)
-                shutterSpeedMeta.value = frame.exifData["ShutterSpeedValue"] as! NSNumber
-                
-                let brightnessMeta = AVMutableMetadataItem()
-                brightnessMeta.identifier = AVMetadataItem.identifier(forKey: "nl.delftsolutions.trashScan.camera.brightness", keySpace: .quickTimeMetadata)
-                brightnessMeta.dataType = String(kCMMetadataBaseDataType_Float32)
-                brightnessMeta.value = frame.exifData["BrightnessValue"] as! NSNumber
-                
+                if let shutterSpeed = frame.exifData["ShutterSpeedValue"] as? NSNumber {
+                    let shutterSpeedMeta = AVMutableMetadataItem()
+                    shutterSpeedMeta.identifier = AVMetadataItem.identifier(forKey: "nl.delftsolutions.trashScan.camera.shutter_speed", keySpace: .quickTimeMetadata)
+                    shutterSpeedMeta.dataType = String(kCMMetadataBaseDataType_Float32)
+                    shutterSpeedMeta.value = shutterSpeed
+                    items.append(shutterSpeedMeta)
+                }
+
+                if let brightness = frame.exifData["BrightnessValue"] as? NSNumber {
+                    let brightnessMeta = AVMutableMetadataItem()
+                    brightnessMeta.identifier = AVMetadataItem.identifier(forKey: "nl.delftsolutions.trashScan.camera.brightness", keySpace: .quickTimeMetadata)
+                    brightnessMeta.dataType = String(kCMMetadataBaseDataType_Float32)
+                    brightnessMeta.value = brightness
+                    items.append(brightnessMeta)
+                }
+
                 let viewMatrixMeta = AVMutableMetadataItem()
                 viewMatrixMeta.identifier = AVMetadataItem.identifier(forKey: "nl.delftsolutions.trashScan.camera.view_matrix", keySpace: .quickTimeMetadata)
                 viewMatrixMeta.dataType = String(kCMMetadataBaseDataType_JSON)
                 viewMatrixMeta.value = ContainerWriter.matrix4x4toDict(frame.camera.viewMatrix(for: .portrait))
+                items.append(viewMatrixMeta)
                 
                 if (streamClosed) { return }
-                tempPositionConverter.append(AVTimedMetadataGroup(items: [
-                    positionMetadata,
-                    cameraPositionMetadata,
-                    cameraRotationMetadata,
-                    exposureBiasMeta,
-                    focalLengthMeta,
-                    exposureTimeMeta,
-                    appertureValueMeta,
-                    whiteBalanceMeta,
-                    shutterSpeedMeta,
-                    brightnessMeta,
-                    viewMatrixMeta,
-                ], timeRange: CMTimeRange(start: time, duration: .invalid)))
+                tempPositionConverter.append(AVTimedMetadataGroup(items: items, timeRange: CMTimeRange(start: time, duration: .invalid)))
             } else {
                 print("Position converter not ready")
             }

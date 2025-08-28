@@ -10,9 +10,10 @@
 	<string>We use world sensing to automatically start and stop recordings.</string>
 	<key>UIAppFonts</key>
 	<array>
+		<string>SourceCodePro-Bold.ttf</string>
 		<string>SourceCodePro-Regular.ttf</string>
 		<string>ShareTech-Regular.ttf</string>
-		<string>PixelifySans-Regular.ttf</string>
+		<string>PixelifySans-Bold.ttf</string>
 	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
