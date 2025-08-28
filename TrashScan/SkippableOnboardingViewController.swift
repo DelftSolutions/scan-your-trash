@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import AVKit
 
 class SkippableViewController: UIViewController {
     
@@ -24,8 +25,22 @@ class SkippableViewController: UIViewController {
         guard let navController = navigationController else {
             return
         }
+        
+        let alert = UIAlertController(title: "Are you sure you want to skip the instructions?", message: "You can always review the instructions by pressing ‘?’ while scanning", preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "Skip once", style: .default, handler: { _ in
+            UserDefaults.standard.set(false, forKey: "skip_explainer")
+
+            let view = storyboard.instantiateViewController(identifier: "scanner")
+            navController.pushViewController(view, animated: true)
+        }))
+        alert.addAction(UIAlertAction(title: "Always skip instructions", style: .default, handler: { _ in
+            UserDefaults.standard.set(true, forKey: "skip_explainer")
             
-        let view = storyboard.instantiateViewController(identifier: "scanner")
-        navController.pushViewController(view, animated: true)
+            let view = storyboard.instantiateViewController(identifier: "scanner")
+            navController.pushViewController(view, animated: true)
+        }))
+        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+
+        present(alert, animated: true)
     }
 }

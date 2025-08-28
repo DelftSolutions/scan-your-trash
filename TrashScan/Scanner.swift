@@ -8,6 +8,7 @@
 import AVKit
 import ARKit
 import VisionKit
+import Sentry
 
 enum ScannerError : Error
 {
@@ -21,6 +22,7 @@ enum ScannerState
     case notAvailable
     case excessiveMotion
     case insufficientFeatures
+    case saveFailed
 }
 
 protocol ScannerViewDelegate : AnyObject
@@ -37,6 +39,7 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
     let maxRecordDuration: TimeInterval = 10
     
     var cameraTracker: ARSession!
+    var scannerStateOverride: ScannerState?
     let arConfig = ARWorldTrackingConfiguration()
     let visualizer = ScannerVisualizer()
     let locationManager = CLLocationManager()
@@ -167,7 +170,18 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
             return
         }
         
-        containerWriter = try? ContainerWriter(lastFrame: frame, saliency: saliency, location: locationManager.location?.coordinate, depthEnabled: arConfig.frameSemantics.contains(.sceneDepth), targetWorldPosition: SIMD3<Float>(worldPos.x, worldPos.y, worldPos.z))
+        do {
+            containerWriter = try ContainerWriter(lastFrame: frame, saliency: saliency, location: locationManager.location?.coordinate, depthEnabled: arConfig.frameSemantics.contains(.sceneDepth), targetWorldPosition: SIMD3<Float>(worldPos.x, worldPos.y, worldPos.z))
+        } catch {
+            Sentry.SentrySDK.capture(error: error)
+            scannerStateOverride = .saveFailed
+            if let delegate = viewDelegate {
+                DispatchQueue.main.async {
+                    delegate.onRecordingForciblyStopped()
+                }
+            }
+            return;
+        }
         if containerWriter == nil
         {
             if let delegate = viewDelegate {
@@ -176,6 +190,7 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
                 }
             }
             stopRecord();
+            return
         }
         containerWriter!.delegate = self
         recording = true
@@ -233,6 +248,9 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
             {
             case .normal:
                 currentState = .ready
+                if currentCenterPoint == nil || subjectAnchor == nil {
+                    currentState = .initializing
+                }
                 break
             case .notAvailable:
                 currentState = .notAvailable
@@ -252,12 +270,13 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
                 break
             }
         }
+        currentState = scannerStateOverride ?? currentState
         
+        visualizer.canRecord = currentState == .ready
         if (currentState != lastScannerState)
         {
             lastScannerState = currentState
-            visualizer.canRecord = frame.camera.trackingState == .normal && currentCenterPoint != nil
-            if frame.camera.trackingState == .normal && currentCenterPoint != nil {
+            if frame.camera.trackingState == .normal {
                 if let delegate = viewDelegate {
                     DispatchQueue.main.async {
                         delegate.onScannerInitialized()
@@ -270,11 +289,7 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
                     switch (frame.camera.trackingState)
                     {
                     case .normal:
-                        if self.currentCenterPoint == nil {
-                            delegate.onScannerState(state: .initializing)
-                        } else {
-                            delegate.onScannerState(state: .ready)
-                        }
+                        delegate.onScannerState(state: .ready)
                         break
                     case .notAvailable:
                         delegate.onScannerState(state: .notAvailable)

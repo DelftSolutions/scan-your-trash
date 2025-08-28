@@ -16,9 +16,15 @@ class ScannerViewController: UIViewController, ScannerViewDelegate {
     @IBOutlet weak var recordButton: UIView!
     @IBOutlet weak var activityIndicator: UIActivityIndicatorView!
     @IBOutlet weak var pandaHead: UIImageView!
+    @IBOutlet weak var speechBubble: SpeechBubbleView?
+    @IBOutlet weak var errorIcon: UIImageView?
+    @IBOutlet weak var errorTitleLabel: UILabel?
+    @IBOutlet weak var errorBodyLabel: UILabel?
+
     var scanner: Scanner!
     var heavyFeedbackGenerator: UIImpactFeedbackGenerator!
     var lightFeedbackGenerator: UIImpactFeedbackGenerator!
+    var animatingSpeechTowards: Bool?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -116,28 +122,66 @@ class ScannerViewController: UIViewController, ScannerViewDelegate {
     }
     
     func onScannerState(state: ScannerState) {
+        
+        let shouldBeVisible = state != .ready
+        if let dir = animatingSpeechTowards {
+            if (dir != shouldBeVisible) {
+                speechBubble?.layer.removeAllAnimations()
+                animatingSpeechTowards = shouldBeVisible
+                UIView.animate(withDuration: 0.4, animations: { self.speechBubble?.isHidden = !shouldBeVisible }) { _ in
+                    self.animatingSpeechTowards = nil
+                }
+            }
+        } else {
+            animatingSpeechTowards = shouldBeVisible
+            UIView.animate(withDuration: 0.4, animations: { self.speechBubble?.isHidden = !shouldBeVisible }) { _ in
+                self.animatingSpeechTowards = nil
+            }
+        }
+        
         switch (state)
         {
         case .initializing:
             pandaHead.image = UIImage(named: "Panda_wink_cropped")
+            errorIcon?.image = UIImage(named: "ProcessingIcon")
+            errorTitleLabel?.text = "Finding object"
+            errorBodyLabel?.text = "Please point the camera at the object"
             break
         case .ready:
             pandaHead.image = UIImage(named: "Panda_normal_cropped")
             break
         case .excessiveMotion:
             pandaHead.image = UIImage(named: "Panda_excessiveMotion_cropped")
+            errorIcon?.image = UIImage(named: "WarningIcon")
+            errorTitleLabel?.text = "Too much motion"
+            errorBodyLabel?.text = "Please hold the camera steady"
             break
         case .insufficientFeatures:
             pandaHead.image = UIImage(named: "Panda_insufficientFeatures_cropped")
+            errorIcon?.image = UIImage(named: "WarningIcon")
+            errorTitleLabel?.text = "Unable to track the object"
+            errorBodyLabel?.text = "Try moving the object to somewhere with more contrast / light"
             break
-        case .notAvailable:
+        case .notAvailable, .saveFailed:
             pandaHead.image = UIImage(named: "Panda_notAvailable_cropped")
+            errorIcon?.image = UIImage(named: "WarningIcon")
+            errorTitleLabel?.text = "Unable to create sample"
+            errorBodyLabel?.text = "We failed to save the sample"
             break
         }
     }
     
     @IBAction func unwindToScanner(segue: UIStoryboardSegue) {
         // Used by other views to segue back to here, don't remove
+    }
+    
+    @IBAction func openInstructions() {
+        guard let nav = navigationController else { return }
+        guard let storyboard = storyboard else { return }
+        
+        let instructionController = storyboard.instantiateViewController(withIdentifier: "instructions_start")
+        nav.viewControllers = [nav.viewControllers[0], instructionController, self]
+        nav.popViewController(animated: true)
     }
     
     func onScanFinished(preview: URL) {

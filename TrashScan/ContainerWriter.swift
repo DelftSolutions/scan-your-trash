@@ -10,6 +10,7 @@ import AVFoundation
 import ARKit
 import Accelerate
 import CoreLocation
+import Sentry
 
 protocol ContainerWriterDelegate
 {
@@ -105,11 +106,41 @@ class ContainerWriter : NSObject
         self.depthEnabled = depthEnabled
         
         if FileManager.default.fileExists(atPath: tempPath.path) {
-            try FileManager.default.removeItem(at: tempPath)
+            try! FileManager.default.removeItem(at: tempPath)
         }
-        tempRecorder = try AVAssetWriter(outputURL: tempPath, fileType: .mov)
+        tempRecorder = try! AVAssetWriter(outputURL: tempPath, fileType: .mov)
         tempRecorder.shouldOptimizeForNetworkUse = false
         tempRecorder.overallDurationHint = CMTime(value: 10, timescale: 600)
+        
+        let proresSettings: [String: Any] = [
+            AVVideoCodecKey: AVVideoCodecType.proRes422LT,
+            AVVideoWidthKey: lastFrame.camera.imageResolution.width,
+            AVVideoHeightKey: lastFrame.camera.imageResolution.height,
+        ]
+        
+        var forceHevc = false
+        if lastFrame.camera.imageResolution.width < 3840 || lastFrame.camera.imageResolution.height < 2160 {
+            forceHevc = true
+        }
+        
+        if !forceHevc && tempRecorder.canApply(outputSettings: proresSettings, forMediaType: .video)
+        {
+            tempColorInput = AVAssetWriterInput(mediaType: .video, outputSettings: proresSettings)
+        } else {
+            let hevcSettings: [String: Any] = [
+                AVVideoCodecKey: AVVideoCodecType.jpeg,
+                AVVideoCompressionPropertiesKey: [
+                    AVVideoAverageBitRateKey: 8*512*1024*1024 / 10, // 512mb target with max recording of 10 seconds
+                    AVVideoMaxKeyFrameIntervalKey: 1,
+                ],
+                AVVideoWidthKey: lastFrame.camera.imageResolution.width,
+                AVVideoHeightKey: lastFrame.camera.imageResolution.height,
+            ]
+            tempColorInput = AVAssetWriterInput(mediaType: .video, outputSettings: hevcSettings)
+        }
+
+        tempColorInput.expectsMediaDataInRealTime = true
+        tempColorInput.transform = CGAffineTransform(rotationAngle: CGFloat.pi / 2)
 
         if let location = location {
             // https://en.wikipedia.org/wiki/ISO_6709
@@ -185,16 +216,6 @@ class ContainerWriter : NSObject
             tempRecorder.metadata.append(lensSpecificationAttribute)
         }
         
-        let codec = AVVideoCodecType.proRes422LT
-
-        tempColorInput = AVAssetWriterInput(mediaType: .video, outputSettings: [
-            AVVideoCodecKey: codec,
-            AVVideoWidthKey: 3840,
-            AVVideoHeightKey: 2160,
-        ])
-        tempColorInput.expectsMediaDataInRealTime = true
-        tempColorInput.transform = CGAffineTransform(rotationAngle: CGFloat.pi / 2)
-        
         if let lensModel = lastFrame.exifData["LensModel"] as? NSString
         {
             let lensModelAttribute = AVMutableMetadataItem()
@@ -241,9 +262,11 @@ class ContainerWriter : NSObject
         ]
         tempColorConverter = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: tempColorInput, sourcePixelBufferAttributes: colorPixelBufferAttributes)
         
+        let hevcSupported = AVAssetExportSession.allExportPresets().contains(AVAssetExportPresetHEVCHighestQuality)
+
         if depthEnabled {
             tempDepthInput = AVAssetWriterInput(mediaType: .video, outputSettings: [
-                AVVideoCodecKey: AVVideoCodecType.hevc,
+                AVVideoCodecKey: hevcSupported ? AVVideoCodecType.hevc : .h264,
                 AVVideoWidthKey: CVPixelBufferGetWidth(lastFrame.sceneDepth!.depthMap),
                 AVVideoHeightKey: CVPixelBufferGetHeight(lastFrame.sceneDepth!.depthMap),
                 AVVideoCompressionPropertiesKey: [
@@ -263,7 +286,7 @@ class ContainerWriter : NSObject
             tempDepthConverter = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: tempDepthInput!, sourcePixelBufferAttributes: depthPixelBufferAttributes)
         }
         tempSaliencyInput = AVAssetWriterInput(mediaType: .video, outputSettings: [
-            AVVideoCodecKey: AVVideoCodecType.hevc,
+            AVVideoCodecKey: hevcSupported ? AVVideoCodecType.hevc : .h264,
             AVVideoWidthKey: CVPixelBufferGetWidth(saliency),
             AVVideoHeightKey: CVPixelBufferGetHeight(saliency),
             AVVideoCompressionPropertiesKey: [
@@ -370,13 +393,13 @@ class ContainerWriter : NSObject
         )
         guard generatedDescriptionResult == 0 else {
             print("Error during metadata registration: \(generatedDescriptionResult)")
-            throw NSError(domain: "", code: 0, userInfo: nil)
+            throw NSError(domain: "", code: Int(generatedDescriptionResult), userInfo: nil)
         }
         
         tempPositionInput = AVAssetWriterInput(mediaType: .metadata, outputSettings: nil, sourceFormatHint: formatDescription!)
         tempPositionInput.expectsMediaDataInRealTime = true
         tempPositionConverter = AVAssetWriterInputMetadataAdaptor(assetWriterInput: tempPositionInput)
-        
+
         super.init()
         
         tempRecorder.add(tempColorInput)
@@ -387,7 +410,10 @@ class ContainerWriter : NSObject
         tempRecorder.add(tempPositionInput)
         
         if !tempRecorder.startWriting() {
+            
+            
             print(tempRecorder.error!)
+            Sentry.SentrySDK.capture(error: tempRecorder.error!)
             throw tempRecorder.error!
         }
         

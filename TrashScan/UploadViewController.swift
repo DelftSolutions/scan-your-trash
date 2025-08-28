@@ -13,6 +13,7 @@ import Smithy
 import SmithyStreams
 import SmithyHTTPAPI
 import AWSSDKIdentity
+import Sentry
 
 final class StreamWrapper: Smithy.Stream {
     init(_ originalStream: Smithy.Stream, onProgress: @escaping @Sendable (Int?, Int) -> Void)
@@ -94,6 +95,7 @@ class UploadViewController: SharableViewController {
     @IBOutlet weak var analysisCompletionImage: UIImageView?
     @IBOutlet weak var uploadCompletionImage: UIImageView?
     @IBOutlet weak var continueButton: UIButton!
+    @IBOutlet weak var pandaImage: UIImageView?
 
     let networkMonitor = NWPathMonitor()
     var path: NWPath?
@@ -205,6 +207,7 @@ class UploadViewController: SharableViewController {
     {
         uploadCompletionImage?.image = UIImage(named: "ProcessingIcon")
         uploadCompletionImage?.isHidden = false
+        pandaImage?.image = UIImage(named: "Panda_processing")
         print("uploading video")
         
         let bucket = UserDefaults.standard.string(forKey: "storage_bucket_preference") ?? ""
@@ -255,12 +258,14 @@ class UploadViewController: SharableViewController {
                 _ = try await client.putObject(input: input)
                 DispatchQueue.main.async {
                     self.uploadCompletionImage?.image = UIImage(named: "CorrectIcon")
+                    self.pandaImage?.image = UIImage(named: "Panda_happy")
                     self.continueButton?.setTitle("continue", for: .normal)
                     self.continueButton?.isEnabled = true
                     self.uploadProgressView?.progress = 1
                 }
             } catch {
                 print(error)
+                Sentry.SentrySDK.capture(error: error)
                 DispatchQueue.main.async {
                     self.failVideoUpload()
                 }
@@ -274,6 +279,7 @@ class UploadViewController: SharableViewController {
         
         uploadCompletionImage?.image = UIImage(named: "WarningIcon")
         uploadCompletionImage?.isHidden = false
+        pandaImage?.image = UIImage(named: "Panda_notAvailable")
         
         continueButton?.setTitle("retry upload", for: .normal)
         continueButton?.isEnabled = true

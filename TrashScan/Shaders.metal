@@ -13,6 +13,11 @@
 
 using namespace metal;
 
+bool shouldFitToScreen()
+{
+    return true;
+}
+
 typedef struct {
     float2 position [[attribute(kVertexAttributePosition)]];
     float2 texCoord [[attribute(kVertexAttributeTexcoord)]];
@@ -27,33 +32,51 @@ typedef struct {
     float2 uiCoord;
 } ImageColorInOut;
 
-// Vieport space (0,0 top left; 1,1 bottom right)
-// Camera space, should be used to sample the texture
-float2 viewportSpaceToCameraSpace(float2 coord, bool fit, float2 viewportSize, float2 cameraSize)
+float2 viewportZoom(float2 viewportSize, float2 cameraSize)
 {
     float screenAspect = viewportSize.x / viewportSize.y;
     float cameraAspect = cameraSize.x / cameraSize.y;
-    
+
     float ratio = screenAspect / cameraAspect;
-    float2 rotated = float2(coord.y, 1 - coord.x);
-    float2 centered = rotated * 2 - 1;
-    float2 result;
     
+    float2 result = 1;
     if (ratio > 1)
     {
-        result.x = centered.x / ratio;
-        result.y = centered.y;
-        if (!fit) {
+        result.x = 1.0 / ratio;
+        result.y = 1.0;
+        if (!shouldFitToScreen())
             result *= ratio;
-        }
     } else {
-        result.x = centered.x;
-        result.y = centered.y * ratio;
-        if (!fit) {
+        result.x = 1.0;
+        result.y = ratio;
+        if (!shouldFitToScreen()) {
             result /= ratio;
         }
     }
-    return (result + 1) / 2;
+    return result;
+}
+
+// Vieport space (0,0 top left; 1,1 bottom right)
+// Camera space, should be used to sample the texture
+float2 viewportSpaceToCameraSpace(float2 coord, float2 viewportSize, float2 cameraSize)
+{
+    //1.0, 1.0 => 1.0, 0.0 => 1.0, -1.0 => 1.0, 0,0
+    //0.0, 0.0 => 0.0, 1.0 => -1.0, 1.0 => 0.0, 1.0
+    //0.0, 1.0 => 1.0, 1.0 => -1.0, -1.0 => 0.0, 0.0
+    //1.0, 0.0 => 0.0, 0.0 => 1.0, 1.0 => 1.0, 1.0
+    
+    float2 rotated = float2(coord.y, 1 - coord.x);
+    float2 centered = rotated * 2 - 1;
+    return (centered * viewportZoom(viewportSize, cameraSize) + 1) / 2;
+}
+
+float2 cameraSpaceToViewportSpace(float2 coord, float2 viewportSize, float2 cameraSize)
+{
+    //1.0, 1.0 => 1.0, 1.0 => 1.0, 1.0 =>
+    //0.0, 1.0 => -1.0, 1.0 => 0.0, 1.0 =>
+    float2 unscaled = coord / viewportZoom(viewportSize, cameraSize);
+    float2 uncentered = (unscaled + 1) / 2;
+    return float2(uncentered.x, 1 - uncentered.y);
 }
 
 // UIPixels are 0,0 in top left, width,height in bottom right
@@ -79,7 +102,7 @@ vertex ImageColorInOut capturedImageVertexTransform(ImageVertex in [[stage_in]],
     // Viewport space: 0,0 top left; 1,1 bottom right.
     out.texCoord = in.texCoord;
     
-    out.cameraCoord = viewportSpaceToCameraSpace(in.texCoord, true, sharedUniforms.viewportSize, sharedUniforms.cameraSize);
+    out.cameraCoord = viewportSpaceToCameraSpace(in.texCoord, sharedUniforms.viewportSize, sharedUniforms.cameraSize);
     out.deviceCoord = viewportSpaceToDeviceSpace(in.texCoord);
     out.uiCoord = viewportSpaceToUIPixels(in.texCoord, sharedUniforms.viewportSize, sharedUniforms.viewportOffset);
     
@@ -119,31 +142,20 @@ fragment float4 capturedImageFragmentShader(ImageColorInOut in [[stage_in]],
                           capturedImageTextureCbCr.sample(colorSampler, in.cameraCoord).rg, 1.0);
     
     
-    float vignetteScale = 2000;
-    float clearTreshold = 0.99;
-    float4 vignetteColor = sharedUniforms.isRecording == 1 ? float4(0.1, 0.1, 0.1, 1.0) : float4(0.5, 0.5, 0.5, 1.0);
-    float dist = clamp(length(((in.cameraCoord * 2 - 1) + sharedUniforms.anchorPosition.yx) / sharedUniforms.viewportSize) * vignetteScale * sharedUniforms.anchorPosition.z, 0.0f, 1.0f);
-    
-    float vignette = 0;
-    if (sharedUniforms.anchorPosition.z > 0)
-    {
-        vignette = clamp((dist - clearTreshold) / (1 - clearTreshold), 0.0f, 0.9f);
-    }
     
     float4 result = ycbcrToRGBTransform * ycbcr;
     
     if (sharedUniforms.hasRect == 1 && !is_null_texture(capturedSaliency))
     {
-        float2 saliencyCoord = in.cameraCoord * sharedUniforms.saliencySize;
+        float2 saliencyCoord = in.texCoord * sharedUniforms.saliencySize;
         float2 saliencyFrac = fract(saliencyCoord) - 0.5;
         
-        float2 saliencyPixelUISize = viewportSpaceToUIPixels(float2(1.0, 1.0) / sharedUniforms.saliencySize, sharedUniforms.viewportSize, float2(0, 0));
-        saliencyFrac /= saliencyPixelUISize;
-        saliencyFrac *= max(saliencyPixelUISize.x, saliencyPixelUISize.y);
+        float2 saliencyPixelSize = sharedUniforms.viewportSize / sharedUniforms.saliencySize;
+        saliencyFrac /= saliencyPixelSize.yx / max(saliencyPixelSize.x, saliencyPixelSize.y);
         
-        if (in.cameraCoord.x >= sharedUniforms.rectMins.x && in.cameraCoord.x <= sharedUniforms.rectMaxs.x)
+        if (in.texCoord.x >= sharedUniforms.rectMins.x && in.texCoord.x <= sharedUniforms.rectMaxs.x)
         {
-            if (in.cameraCoord.y >= sharedUniforms.rectMins.y && in.cameraCoord.y <= sharedUniforms.rectMaxs.y)
+            if (in.texCoord.y >= sharedUniforms.rectMins.y && in.texCoord.y <= sharedUniforms.rectMaxs.y)
             {
                 float saliencyValue = capturedSaliency.sample(discreteSampler, in.cameraCoord).r;
                 float saliencyPixelDist = length(saliencyFrac);
@@ -156,29 +168,21 @@ fragment float4 capturedImageFragmentShader(ImageColorInOut in [[stage_in]],
                 }
             }
         }
-        /*
-        float2 sampleOffset = 0.01 * min(sharedUniforms.viewportSize.x, sharedUniforms.viewportSize.y) / sharedUniforms.viewportSize;
-        if (in.cameraCoord.x >= sharedUniforms.rectMins.x && in.cameraCoord.x <= sharedUniforms.rectMaxs.x)
-        {
-            if (in.cameraCoord.y >= sharedUniforms.rectMins.y && in.cameraCoord.y <= sharedUniforms.rectMaxs.y)
-            {
-                float saliencyMid = capturedSaliency.sample(colorSampler, in.cameraCoord).x;
-                float saliencyTop = capturedSaliency.sample(colorSampler, in.cameraCoord - float2(0, sampleOffset.y)).x;
-                float saliencyLeft = capturedSaliency.sample(colorSampler, in.cameraCoord - float2(sampleOffset.x, 0)).x;
-                
-                float delta = clamp(abs(saliencyMid - saliencyTop) + abs(saliencyMid - saliencyLeft), 0.0, 1.0);
-                if (delta < 0.1) {
-                    //nop
-                    //result = result;
-                } else {
-                    result = result * float4(0.1, 1, 0.1, 1) * delta + (1 - delta) * result;
-                }
-            }
-        }*/
     }
     
-    result = result * (1 - vignette) + vignette * vignetteColor;
-    
+    float circleScale = min(sharedUniforms.viewportSize.x, sharedUniforms.viewportSize.y) * 0.2;
+    float borderSize = 8;
+    float4 borderColor = float4(1, 1, 1, 1);
+    float4 vignetteColor = sharedUniforms.isRecording == 1 ? float4(0.1, 0.1, 0.1, 1.0) : float4(0.5, 0.5, 0.5, 1.0);
+    float2 uiCenter = viewportSpaceToUIPixels(cameraSpaceToViewportSpace(sharedUniforms.anchorPosition.xy, sharedUniforms.viewportSize, sharedUniforms.cameraSize), sharedUniforms.viewportSize, sharedUniforms.viewportOffset);
+    float circleSize = circleScale / sharedUniforms.anchorPosition.z;
+    float circleDist = length(in.uiCoord - uiCenter);
+    if (circleDist > circleSize + borderSize) {
+        result *= vignetteColor;
+    } else if (circleDist > circleSize) {
+        result = borderColor;
+    }
+
     if (false && sharedUniforms.debugPoint.x > -0.5)
     {
         if (length(in.cameraCoord - sharedUniforms.debugPoint) < 0.05)
@@ -283,8 +287,6 @@ fragment float4 capturedImageFragmentShader(ImageColorInOut in [[stage_in]],
         
         
     }
-    
-    //result.r = capturedSaliency.sample(colorSampler, in.cameraCoord).x;
     
     return result;
 }
