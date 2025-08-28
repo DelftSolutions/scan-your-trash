@@ -1,38 +1,31 @@
 //
-//  SkippableOnboardingViewController.swift
+//  SkippableViewController.swift
 //  TrashScan
 //
-//  Created by Max Maton on 23/07/2025.
+//  Created by Max Maton on 11/08/2025.
 //
 
 import UIKit
-import CoreLocation
-import AVFoundation
 
-class SkippableOnboardingViewController : UIViewController
-{
+class SkippableViewController: UIViewController {
     
-    @IBAction func skipOnboarding(_ sender: Any) {
-        let status = AVCaptureDevice.authorizationStatus(for: .video)
-        if status == .denied {
-            self.performSegue(withIdentifier: "onCameraDenied", sender: self)
+    @IBAction func performSkip(sender: Any?) {
+        if UserDefaults.standard.bool(forKey: "skip_explainer") {
+            self.performSegue(withIdentifier: "skip", sender: sender)
+        } else {
+            self.performSegue(withIdentifier: "no_skip", sender: sender)
+        }
+    }
+    
+    @IBAction func skipToScanner() {
+        guard let storyboard = storyboard else {
             return
         }
-        if status == .restricted {
-            self.performSegue(withIdentifier: "onCameraRestricted", sender: self)
+        guard let navController = navigationController else {
             return
         }
-        if status == .notDetermined {
-            self.performSegue(withIdentifier: "requestCameraPermission", sender: self)
-            return
-        }
-        
-        let locationManager = CLLocationManager()
-        if locationManager.authorizationStatus == .notDetermined {
-            self.performSegue(withIdentifier: "requestLocationPermission", sender: self)
-            return
-        }
-        
-        self.performSegue(withIdentifier: "startScanner", sender: self)
+            
+        let view = storyboard.instantiateViewController(identifier: "scanner")
+        navController.pushViewController(view, animated: true)
     }
 }

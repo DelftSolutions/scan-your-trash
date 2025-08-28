@@ -15,17 +15,6 @@ class ScalableButton: UIButton {
         super.init(coder: coder)
         
         if let label = titleLabel {
-            
-            let height = NSLayoutConstraint(item: self,
-                                            attribute: .height,
-                                            relatedBy: .greaterThanOrEqual,
-                                            toItem: label,
-                                            attribute: .height,
-                                            multiplier: 1,
-                                            constant: 0)
-            height.priority = .defaultLow
-            self.addConstraint(height)
-            
             originalFont = label.font
             label.font = UIFontMetrics.default.scaledFont(for: originalFont)
         }
@@ -36,5 +25,24 @@ class ScalableButton: UIButton {
                 label.font = newFont
             }
         })
+    }
+    
+    override func updateConfiguration() {
+        imageView?.tintAdjustmentMode = .normal
+    }
+    
+    override func didMoveToSuperview() {
+        if let label = titleLabel {
+            
+            let height = NSLayoutConstraint(item: self,
+                                            attribute: .height,
+                                            relatedBy: .greaterThanOrEqual,
+                                            toItem: label,
+                                            attribute: .height,
+                                            multiplier: 1,
+                                            constant: 0)
+            height.priority = .defaultLow
+            self.addConstraint(height)
+        }
     }
 }

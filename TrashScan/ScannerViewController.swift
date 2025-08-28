@@ -11,7 +11,7 @@ import AVKit
 import CoreLocation
 import ARKit
 
-class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataViewControllerDelegate, PreviewSubmissionViewControllerDelegate {
+class ScannerViewController: UIViewController, ScannerViewDelegate {
     @IBOutlet weak var renderView: MTKView!
     @IBOutlet weak var recordButton: UIView!
     @IBOutlet weak var activityIndicator: UIActivityIndicatorView!
@@ -19,8 +19,6 @@ class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataV
     var scanner: Scanner!
     var heavyFeedbackGenerator: UIImpactFeedbackGenerator!
     var lightFeedbackGenerator: UIImpactFeedbackGenerator!
-    
-    weak var previewViewController: PreviewSubmisisonViewController?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -59,8 +57,9 @@ class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataV
         }
         
         self.scanner = Scanner()
+        
             
-        self.scanner.delegate = self
+        self.scanner.viewDelegate = self
         self.renderView.device = MTLCreateSystemDefaultDevice()
         self.renderView.delegate = self.scanner!.visualizer
         self.scanner!.visualizer.recordButton = self.recordButton
@@ -82,12 +81,18 @@ class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataV
         heavyFeedbackGenerator.impactOccurred()
     }
     
-    func onRecordingProcessing() {
-        
-    }
-    
     func onScannerInitialized() {
         activityIndicator.stopAnimating()
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        
+        if let nav = navigationController as? ScannerNavigationController {
+            if let task = nav.analysisTask {
+                task.cancel()
+            }
+        }
     }
     
     override func viewDidDisappear(_ animated: Bool) {
@@ -97,59 +102,17 @@ class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataV
     
     override func viewDidAppear(_ animated: Bool) {
         print("viewDidAppear")
+        if let nav = navigationController as? ScannerNavigationController {
+            scanner.analysisDelegate = nav
+            nav.scanner = scanner
+        }
+        
         scanner.start();
-    }
-    
-    func previewViewDidClose(_ viewController: PreviewSubmisisonViewController) {
-        print("preview view closed")
     }
     
     func onRecordingForciblyStopped() {
         recordButton.accessibilityLabel = "Record"
         lightFeedbackGenerator.impactOccurred()
-    }
-    
-    func onRequestMetadata() {
-        let nibContents = Bundle.main.loadNibNamed("RequestMetadataView", owner: self, options: nil)!
-        
-        let viewController = nibContents[0] as! RequestMetadataViewController
-        viewController.delegate = self
-        if let navController = navigationController {
-            navController.pushViewController(viewController, animated: true)
-        }
-    }
-    
-    func requestMetadataViewDidClose(_ viewController: RequestMetadataViewController) {
-    }
-    
-    func requestMetadataViewDidComplete(_ viewController: RequestMetadataViewController, plasticType: String, image: UIImage?) {
-        let nibContents = Bundle.main.loadNibNamed("PreviewSubmissionView", owner: self, options: nil)!
-        
-        let newViewController = nibContents[0] as! PreviewSubmisisonViewController
-        newViewController.delegate = self
-        if let url = scanner.previewUrl {
-            newViewController.setVideo(url: url, sampleDescription: RecyclingCode.create(fromString: plasticType))
-        }
-        previewViewController = newViewController
-        if let navController = navigationController {
-            navController.pushViewController(newViewController, animated: true)
-        }
-        
-        Task {
-            await scanner.writeMetadata(recycleType: plasticType, recycleLogo: image)
-        }
-    }
-    
-    func onVideoWritingProgress(progress: Double) {
-        if let controller = previewViewController {
-            controller.onVideoWritingProgress(progress: progress)
-        }
-    }
-    
-    func onVideoWritten(video: URL) {
-        if let controller = previewViewController {
-            controller.onVideoWritten(video: video)
-        }
     }
     
     func onScannerState(state: ScannerState) {
@@ -171,5 +134,17 @@ class ScannerViewController: UIViewController, ScannerDelegate, RequestMetadataV
             pandaHead.image = UIImage(named: "Panda_notAvailable_cropped")
             break
         }
+    }
+    
+    @IBAction func unwindToScanner(segue: UIStoryboardSegue) {
+        // Used by other views to segue back to here, don't remove
+    }
+    
+    func onScanFinished(preview: URL) {
+        guard let nav = navigationController as? ScannerNavigationController else { return }
+        
+        nav.setVideoPreview(scanner: scanner, video: preview)
+
+        performSegue(withIdentifier: "on_complete", sender: self)
     }
 }

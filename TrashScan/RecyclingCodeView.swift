@@ -102,16 +102,20 @@ import UIKit
     }
     
     override var intrinsicContentSize: CGSize {
-        return sizeThatFits(.init(width: 600, height: 600))
+        return sizeThatFits(.init(width: 128, height: 128))
     }
     
     override func draw(_ rect: CGRect)
     {
         guard let context = UIGraphicsGetCurrentContext() else { return }
         
-        UIColor.systemBackground.setFill()
+        if let bgColor = backgroundColor {
+            bgColor.setFill()
+        } else {
+            UIColor.clear.setFill()
+        }
         context.fill(rect)
-        
+
         let scale = min(rect.width, rect.height)
         let offsetX = (rect.width - scale) / 2
         let offsetY = (rect.height - scale) / 2

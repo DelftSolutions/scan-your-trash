@@ -73,7 +73,6 @@ class ContainerWriter : NSObject
         return NSString(data: data, encoding: NSUTF8StringEncoding)!
     }
 
-    var uuid = UUID()
     var tempRecorder: AVAssetWriter
     var tempColorInput: AVAssetWriterInput
     var tempColorConverter: AVAssetWriterInputPixelBufferAdaptor
@@ -88,6 +87,7 @@ class ContainerWriter : NSObject
     var delegate: ContainerWriterDelegate?
     var depthEnabled = true
     var recordingStart: TimeInterval
+    var lastFrameTime: CMTime?
     var previewURL: URL?
     
     let serialQueue = DispatchQueue(label: "ContainerWriter")
@@ -97,6 +97,7 @@ class ContainerWriter : NSObject
     var recycleLogo: UIImage?
     var recycleType: String?
     var streamClosed: Bool = false
+    var isStopping: Bool = false
     
     init(lastFrame: ARFrame, saliency: CVPixelBuffer, location: CLLocationCoordinate2D?, depthEnabled: Bool, targetWorldPosition: SIMD3<Float>) throws
     {
@@ -377,15 +378,37 @@ class ContainerWriter : NSObject
         tempRecorder.startSession(atSourceTime: .zero)
     }
     
-    func stopRecording(callback: @escaping () -> Void)
+    func stopRecording(callback: @escaping (_ url: URL) -> Void)
     {
+        guard !isStopping else
+        {
+            print("duplicate stop")
+            return
+        }
+        isStopping = true
+
         serialQueue.async {
             self.streamClosed = true
+            self.tempColorInput.markAsFinished()
+            self.tempDepthInput?.markAsFinished()
+            self.tempSaliencyInput.markAsFinished()
+            self.tempPositionInput.markAsFinished()
+            
+            guard let lastFrameTime = self.lastFrameTime else {
+                self.tempRecorder.cancelWriting()
+                if let delegate = self.delegate {
+                    delegate.onRecordingFailed()
+                }
+                return
+            }
+            
+            self.tempRecorder.endSession(atSourceTime: CMTime(value: lastFrameTime.value + 1, timescale: 600))
+
             Task {
                 await self.tempRecorder.finishWriting()
                 self.previewURL = self.tempRecorder.outputURL
                 
-                callback()
+                callback(self.tempRecorder.outputURL)
                 
                 return 0
             }
@@ -546,6 +569,7 @@ class ContainerWriter : NSObject
             } else {
                 print("Position converter not ready")
             }
+            lastFrameTime = time
         }
     }
     
@@ -764,6 +788,7 @@ class ContainerWriter : NSObject
     
     func analyzeRecordedData(delegate: AnalysisProgressDelegate? = nil) -> Task<[AnalysisSample], any Error>
     {
+        print("Start analysis")
         return Task(priority: .low) { () -> [AnalysisSample] in
             let asset = AVURLAsset(url: previewURL!)
             let duration = try await asset.load(.duration)
