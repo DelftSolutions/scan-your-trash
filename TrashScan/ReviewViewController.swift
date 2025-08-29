@@ -70,7 +70,17 @@ class ReviewViewController : UIViewController, ScannerStateDelegate
     }
     
     func scannerRecycleLogoProvided(recycleLogo: UIImage?) {
-        symbolPictureView?.image = recycleLogo
+        if let image = recycleLogo {
+            symbolPictureView?.image = recycleLogo
+        
+            if let aspectConstraint = symbolPictureView?.constraints.first(where: { $0.identifier == "aspect" }) {
+                let newMultiplier = image.size.width / image.size.height
+                let newAspect = NSLayoutConstraint(item: aspectConstraint.firstItem as Any, attribute: aspectConstraint.firstAttribute, relatedBy: aspectConstraint.relation, toItem: aspectConstraint.secondItem, attribute: aspectConstraint.secondAttribute, multiplier: newMultiplier, constant: aspectConstraint.constant)
+                newAspect.identifier = "aspect"
+                aspectConstraint.isActive = false
+                newAspect.isActive = true
+            }
+        }
     }
     
     func scannerVideoResultCreated(video: URL) {

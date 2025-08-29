@@ -271,6 +271,9 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
             }
         }
         currentState = scannerStateOverride ?? currentState
+        if recording {
+            currentState = .ready
+        }
         
         visualizer.canRecord = currentState == .ready
         if (currentState != lastScannerState)
