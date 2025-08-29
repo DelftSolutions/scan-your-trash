@@ -628,7 +628,7 @@
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BG_variant1" translatesAutoresizingMaskIntoConstraints="NO" id="8Ws-zK-8Dy">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="900"/>
                             </imageView>
-                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="mSL-0q-GTv">
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" contentInsetAdjustmentBehavior="never" translatesAutoresizingMaskIntoConstraints="NO" id="mSL-0q-GTv">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="900"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="7Cl-O1-0xt">
@@ -771,7 +771,7 @@ recycling your trash</string>
                                 </connections>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="tvT-7o-Acs" customClass="SpeechBubbleView" customModule="TrashScan" customModuleProvider="target">
-                                <rect key="frame" x="24" y="126" width="345" height="57"/>
+                                <rect key="frame" x="24" y="170" width="345" height="57"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Finding object" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ZCS-Zu-Cpe" customClass="ScalableLabel" customModule="TrashScan" customModuleProvider="target">
                                         <rect key="frame" x="48.333333333333343" y="8.0000000000000018" width="288.66666666666663" height="21.666666666666671"/>
@@ -804,7 +804,7 @@ recycling your trash</string>
                                 </constraints>
                             </view>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Panda_wink_cropped" translatesAutoresizingMaskIntoConstraints="NO" id="7lY-8F-R9O">
-                                <rect key="frame" x="253" y="103.00000000000001" width="140" height="228.33333333333337"/>
+                                <rect key="frame" x="253" y="147" width="140" height="228.33333333333337"/>
                                 <constraints>
                                     <constraint firstAttribute="width" secondItem="7lY-8F-R9O" secondAttribute="height" multiplier="201:328" id="A2Y-Ks-4dF"/>
                                     <constraint firstAttribute="width" constant="140" id="IJZ-CN-WaL"/>
@@ -869,7 +869,7 @@ recycling your trash</string>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BG_variant1" translatesAutoresizingMaskIntoConstraints="NO" id="Iea-4C-VZV">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="900"/>
                             </imageView>
-                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="kRD-KV-jdo">
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" contentInsetAdjustmentBehavior="never" translatesAutoresizingMaskIntoConstraints="NO" id="kRD-KV-jdo">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="900"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Is8-cA-ZhM">
@@ -879,7 +879,7 @@ recycling your trash</string>
                                                 <rect key="frame" x="16" y="244" width="361" height="460"/>
                                                 <subviews>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="qln-Z8-TKF" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="60.666666666666686" y="321.66666666666669" width="240" height="74"/>
+                                                        <rect key="frame" x="60.666666666666686" y="305.66666666666669" width="240" height="74"/>
                                                         <constraints>
                                                             <constraint firstAttribute="width" constant="240" id="Q00-Ja-yD2"/>
                                                         </constraints>
@@ -895,10 +895,10 @@ recycling your trash</string>
                                                         </connections>
                                                     </button>
                                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Instructions1" translatesAutoresizingMaskIntoConstraints="NO" id="IEX-ed-vRv">
-                                                        <rect key="frame" x="8" y="32" width="345" height="156"/>
+                                                        <rect key="frame" x="8" y="16" width="345" height="156"/>
                                                     </imageView>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="gBp-dV-WIe" customClass="ScalableLabel" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="8" y="212" width="345" height="85.666666666666686"/>
+                                                        <rect key="frame" x="8" y="196.00000000000006" width="345" height="85.666666666666686"/>
                                                         <string key="text">Place the piece of trash you want to scan on an empty surface.
 Remove any clutter around the trash.</string>
                                                         <fontDescription key="fontDescription" name="SourceCodePro-Regular" family="SourceCodePro" pointSize="17"/>
@@ -906,7 +906,7 @@ Remove any clutter around the trash.</string>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bVL-BG-oBT" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="165.66666666666666" y="419.66666666666669" width="30" height="32"/>
+                                                        <rect key="frame" x="165.66666666666666" y="395.66666666666669" width="30" height="32"/>
                                                         <fontDescription key="fontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
                                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                         <state key="normal" title="skip">
@@ -922,13 +922,13 @@ Remove any clutter around the trash.</string>
                                                     <constraint firstAttribute="trailingMargin" secondItem="IEX-ed-vRv" secondAttribute="trailing" id="0lu-eg-bU1"/>
                                                     <constraint firstAttribute="trailingMargin" secondItem="gBp-dV-WIe" secondAttribute="trailing" id="1D9-bq-7TH"/>
                                                     <constraint firstItem="qln-Z8-TKF" firstAttribute="top" secondItem="gBp-dV-WIe" secondAttribute="bottom" constant="24" id="A96-Bx-VK5"/>
-                                                    <constraint firstItem="bVL-BG-oBT" firstAttribute="top" secondItem="qln-Z8-TKF" secondAttribute="bottom" constant="24" id="Fox-vU-9CP"/>
-                                                    <constraint firstAttribute="bottomMargin" secondItem="bVL-BG-oBT" secondAttribute="bottom" constant="16" id="Fp3-zv-8KI"/>
+                                                    <constraint firstItem="bVL-BG-oBT" firstAttribute="top" secondItem="qln-Z8-TKF" secondAttribute="bottom" constant="16" id="Fox-vU-9CP"/>
+                                                    <constraint firstAttribute="bottomMargin" secondItem="bVL-BG-oBT" secondAttribute="bottom" constant="8" id="Fp3-zv-8KI"/>
                                                     <constraint firstItem="qln-Z8-TKF" firstAttribute="centerX" secondItem="4u6-41-fPS" secondAttribute="centerX" id="LXb-tg-7u4"/>
                                                     <constraint firstItem="bVL-BG-oBT" firstAttribute="centerX" secondItem="4u6-41-fPS" secondAttribute="centerX" id="OTt-ua-n6m"/>
                                                     <constraint firstItem="gBp-dV-WIe" firstAttribute="top" secondItem="IEX-ed-vRv" secondAttribute="bottom" constant="24" id="TXA-Ap-csC"/>
                                                     <constraint firstItem="gBp-dV-WIe" firstAttribute="leading" secondItem="4u6-41-fPS" secondAttribute="leadingMargin" id="dFo-qo-fi9"/>
-                                                    <constraint firstItem="IEX-ed-vRv" firstAttribute="top" secondItem="4u6-41-fPS" secondAttribute="topMargin" constant="24" id="fBl-rW-qBB"/>
+                                                    <constraint firstItem="IEX-ed-vRv" firstAttribute="top" secondItem="4u6-41-fPS" secondAttribute="topMargin" constant="8" id="fBl-rW-qBB"/>
                                                     <constraint firstItem="IEX-ed-vRv" firstAttribute="leading" secondItem="4u6-41-fPS" secondAttribute="leadingMargin" id="rgH-5E-gy3"/>
                                                 </constraints>
                                             </view>
@@ -1002,7 +1002,7 @@ Remove any clutter around the trash.</string>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BG_variant1" translatesAutoresizingMaskIntoConstraints="NO" id="Opl-Ut-Bw1">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="900"/>
                             </imageView>
-                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Xy0-IB-sIQ">
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" contentInsetAdjustmentBehavior="never" translatesAutoresizingMaskIntoConstraints="NO" id="Xy0-IB-sIQ">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="900"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ONI-Ps-fta">
@@ -1040,7 +1040,7 @@ Remove any clutter around the trash.</string>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="oQT-7V-PWo" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="165.66666666666666" y="253.33333333333331" width="30" height="32"/>
+                                                        <rect key="frame" x="165.66666666666666" y="245.33333333333331" width="30" height="32"/>
                                                         <fontDescription key="fontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
                                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                         <state key="normal" title="skip">
@@ -1057,14 +1057,14 @@ Remove any clutter around the trash.</string>
                                                     <constraint firstItem="UaX-KN-DgP" firstAttribute="leading" secondItem="wHq-M4-OGL" secondAttribute="leadingMargin" id="8o3-Js-sL6"/>
                                                     <constraint firstAttribute="trailingMargin" secondItem="UaX-KN-DgP" secondAttribute="trailing" id="Byx-jg-gl8"/>
                                                     <constraint firstItem="oQT-7V-PWo" firstAttribute="centerX" secondItem="wHq-M4-OGL" secondAttribute="centerX" id="E0W-7a-B05"/>
-                                                    <constraint firstItem="oQT-7V-PWo" firstAttribute="top" secondItem="oZT-N2-qPp" secondAttribute="bottom" constant="24" id="JtX-U4-NfS"/>
+                                                    <constraint firstItem="oQT-7V-PWo" firstAttribute="top" secondItem="oZT-N2-qPp" secondAttribute="bottom" constant="16" id="JtX-U4-NfS"/>
                                                     <constraint firstItem="oZT-N2-qPp" firstAttribute="centerX" secondItem="wHq-M4-OGL" secondAttribute="centerX" id="MfU-in-9Wm"/>
                                                     <constraint firstAttribute="trailingMargin" secondItem="Vm0-Tx-HJ4" secondAttribute="trailing" id="OwZ-Eg-5OB"/>
                                                     <constraint firstItem="Vm0-Tx-HJ4" firstAttribute="leading" secondItem="wHq-M4-OGL" secondAttribute="leadingMargin" id="ahW-5J-OM6"/>
                                                     <constraint firstItem="oZT-N2-qPp" firstAttribute="top" secondItem="Vm0-Tx-HJ4" secondAttribute="bottom" constant="24" id="blG-HB-wyz"/>
                                                     <constraint firstItem="UaX-KN-DgP" firstAttribute="top" secondItem="wHq-M4-OGL" secondAttribute="topMargin" id="ci1-Zn-oCf"/>
                                                     <constraint firstItem="Vm0-Tx-HJ4" firstAttribute="top" secondItem="UaX-KN-DgP" secondAttribute="bottom" constant="16" id="cpf-tn-2uc"/>
-                                                    <constraint firstAttribute="bottomMargin" secondItem="oQT-7V-PWo" secondAttribute="bottom" constant="16" id="mGi-uY-KJt"/>
+                                                    <constraint firstAttribute="bottomMargin" secondItem="oQT-7V-PWo" secondAttribute="bottom" constant="8" id="mGi-uY-KJt"/>
                                                     <constraint firstItem="UaX-KN-DgP" firstAttribute="trailing" secondItem="wHq-M4-OGL" secondAttribute="trailingMargin" id="xji-Bn-TJf"/>
                                                     <constraint firstItem="UaX-KN-DgP" firstAttribute="leading" secondItem="wHq-M4-OGL" secondAttribute="leadingMargin" id="yhi-v1-RzQ"/>
                                                 </constraints>
@@ -1133,7 +1133,7 @@ Remove any clutter around the trash.</string>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BG_variant1" translatesAutoresizingMaskIntoConstraints="NO" id="ymm-gf-mcJ">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="900"/>
                             </imageView>
-                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Kl0-q9-xdu">
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" contentInsetAdjustmentBehavior="never" translatesAutoresizingMaskIntoConstraints="NO" id="Kl0-q9-xdu">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="900"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="8nD-2s-dAx">
@@ -1143,7 +1143,7 @@ Remove any clutter around the trash.</string>
                                                 <rect key="frame" x="16" y="244" width="361" height="460"/>
                                                 <subviews>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="TTj-Pv-h0L" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="60.666666666666686" y="388.66666666666663" width="240" height="74"/>
+                                                        <rect key="frame" x="60.666666666666686" y="372.66666666666669" width="240" height="74"/>
                                                         <constraints>
                                                             <constraint firstAttribute="width" constant="240" id="FGG-bE-3Cz"/>
                                                         </constraints>
@@ -1159,16 +1159,16 @@ Remove any clutter around the trash.</string>
                                                         </connections>
                                                     </button>
                                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Instructions2" translatesAutoresizingMaskIntoConstraints="NO" id="WRx-QH-sNo">
-                                                        <rect key="frame" x="8" y="31.999999999999957" width="345" height="244.33333333333337"/>
+                                                        <rect key="frame" x="8" y="16.000000000000014" width="345" height="244.33333333333337"/>
                                                     </imageView>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Hold your phone around 30cm from the trash. The object will light up with green dots." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kqu-8b-vO7" customClass="ScalableLabel" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="8" y="300.33333333333326" width="345" height="64.333333333333314"/>
+                                                        <rect key="frame" x="8" y="284.33333333333331" width="345" height="64.333333333333314"/>
                                                         <fontDescription key="fontDescription" name="SourceCodePro-Regular" family="SourceCodePro" pointSize="17"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="Twd-WE-LNY" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="165.66666666666666" y="486.66666666666663" width="30" height="32"/>
+                                                        <rect key="frame" x="165.66666666666666" y="462.66666666666669" width="30" height="32"/>
                                                         <fontDescription key="fontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
                                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                         <state key="normal" title="skip">
@@ -1184,14 +1184,14 @@ Remove any clutter around the trash.</string>
                                                     <constraint firstAttribute="trailingMargin" secondItem="kqu-8b-vO7" secondAttribute="trailing" id="61P-Gg-UN5"/>
                                                     <constraint firstItem="TTj-Pv-h0L" firstAttribute="top" secondItem="kqu-8b-vO7" secondAttribute="bottom" constant="24" id="B9u-Am-wQy"/>
                                                     <constraint firstItem="TTj-Pv-h0L" firstAttribute="centerX" secondItem="UOX-iu-Go4" secondAttribute="centerX" id="Ghv-YA-uOe"/>
-                                                    <constraint firstAttribute="bottomMargin" secondItem="Twd-WE-LNY" secondAttribute="bottom" constant="16" id="Lba-Mk-mT7"/>
-                                                    <constraint firstItem="Twd-WE-LNY" firstAttribute="top" secondItem="TTj-Pv-h0L" secondAttribute="bottom" constant="24" id="O93-Nn-WhY"/>
+                                                    <constraint firstAttribute="bottomMargin" secondItem="Twd-WE-LNY" secondAttribute="bottom" constant="8" id="Lba-Mk-mT7"/>
+                                                    <constraint firstItem="Twd-WE-LNY" firstAttribute="top" secondItem="TTj-Pv-h0L" secondAttribute="bottom" constant="16" id="O93-Nn-WhY"/>
                                                     <constraint firstItem="Twd-WE-LNY" firstAttribute="centerX" secondItem="UOX-iu-Go4" secondAttribute="centerX" id="WfS-zf-HsB"/>
                                                     <constraint firstItem="WRx-QH-sNo" firstAttribute="leading" secondItem="UOX-iu-Go4" secondAttribute="leadingMargin" id="ZpC-Xf-mBJ"/>
                                                     <constraint firstItem="kqu-8b-vO7" firstAttribute="leading" secondItem="UOX-iu-Go4" secondAttribute="leadingMargin" id="bWL-zZ-wao"/>
                                                     <constraint firstAttribute="trailingMargin" secondItem="WRx-QH-sNo" secondAttribute="trailing" id="nd1-Gi-TXV"/>
                                                     <constraint firstItem="kqu-8b-vO7" firstAttribute="top" secondItem="WRx-QH-sNo" secondAttribute="bottom" constant="24" id="oTP-Ee-Ge5"/>
-                                                    <constraint firstItem="WRx-QH-sNo" firstAttribute="top" secondItem="UOX-iu-Go4" secondAttribute="topMargin" constant="24" id="r7p-aH-GLN"/>
+                                                    <constraint firstItem="WRx-QH-sNo" firstAttribute="top" secondItem="UOX-iu-Go4" secondAttribute="topMargin" constant="8" id="r7p-aH-GLN"/>
                                                 </constraints>
                                             </view>
                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" image="Panda_talk" translatesAutoresizingMaskIntoConstraints="NO" id="Cu6-G2-5od">
@@ -1202,7 +1202,7 @@ Remove any clutter around the trash.</string>
                                                 </constraints>
                                             </imageView>
                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Progress3_2" translatesAutoresizingMaskIntoConstraints="NO" id="gqH-sy-ckr">
-                                                <rect key="frame" x="88.000000000000014" y="24" width="217.33333333333337" height="32.666666666666657"/>
+                                                <rect key="frame" x="88.000000000000014" y="186" width="217.33333333333337" height="32.666666666666657"/>
                                             </imageView>
                                         </subviews>
                                         <viewLayoutGuide key="safeArea" id="wzk-e7-KkY"/>
@@ -1262,7 +1262,7 @@ Remove any clutter around the trash.</string>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BG_variant1" translatesAutoresizingMaskIntoConstraints="NO" id="Vdy-Xr-98I">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="900"/>
                             </imageView>
-                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Tj1-B7-NRB">
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" contentInsetAdjustmentBehavior="never" translatesAutoresizingMaskIntoConstraints="NO" id="Tj1-B7-NRB">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="900"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="rPj-md-72e">
@@ -1272,7 +1272,7 @@ Remove any clutter around the trash.</string>
                                                 <rect key="frame" x="16" y="244" width="361" height="460"/>
                                                 <subviews>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="rQ6-RQ-7yY" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="60.666666666666686" y="388.66666666666663" width="240" height="74"/>
+                                                        <rect key="frame" x="60.666666666666686" y="372.66666666666669" width="240" height="74"/>
                                                         <constraints>
                                                             <constraint firstAttribute="width" constant="240" id="eYq-n5-1KG"/>
                                                         </constraints>
@@ -1288,16 +1288,16 @@ Remove any clutter around the trash.</string>
                                                         </connections>
                                                     </button>
                                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Instructions3" translatesAutoresizingMaskIntoConstraints="NO" id="UgB-et-c1z">
-                                                        <rect key="frame" x="8" y="31.999999999999957" width="345" height="244.33333333333337"/>
+                                                        <rect key="frame" x="8" y="16.000000000000014" width="345" height="244.33333333333337"/>
                                                     </imageView>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Press record and move the camera around the trash while keeping the trash in the circle." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="7P1-As-vFV" customClass="ScalableLabel" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="8" y="300.33333333333326" width="345" height="64.333333333333314"/>
+                                                        <rect key="frame" x="8" y="284.33333333333331" width="345" height="64.333333333333314"/>
                                                         <fontDescription key="fontDescription" name="SourceCodePro-Regular" family="SourceCodePro" pointSize="17"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="4Wz-9d-sQ0" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="165.66666666666666" y="486.66666666666663" width="30" height="32"/>
+                                                        <rect key="frame" x="165.66666666666666" y="462.66666666666669" width="30" height="32"/>
                                                         <fontDescription key="fontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
                                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                         <state key="normal" title="skip">
@@ -1317,9 +1317,9 @@ Remove any clutter around the trash.</string>
                                                     <constraint firstItem="7P1-As-vFV" firstAttribute="leading" secondItem="aMh-pS-NCQ" secondAttribute="leadingMargin" id="N4u-s2-X1r"/>
                                                     <constraint firstAttribute="trailingMargin" secondItem="7P1-As-vFV" secondAttribute="trailing" id="XCl-ut-sIQ"/>
                                                     <constraint firstItem="rQ6-RQ-7yY" firstAttribute="top" secondItem="7P1-As-vFV" secondAttribute="bottom" constant="24" id="dPP-4L-ivv"/>
-                                                    <constraint firstItem="4Wz-9d-sQ0" firstAttribute="top" secondItem="rQ6-RQ-7yY" secondAttribute="bottom" constant="24" id="gqw-Mt-eEy"/>
-                                                    <constraint firstItem="UgB-et-c1z" firstAttribute="top" secondItem="aMh-pS-NCQ" secondAttribute="topMargin" constant="24" id="pbk-gr-xZr"/>
-                                                    <constraint firstAttribute="bottomMargin" secondItem="4Wz-9d-sQ0" secondAttribute="bottom" constant="16" id="wQO-Mg-BDZ"/>
+                                                    <constraint firstItem="4Wz-9d-sQ0" firstAttribute="top" secondItem="rQ6-RQ-7yY" secondAttribute="bottom" constant="16" id="gqw-Mt-eEy"/>
+                                                    <constraint firstItem="UgB-et-c1z" firstAttribute="top" secondItem="aMh-pS-NCQ" secondAttribute="topMargin" constant="8" id="pbk-gr-xZr"/>
+                                                    <constraint firstAttribute="bottomMargin" secondItem="4Wz-9d-sQ0" secondAttribute="bottom" constant="8" id="wQO-Mg-BDZ"/>
                                                     <constraint firstItem="7P1-As-vFV" firstAttribute="top" secondItem="UgB-et-c1z" secondAttribute="bottom" constant="24" id="zVT-98-d41"/>
                                                 </constraints>
                                             </view>
@@ -1331,7 +1331,7 @@ Remove any clutter around the trash.</string>
                                                 </constraints>
                                             </imageView>
                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Progress3_3" translatesAutoresizingMaskIntoConstraints="NO" id="vQw-yM-ehN">
-                                                <rect key="frame" x="88.000000000000014" y="24" width="217.33333333333337" height="32.666666666666657"/>
+                                                <rect key="frame" x="88.000000000000014" y="186" width="217.33333333333337" height="32.666666666666657"/>
                                             </imageView>
                                         </subviews>
                                         <viewLayoutGuide key="safeArea" id="Tfk-Gp-wwL"/>
@@ -1385,20 +1385,20 @@ Remove any clutter around the trash.</string>
             <objects>
                 <viewController title="Uploading 1" id="dtB-Up-ejN" customClass="ReviewViewController" customModule="TrashScan" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="FPF-6k-dld">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BG_variant1" translatesAutoresizingMaskIntoConstraints="NO" id="ueJ-i4-Sr8">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                             </imageView>
-                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsVerticalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="WfS-63-zT3">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsVerticalScrollIndicator="NO" contentInsetAdjustmentBehavior="never" translatesAutoresizingMaskIntoConstraints="NO" id="WfS-63-zT3">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="YZ0-WP-3A8">
-                                        <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                                         <subviews>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="V4G-NP-bOW" customClass="SpeechBubbleView" customModule="TrashScan" customModuleProvider="target">
-                                                <rect key="frame" x="16" y="341.66666666666669" width="361" height="561.33333333333326"/>
+                                                <rect key="frame" x="16" y="426.66666666666669" width="361" height="545.33333333333326"/>
                                                 <subviews>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DRu-uc-UqA" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
                                                         <rect key="frame" x="60.666666666666686" y="407.33333333333331" width="240" height="74"/>
@@ -1417,7 +1417,7 @@ Remove any clutter around the trash.</string>
                                                         </connections>
                                                     </button>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="ttq-dE-rUD" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="138.66666666666666" y="505.33333333333326" width="84" height="32"/>
+                                                        <rect key="frame" x="138.66666666666666" y="497.33333333333326" width="84" height="32"/>
                                                         <fontDescription key="fontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
                                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                         <state key="normal" title="retake video">
@@ -1451,7 +1451,7 @@ Remove any clutter around the trash.</string>
                                                 </subviews>
                                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                 <constraints>
-                                                    <constraint firstItem="ttq-dE-rUD" firstAttribute="top" secondItem="DRu-uc-UqA" secondAttribute="bottom" constant="24" id="75N-QX-SHb"/>
+                                                    <constraint firstItem="ttq-dE-rUD" firstAttribute="top" secondItem="DRu-uc-UqA" secondAttribute="bottom" constant="16" id="75N-QX-SHb"/>
                                                     <constraint firstItem="pOQ-Fi-7nh" firstAttribute="centerX" secondItem="V4G-NP-bOW" secondAttribute="centerX" id="JKt-KU-X7m"/>
                                                     <constraint firstAttribute="trailingMargin" secondItem="zQi-tL-xIx" secondAttribute="trailing" id="NCP-Bo-tDA"/>
                                                     <constraint firstItem="jYa-Iy-H7p" firstAttribute="trailing" secondItem="V4G-NP-bOW" secondAttribute="trailingMargin" id="P4T-x6-0Sn"/>
@@ -1462,19 +1462,19 @@ Remove any clutter around the trash.</string>
                                                     <constraint firstItem="zQi-tL-xIx" firstAttribute="leading" secondItem="V4G-NP-bOW" secondAttribute="leadingMargin" id="eWy-uQ-Q9A"/>
                                                     <constraint firstItem="DRu-uc-UqA" firstAttribute="centerX" secondItem="V4G-NP-bOW" secondAttribute="centerX" id="f9u-CM-jaF"/>
                                                     <constraint firstItem="jYa-Iy-H7p" firstAttribute="leading" secondItem="V4G-NP-bOW" secondAttribute="leadingMargin" id="iRU-Be-PCE"/>
-                                                    <constraint firstAttribute="bottomMargin" secondItem="ttq-dE-rUD" secondAttribute="bottom" constant="16" id="rYT-IG-NQ8"/>
+                                                    <constraint firstAttribute="bottomMargin" secondItem="ttq-dE-rUD" secondAttribute="bottom" constant="8" id="rYT-IG-NQ8"/>
                                                     <constraint firstItem="zQi-tL-xIx" firstAttribute="top" secondItem="jYa-Iy-H7p" secondAttribute="bottom" constant="16" id="zny-W4-mOb"/>
                                                 </constraints>
                                             </view>
                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Panda_talk" translatesAutoresizingMaskIntoConstraints="NO" id="VBn-Hr-1IK">
-                                                <rect key="frame" x="153" y="839" width="320" height="368.66666666666674"/>
+                                                <rect key="frame" x="153" y="907.99999999999989" width="320" height="368.66666666666663"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" secondItem="VBn-Hr-1IK" secondAttribute="height" multiplier="328:378" id="R8L-eX-1gu"/>
                                                     <constraint firstAttribute="width" constant="320" id="xvg-sk-zed"/>
                                                 </constraints>
                                             </imageView>
                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Progress6_1" translatesAutoresizingMaskIntoConstraints="NO" id="tVK-VL-7Pp">
-                                                <rect key="frame" x="8" y="83" width="377" height="32.666666666666657"/>
+                                                <rect key="frame" x="8" y="186" width="377" height="32.666666666666657"/>
                                             </imageView>
                                         </subviews>
                                         <viewLayoutGuide key="safeArea" id="uMe-Q9-K9S"/>
@@ -1534,23 +1534,23 @@ Remove any clutter around the trash.</string>
             <objects>
                 <viewController title="Uploading 2" id="pAD-NM-rYR" customClass="RequestMetadataViewController" customModule="TrashScan" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="sYj-P3-Vto">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BG_variant1" translatesAutoresizingMaskIntoConstraints="NO" id="Ga8-Ef-JeP">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                             </imageView>
-                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Jkh-y5-7DE">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" contentInsetAdjustmentBehavior="never" translatesAutoresizingMaskIntoConstraints="NO" id="Jkh-y5-7DE">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="nZ3-Rb-FTV">
-                                        <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                                         <subviews>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="njY-fM-UId" customClass="SpeechBubbleView" customModule="TrashScan" customModuleProvider="target">
-                                                <rect key="frame" x="16" y="329.66666666666669" width="361" height="573.33333333333326"/>
+                                                <rect key="frame" x="16" y="583.33333333333337" width="361" height="388.66666666666663"/>
                                                 <subviews>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="i2Y-WD-ypY" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="60.666666666666686" y="419.33333333333331" width="240" height="74"/>
+                                                        <rect key="frame" x="60.666666666666686" y="250.66666666666663" width="240" height="74"/>
                                                         <constraints>
                                                             <constraint firstAttribute="width" constant="240" id="9Sx-5T-WHm"/>
                                                         </constraints>
@@ -1566,7 +1566,7 @@ Remove any clutter around the trash.</string>
                                                         </connections>
                                                     </button>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="Mwf-TP-pOs" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="95.666666666666686" y="517.33333333333326" width="170" height="32"/>
+                                                        <rect key="frame" x="95.666666666666686" y="340.66666666666663" width="170" height="32"/>
                                                         <fontDescription key="fontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
                                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                         <state key="normal" title="there is no recycling logo">
@@ -1576,65 +1576,50 @@ Remove any clutter around the trash.</string>
                                                             <action selector="setNilSymbolImage:" destination="pAD-NM-rYR" eventType="primaryActionTriggered" id="2Et-A5-Snl"/>
                                                         </connections>
                                                     </button>
-                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="D4t-Nx-pGu" customClass="RecyclingCodeView" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="24" y="155.33333333333331" width="313" height="240"/>
-                                                        <color key="backgroundColor" name="TextBubbleBackground"/>
-                                                        <accessibility key="accessibilityConfiguration" label="Picture of a recycling logo">
-                                                            <bool key="isElement" value="YES"/>
-                                                        </accessibility>
-                                                        <constraints>
-                                                            <constraint firstAttribute="height" constant="240" id="kOy-AV-wSJ"/>
-                                                        </constraints>
-                                                        <userDefinedRuntimeAttributes>
-                                                            <userDefinedRuntimeAttribute type="string" keyPath="recyclingIdentifier" value=" "/>
-                                                            <userDefinedRuntimeAttribute type="string" keyPath="recyclingCode" value=" "/>
-                                                        </userDefinedRuntimeAttributes>
-                                                    </view>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Recycling symbol" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="adc-ii-j7A" customClass="ScalableLabel" customModule="TrashScan" customModuleProvider="target">
                                                         <rect key="frame" x="8" y="8.0000000000000018" width="345" height="21.666666666666671"/>
                                                         <fontDescription key="fontDescription" name="SourceCodePro-Bold" family="SourceCodePro" pointSize="17"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zLI-8V-L5D" customClass="ScalableLabel" customModule="TrashScan" customModuleProvider="target">
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Look for a recycling symbol on the trash. it will look a little like this with a number in the center." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zLI-8V-L5D" customClass="ScalableLabel" customModule="TrashScan" customModuleProvider="target">
                                                         <rect key="frame" x="8" y="45.666666666666636" width="345" height="85.666666666666686"/>
-                                                        <string key="text">Look for a recycling symbol on the
-trash. it will look a little like
-this with a number in the center.</string>
                                                         <fontDescription key="fontDescription" name="SourceCodePro-Regular" family="SourceCodePro" pointSize="17"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="RecycleIconSmall" translatesAutoresizingMaskIntoConstraints="NO" id="rSM-i3-KhZ">
+                                                        <rect key="frame" x="139.66666666666666" y="147.33333333333326" width="82" height="87.333333333333314"/>
+                                                    </imageView>
                                                 </subviews>
                                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                 <constraints>
                                                     <constraint firstItem="zLI-8V-L5D" firstAttribute="leading" secondItem="njY-fM-UId" secondAttribute="leadingMargin" id="3Vz-6j-vSK"/>
-                                                    <constraint firstItem="Mwf-TP-pOs" firstAttribute="top" secondItem="i2Y-WD-ypY" secondAttribute="bottom" constant="24" id="43F-tw-Uyq"/>
+                                                    <constraint firstItem="Mwf-TP-pOs" firstAttribute="top" secondItem="i2Y-WD-ypY" secondAttribute="bottom" constant="16" id="43F-tw-Uyq"/>
                                                     <constraint firstItem="Mwf-TP-pOs" firstAttribute="centerX" secondItem="njY-fM-UId" secondAttribute="centerX" id="4CI-Lk-hVv"/>
-                                                    <constraint firstItem="D4t-Nx-pGu" firstAttribute="top" secondItem="zLI-8V-L5D" secondAttribute="bottom" constant="24" id="4Ua-t6-hhz"/>
-                                                    <constraint firstItem="D4t-Nx-pGu" firstAttribute="leading" secondItem="njY-fM-UId" secondAttribute="leadingMargin" constant="16" id="9KN-wM-gMI"/>
-                                                    <constraint firstItem="i2Y-WD-ypY" firstAttribute="top" secondItem="D4t-Nx-pGu" secondAttribute="bottom" constant="24" id="AC4-JL-7Ct"/>
                                                     <constraint firstItem="adc-ii-j7A" firstAttribute="top" secondItem="njY-fM-UId" secondAttribute="topMargin" id="DRh-Mx-b4t"/>
                                                     <constraint firstItem="i2Y-WD-ypY" firstAttribute="centerX" secondItem="njY-fM-UId" secondAttribute="centerX" id="Djh-pc-52Y"/>
+                                                    <constraint firstItem="rSM-i3-KhZ" firstAttribute="centerX" secondItem="njY-fM-UId" secondAttribute="centerX" id="Hmv-li-2lA"/>
                                                     <constraint firstAttribute="trailingMargin" relation="greaterThanOrEqual" secondItem="Mwf-TP-pOs" secondAttribute="trailing" constant="16" id="Ht7-1h-wKF"/>
                                                     <constraint firstItem="Mwf-TP-pOs" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="njY-fM-UId" secondAttribute="leadingMargin" constant="16" id="Jel-v3-PNR"/>
-                                                    <constraint firstAttribute="bottomMargin" secondItem="Mwf-TP-pOs" secondAttribute="bottom" constant="16" id="S5l-wc-EVQ"/>
+                                                    <constraint firstAttribute="bottomMargin" secondItem="Mwf-TP-pOs" secondAttribute="bottom" constant="8" id="S5l-wc-EVQ"/>
+                                                    <constraint firstItem="rSM-i3-KhZ" firstAttribute="top" secondItem="zLI-8V-L5D" secondAttribute="bottom" constant="16" id="lT2-lQ-cEU"/>
                                                     <constraint firstItem="zLI-8V-L5D" firstAttribute="top" secondItem="adc-ii-j7A" secondAttribute="bottom" constant="16" id="n5K-UG-YZ0"/>
-                                                    <constraint firstAttribute="trailingMargin" secondItem="D4t-Nx-pGu" secondAttribute="trailing" constant="16" id="nmL-Dt-Mcq"/>
                                                     <constraint firstItem="zLI-8V-L5D" firstAttribute="trailing" secondItem="njY-fM-UId" secondAttribute="trailingMargin" id="os6-oa-WW7"/>
+                                                    <constraint firstItem="i2Y-WD-ypY" firstAttribute="top" secondItem="rSM-i3-KhZ" secondAttribute="bottom" constant="16" id="pL7-N9-qDL"/>
                                                     <constraint firstItem="adc-ii-j7A" firstAttribute="trailing" secondItem="njY-fM-UId" secondAttribute="trailingMargin" id="pbC-tM-QYU"/>
                                                     <constraint firstItem="adc-ii-j7A" firstAttribute="leading" secondItem="njY-fM-UId" secondAttribute="leadingMargin" id="qYe-ma-Npu"/>
                                                 </constraints>
                                             </view>
                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Panda_talk" translatesAutoresizingMaskIntoConstraints="NO" id="kGo-Ya-xHM">
-                                                <rect key="frame" x="153" y="839" width="320" height="368.66666666666674"/>
+                                                <rect key="frame" x="153" y="907.99999999999989" width="320" height="368.66666666666663"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" secondItem="kGo-Ya-xHM" secondAttribute="height" multiplier="328:378" id="eV4-5K-1Ef"/>
                                                     <constraint firstAttribute="width" constant="320" id="jJu-aU-onk"/>
                                                 </constraints>
                                             </imageView>
                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Progress6_2" translatesAutoresizingMaskIntoConstraints="NO" id="ThZ-pI-avk">
-                                                <rect key="frame" x="8" y="83" width="377" height="32.666666666666657"/>
+                                                <rect key="frame" x="8" y="186" width="377" height="32.666666666666657"/>
                                             </imageView>
                                         </subviews>
                                         <viewLayoutGuide key="safeArea" id="4G2-FG-jPp"/>
@@ -1694,23 +1679,23 @@ this with a number in the center.</string>
             <objects>
                 <viewController title="Uploading 3" id="R1j-Ys-Zju" customClass="RequestMetadataViewController" customModule="TrashScan" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Da7-dU-Z8f">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BG_variant1" translatesAutoresizingMaskIntoConstraints="NO" id="Ein-hh-jGC">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                             </imageView>
-                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Ny9-Tl-8Wn">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" contentInsetAdjustmentBehavior="never" translatesAutoresizingMaskIntoConstraints="NO" id="Ny9-Tl-8Wn">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Qpz-zK-ex1">
-                                        <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                                         <subviews>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ucz-SU-IFB" customClass="SpeechBubbleView" customModule="TrashScan" customModuleProvider="target">
-                                                <rect key="frame" x="16" y="394.33333333333326" width="361" height="508.66666666666674"/>
+                                                <rect key="frame" x="16" y="503.33333333333326" width="361" height="468.66666666666674"/>
                                                 <subviews>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="B2v-Ik-xPB" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="86" y="452.66666666666669" width="189" height="32"/>
+                                                        <rect key="frame" x="86" y="420.66666666666669" width="189" height="32"/>
                                                         <fontDescription key="fontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
                                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                         <state key="normal" title="there is no recycling symbol">
@@ -1731,6 +1716,7 @@ this with a number in the center.</string>
                                                         </constraints>
                                                         <userDefinedRuntimeAttributes>
                                                             <userDefinedRuntimeAttribute type="string" keyPath="recyclingCode" value="42"/>
+                                                            <userDefinedRuntimeAttribute type="string" keyPath="recyclingIdentifier" value=" "/>
                                                         </userDefinedRuntimeAttributes>
                                                     </view>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Recycling number" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zeG-pt-I1A" customClass="ScalableLabel" customModule="TrashScan" customModuleProvider="target">
@@ -1746,7 +1732,7 @@ this with a number in the center.</string>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="42" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="qqS-Ia-A5c" customClass="ScalableTextField" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="24" y="296.66666666666669" width="313" height="34"/>
+                                                        <rect key="frame" x="24" y="272.66666666666669" width="313" height="34"/>
                                                         <fontDescription key="fontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
                                                         <textInputTraits key="textInputTraits" autocorrectionType="no" keyboardType="ASCIICapableNumberPad" returnKeyType="continue" enablesReturnKeyAutomatically="YES"/>
                                                         <connections>
@@ -1755,7 +1741,7 @@ this with a number in the center.</string>
                                                         </connections>
                                                     </textField>
                                                     <button opaque="NO" contentMode="scaleToFill" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="Qca-fZ-lY0" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="60.666666666666686" y="354.66666666666669" width="240" height="74"/>
+                                                        <rect key="frame" x="60.666666666666686" y="330.66666666666669" width="240" height="74"/>
                                                         <constraints>
                                                             <constraint firstAttribute="width" constant="240" id="g2L-2F-Oag"/>
                                                         </constraints>
@@ -1782,10 +1768,10 @@ this with a number in the center.</string>
                                                 <constraints>
                                                     <constraint firstItem="Qca-fZ-lY0" firstAttribute="top" secondItem="qqS-Ia-A5c" secondAttribute="bottom" constant="24" id="0Kk-oA-Vm0"/>
                                                     <constraint firstItem="qqS-Ia-A5c" firstAttribute="leading" secondItem="ucz-SU-IFB" secondAttribute="leadingMargin" constant="16" id="5Hm-oS-tjV"/>
-                                                    <constraint firstItem="B2v-Ik-xPB" firstAttribute="top" secondItem="Qca-fZ-lY0" secondAttribute="bottom" constant="24" id="8p8-T4-Qfc"/>
+                                                    <constraint firstItem="B2v-Ik-xPB" firstAttribute="top" secondItem="Qca-fZ-lY0" secondAttribute="bottom" constant="16" id="8p8-T4-Qfc"/>
                                                     <constraint firstItem="zeG-pt-I1A" firstAttribute="top" secondItem="ucz-SU-IFB" secondAttribute="topMargin" id="DV3-DM-FY4"/>
                                                     <constraint firstItem="trI-OY-p1f" firstAttribute="leading" secondItem="ucz-SU-IFB" secondAttribute="leadingMargin" constant="16" id="Nh7-Kg-Xzw"/>
-                                                    <constraint firstItem="qqS-Ia-A5c" firstAttribute="top" secondItem="trI-OY-p1f" secondAttribute="bottom" constant="24" id="OHM-N0-hrB"/>
+                                                    <constraint firstItem="qqS-Ia-A5c" firstAttribute="top" secondItem="trI-OY-p1f" secondAttribute="bottom" id="OHM-N0-hrB"/>
                                                     <constraint firstAttribute="trailingMargin" secondItem="qqS-Ia-A5c" secondAttribute="trailing" constant="16" id="WI9-ow-a6r"/>
                                                     <constraint firstAttribute="trailingMargin" secondItem="trI-OY-p1f" secondAttribute="trailing" constant="16" id="Xl8-Ri-7Aj"/>
                                                     <constraint firstAttribute="trailingMargin" relation="greaterThanOrEqual" secondItem="B2v-Ik-xPB" secondAttribute="trailing" constant="16" id="cI7-GL-gCw"/>
@@ -1794,7 +1780,7 @@ this with a number in the center.</string>
                                                     <constraint firstItem="cdm-1i-8l6" firstAttribute="leading" secondItem="ucz-SU-IFB" secondAttribute="leadingMargin" id="gRd-f8-1qO"/>
                                                     <constraint firstItem="Qca-fZ-lY0" firstAttribute="centerX" secondItem="ucz-SU-IFB" secondAttribute="centerX" id="jHP-wE-cef"/>
                                                     <constraint firstItem="cdm-1i-8l6" firstAttribute="top" secondItem="zeG-pt-I1A" secondAttribute="bottom" constant="16" id="kYi-bY-7Xr"/>
-                                                    <constraint firstAttribute="bottomMargin" secondItem="B2v-Ik-xPB" secondAttribute="bottom" constant="16" id="nXL-b4-xmA"/>
+                                                    <constraint firstAttribute="bottomMargin" secondItem="B2v-Ik-xPB" secondAttribute="bottom" constant="8" id="nXL-b4-xmA"/>
                                                     <constraint firstItem="zeG-pt-I1A" firstAttribute="leading" secondItem="ucz-SU-IFB" secondAttribute="leadingMargin" id="rzM-3h-PBy"/>
                                                     <constraint firstItem="B2v-Ik-xPB" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="ucz-SU-IFB" secondAttribute="leadingMargin" constant="16" id="tYQ-Em-efU"/>
                                                     <constraint firstItem="B2v-Ik-xPB" firstAttribute="centerX" secondItem="ucz-SU-IFB" secondAttribute="centerX" id="tg5-qU-nVx"/>
@@ -1802,14 +1788,14 @@ this with a number in the center.</string>
                                                 </constraints>
                                             </view>
                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Panda_talk" translatesAutoresizingMaskIntoConstraints="NO" id="VKX-VY-ynG">
-                                                <rect key="frame" x="153" y="839" width="320" height="368.66666666666674"/>
+                                                <rect key="frame" x="153" y="907.99999999999989" width="320" height="368.66666666666663"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" secondItem="VKX-VY-ynG" secondAttribute="height" multiplier="328:378" id="DQb-fF-M6w"/>
                                                     <constraint firstAttribute="width" constant="320" id="w2r-G5-OPi"/>
                                                 </constraints>
                                             </imageView>
                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Progress6_3" translatesAutoresizingMaskIntoConstraints="NO" id="F7H-Z8-QFM">
-                                                <rect key="frame" x="8" y="83" width="377" height="32.666666666666657"/>
+                                                <rect key="frame" x="8" y="186" width="377" height="32.666666666666657"/>
                                             </imageView>
                                         </subviews>
                                         <viewLayoutGuide key="safeArea" id="jpM-k6-b4G"/>
@@ -1875,36 +1861,36 @@ this with a number in the center.</string>
                     </connections>
                 </tapGestureRecognizer>
             </objects>
-            <point key="canvasLocation" x="8025" y="46"/>
+            <point key="canvasLocation" x="8023.6641221374039" y="45.774647887323944"/>
         </scene>
         <!--Uploading 4-->
         <scene sceneID="jHx-mP-ldx">
             <objects>
                 <viewController title="Uploading 4" id="qjN-ft-qWQ" customClass="ReviewViewController" customModule="TrashScan" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Z5T-OD-S69">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BG_variant1" translatesAutoresizingMaskIntoConstraints="NO" id="z9p-Zq-Wkr">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                             </imageView>
-                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="WUY-dS-UmU">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" contentInsetAdjustmentBehavior="never" translatesAutoresizingMaskIntoConstraints="NO" id="WUY-dS-UmU">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="CHH-tl-a6I">
-                                        <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                                         <subviews>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="O0Y-4t-bYg" customClass="SpeechBubbleView" customModule="TrashScan" customModuleProvider="target">
-                                                <rect key="frame" x="16" y="287.66666666666669" width="361" height="615.33333333333326"/>
+                                                <rect key="frame" x="16" y="396.66666666666669" width="361" height="575.33333333333326"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Let's review" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cdY-Ik-dTH" customClass="ScalableLabel" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="8" y="24" width="345" height="21.666666666666671"/>
+                                                        <rect key="frame" x="8" y="8.0000000000000018" width="345" height="21.666666666666671"/>
                                                         <fontDescription key="fontDescription" name="SourceCodePro-Bold" family="SourceCodePro" pointSize="17"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <imageView hidden="YES" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="play" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="bWX-V5-Zl1">
-                                                        <rect key="frame" x="16" y="71.999999999999943" width="133" height="232"/>
+                                                        <rect key="frame" x="16" y="55.999999999999943" width="133" height="232"/>
                                                         <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                         <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                         <constraints>
@@ -1912,13 +1898,17 @@ this with a number in the center.</string>
                                                         </constraints>
                                                     </imageView>
                                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="RecyclePhotoPlaceholder" translatesAutoresizingMaskIntoConstraints="NO" id="a6z-KL-u5b">
-                                                        <rect key="frame" x="173" y="69.666666666666643" width="172" height="236.33333333333337"/>
+                                                        <rect key="frame" x="173" y="53.666666666666643" width="172" height="236.33333333333337"/>
+                                                        <gestureRecognizers/>
                                                         <constraints>
                                                             <constraint firstAttribute="width" secondItem="a6z-KL-u5b" secondAttribute="height" multiplier="131:180" identifier="aspect" id="NOG-Uh-v2a"/>
                                                         </constraints>
+                                                        <connections>
+                                                            <outletCollection property="gestureRecognizers" destination="JOX-J2-6wD" appends="YES" id="hXN-yH-TZS"/>
+                                                        </connections>
                                                     </imageView>
                                                     <view contentMode="scaleToFill" verticalHuggingPriority="200" translatesAutoresizingMaskIntoConstraints="NO" id="Oe7-rH-icO" customClass="RecyclingCodeView" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="16" y="313.99999999999994" width="64" height="115.33333333333331"/>
+                                                        <rect key="frame" x="16" y="297.99999999999994" width="64" height="115.33333333333331"/>
                                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                         <constraints>
                                                             <constraint firstAttribute="width" constant="64" id="Ose-o3-RAC"/>
@@ -1928,13 +1918,13 @@ this with a number in the center.</string>
                                                         </userDefinedRuntimeAttributes>
                                                     </view>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="300" text="Unknown material found" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4CI-Ht-IfW" customClass="ScalableLabel" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="88" y="313.99999999999994" width="257" height="21.666666666666686"/>
+                                                        <rect key="frame" x="88" y="297.99999999999994" width="257" height="21.666666666666686"/>
                                                         <fontDescription key="fontDescription" name="SourceCodePro-Bold" family="SourceCodePro" pointSize="17"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="300" verticalCompressionResistancePriority="700" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mz5-NX-sK2" customClass="ScalableLabel" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="88" y="343.66666666666669" width="257" height="85.666666666666686"/>
+                                                        <rect key="frame" x="88" y="327.66666666666669" width="257" height="85.666666666666686"/>
                                                         <string key="text">Looks like you found an unknown material.
 
 This might be recyclable.</string>
@@ -1943,7 +1933,7 @@ This might be recyclable.</string>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="CAa-HX-xnU" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="60.666666666666686" y="453.33333333333331" width="240" height="73.999999999999943"/>
+                                                        <rect key="frame" x="60.666666666666686" y="437.33333333333331" width="240" height="74"/>
                                                         <constraints>
                                                             <constraint firstAttribute="width" constant="240" id="N2Z-q4-2zv"/>
                                                         </constraints>
@@ -1959,7 +1949,7 @@ This might be recyclable.</string>
                                                         </connections>
                                                     </button>
                                                     <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5VQ-4z-kVU">
-                                                        <rect key="frame" x="62" y="551.33333333333326" width="237" height="32"/>
+                                                        <rect key="frame" x="62" y="527.33333333333326" width="237" height="32"/>
                                                         <fontDescription key="fontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
                                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                         <state key="normal" title="there is no recycling symbol">
@@ -1982,28 +1972,28 @@ This might be recyclable.</string>
                                                     <constraint firstItem="mz5-NX-sK2" firstAttribute="leading" secondItem="Oe7-rH-icO" secondAttribute="trailing" constant="8" id="Qnp-Ag-KIt"/>
                                                     <constraint firstAttribute="trailingMargin" secondItem="a6z-KL-u5b" secondAttribute="trailing" constant="8" id="RnW-LL-iWa"/>
                                                     <constraint firstItem="a6z-KL-u5b" firstAttribute="height" secondItem="bWX-V5-Zl1" secondAttribute="height" id="S1t-gR-iTM"/>
-                                                    <constraint firstItem="cdY-Ik-dTH" firstAttribute="top" secondItem="O0Y-4t-bYg" secondAttribute="topMargin" constant="16" id="bpB-tZ-mGL"/>
+                                                    <constraint firstItem="cdY-Ik-dTH" firstAttribute="top" secondItem="O0Y-4t-bYg" secondAttribute="topMargin" id="bpB-tZ-mGL"/>
                                                     <constraint firstItem="a6z-KL-u5b" firstAttribute="leading" secondItem="bWX-V5-Zl1" secondAttribute="trailing" constant="24" id="cMR-xM-wXw"/>
                                                     <constraint firstItem="mz5-NX-sK2" firstAttribute="bottom" secondItem="Oe7-rH-icO" secondAttribute="bottom" id="dGf-5N-a4M"/>
                                                     <constraint firstItem="4CI-Ht-IfW" firstAttribute="top" secondItem="Oe7-rH-icO" secondAttribute="top" id="g1W-Kr-ipJ"/>
                                                     <constraint firstItem="5VQ-4z-kVU" firstAttribute="leading" secondItem="O0Y-4t-bYg" secondAttribute="leading" constant="62" id="guU-69-XNy"/>
                                                     <constraint firstItem="cdY-Ik-dTH" firstAttribute="trailing" secondItem="O0Y-4t-bYg" secondAttribute="trailingMargin" id="j1A-ji-Omc"/>
-                                                    <constraint firstAttribute="bottomMargin" secondItem="5VQ-4z-kVU" secondAttribute="bottom" constant="24" id="lUb-8v-Mbh"/>
+                                                    <constraint firstAttribute="bottomMargin" secondItem="5VQ-4z-kVU" secondAttribute="bottom" constant="8" id="lUb-8v-Mbh"/>
                                                     <constraint firstItem="Oe7-rH-icO" firstAttribute="leading" secondItem="O0Y-4t-bYg" secondAttribute="leadingMargin" constant="8" id="ozg-fS-GkH"/>
                                                     <constraint firstItem="a6z-KL-u5b" firstAttribute="top" secondItem="cdY-Ik-dTH" secondAttribute="bottom" constant="24" id="qBD-so-QMq"/>
                                                     <constraint firstItem="5VQ-4z-kVU" firstAttribute="centerX" secondItem="CAa-HX-xnU" secondAttribute="centerX" id="ukR-hK-Nri"/>
-                                                    <constraint firstItem="5VQ-4z-kVU" firstAttribute="top" secondItem="CAa-HX-xnU" secondAttribute="bottom" constant="24" id="yKq-p7-23C"/>
+                                                    <constraint firstItem="5VQ-4z-kVU" firstAttribute="top" secondItem="CAa-HX-xnU" secondAttribute="bottom" constant="16" id="yKq-p7-23C"/>
                                                 </constraints>
                                             </view>
                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Panda_talk" translatesAutoresizingMaskIntoConstraints="NO" id="hMt-Du-Cyj">
-                                                <rect key="frame" x="153" y="839" width="320" height="368.66666666666674"/>
+                                                <rect key="frame" x="153" y="907.99999999999989" width="320" height="368.66666666666663"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" constant="320" id="ctY-2o-Kdf"/>
                                                     <constraint firstAttribute="width" secondItem="hMt-Du-Cyj" secondAttribute="height" multiplier="328:378" id="ixV-ZO-NkH"/>
                                                 </constraints>
                                             </imageView>
                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Progress6_4" translatesAutoresizingMaskIntoConstraints="NO" id="7K0-A4-0Z3">
-                                                <rect key="frame" x="8" y="83" width="377" height="32.666666666666657"/>
+                                                <rect key="frame" x="8" y="186" width="377" height="32.666666666666657"/>
                                             </imageView>
                                         </subviews>
                                         <viewLayoutGuide key="safeArea" id="ebD-8z-lEM"/>
@@ -2059,6 +2049,7 @@ This might be recyclable.</string>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="xc4-LZ-I0X" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <tapGestureRecognizer id="JOX-J2-6wD" userLabel="Symbol Tap Gesture Recognizer"/>
             </objects>
             <point key="canvasLocation" x="8879" y="46"/>
         </scene>
@@ -2067,29 +2058,29 @@ This might be recyclable.</string>
             <objects>
                 <viewController title="Uploading 5" id="xWx-kJ-F1b" customClass="ConsentViewController" customModule="TrashScan" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="iXS-DY-xKo">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BG_variant1" translatesAutoresizingMaskIntoConstraints="NO" id="1C7-Gc-xa8">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                             </imageView>
-                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="bS6-Bh-rad">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" contentInsetAdjustmentBehavior="never" translatesAutoresizingMaskIntoConstraints="NO" id="bS6-Bh-rad">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rM0-Sf-zrJ">
-                                        <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                                         <subviews>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="NU6-TM-iMI" customClass="SpeechBubbleView" customModule="TrashScan" customModuleProvider="target">
-                                                <rect key="frame" x="16" y="502.66666666666674" width="361" height="400.33333333333326"/>
+                                                <rect key="frame" x="16" y="611.66666666666663" width="361" height="360.33333333333337"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your scan is useful!" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Vpy-Zo-m9v" customClass="ScalableLabel" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="8" y="23.999999999999943" width="345" height="21.666666666666671"/>
+                                                        <rect key="frame" x="8" y="8.0000000000000018" width="345" height="21.666666666666671"/>
                                                         <fontDescription key="fontDescription" name="SourceCodePro-Bold" family="SourceCodePro" pointSize="17"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <button opaque="NO" contentMode="scaleToFill" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="MXb-CI-1LA" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="60.666666666666686" y="238.33333333333331" width="240" height="74"/>
+                                                        <rect key="frame" x="60.666666666666686" y="222.33333333333337" width="240" height="74"/>
                                                         <constraints>
                                                             <constraint firstAttribute="width" constant="240" id="8OU-8z-hQ4"/>
                                                         </constraints>
@@ -2112,7 +2103,7 @@ This might be recyclable.</string>
                                                         </connections>
                                                     </button>
                                                     <button opaque="NO" contentMode="scaleToFill" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="bYs-sO-Yal" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="100.66666666666669" y="336.33333333333331" width="160" height="32"/>
+                                                        <rect key="frame" x="100.66666666666669" y="312.33333333333337" width="160" height="32"/>
                                                         <fontDescription key="fontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
                                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                         <state key="normal" title="share your scan instead">
@@ -2123,19 +2114,19 @@ This might be recyclable.</string>
                                                         </connections>
                                                     </button>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="By permitting us to use your data for commerical research we can make our recycling systems better." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="A0x-kw-9cD" customClass="ScalableLabel" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="8" y="61.666666666666693" width="345" height="85.666666666666686"/>
+                                                        <rect key="frame" x="8" y="45.66666666666675" width="345" height="85.666666666666686"/>
                                                         <fontDescription key="fontDescription" name="SourceCodePro-Regular" family="SourceCodePro" pointSize="17"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" horizontalCompressionResistancePriority="760" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="fN7-mx-4XO">
-                                                        <rect key="frame" x="304" y="177.33333333333331" width="51" height="31"/>
+                                                        <rect key="frame" x="304" y="161.33333333333337" width="51" height="31"/>
                                                         <connections>
                                                             <action selector="consentToggleValueChanged:" destination="xWx-kJ-F1b" eventType="valueChanged" id="1rN-uh-o0w"/>
                                                         </connections>
                                                     </switch>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="This recording can be used for commercial purposes" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="R5A-l6-IPe" customClass="ScalableLabel" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="8" y="171.33333333333331" width="288" height="43"/>
+                                                        <rect key="frame" x="8" y="155.33333333333337" width="288" height="43"/>
                                                         <fontDescription key="fontDescription" name="SourceCodePro-Bold" family="SourceCodePro" pointSize="17"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
@@ -2144,7 +2135,7 @@ This might be recyclable.</string>
                                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                 <constraints>
                                                     <constraint firstAttribute="trailingMargin" relation="greaterThanOrEqual" secondItem="bYs-sO-Yal" secondAttribute="trailing" constant="16" id="2bz-AY-l28"/>
-                                                    <constraint firstItem="bYs-sO-Yal" firstAttribute="top" secondItem="MXb-CI-1LA" secondAttribute="bottom" constant="24" id="4OJ-QA-PIT"/>
+                                                    <constraint firstItem="bYs-sO-Yal" firstAttribute="top" secondItem="MXb-CI-1LA" secondAttribute="bottom" constant="16" id="4OJ-QA-PIT"/>
                                                     <constraint firstItem="fN7-mx-4XO" firstAttribute="centerY" secondItem="R5A-l6-IPe" secondAttribute="centerY" id="6qY-Vi-dSk"/>
                                                     <constraint firstItem="Vpy-Zo-m9v" firstAttribute="trailing" secondItem="NU6-TM-iMI" secondAttribute="trailingMargin" id="8fu-Ne-oIZ"/>
                                                     <constraint firstItem="A0x-kw-9cD" firstAttribute="top" secondItem="Vpy-Zo-m9v" secondAttribute="bottom" constant="16" id="CTz-sm-GQG"/>
@@ -2154,24 +2145,24 @@ This might be recyclable.</string>
                                                     <constraint firstItem="bYs-sO-Yal" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="NU6-TM-iMI" secondAttribute="leadingMargin" constant="16" id="bx6-Rt-p8e"/>
                                                     <constraint firstItem="R5A-l6-IPe" firstAttribute="leading" secondItem="NU6-TM-iMI" secondAttribute="leadingMargin" id="dkW-g2-Cvn"/>
                                                     <constraint firstAttribute="trailingMargin" secondItem="A0x-kw-9cD" secondAttribute="trailing" id="fXe-qj-gca"/>
-                                                    <constraint firstItem="Vpy-Zo-m9v" firstAttribute="top" secondItem="NU6-TM-iMI" secondAttribute="topMargin" constant="16" id="hc5-Mz-nHt"/>
+                                                    <constraint firstItem="Vpy-Zo-m9v" firstAttribute="top" secondItem="NU6-TM-iMI" secondAttribute="topMargin" id="hc5-Mz-nHt"/>
                                                     <constraint firstItem="MXb-CI-1LA" firstAttribute="centerX" secondItem="NU6-TM-iMI" secondAttribute="centerX" id="hgO-CM-aKL"/>
                                                     <constraint firstItem="Vpy-Zo-m9v" firstAttribute="leading" secondItem="NU6-TM-iMI" secondAttribute="leadingMargin" id="l6V-Bq-ifl"/>
                                                     <constraint firstItem="A0x-kw-9cD" firstAttribute="leading" secondItem="NU6-TM-iMI" secondAttribute="leadingMargin" id="mrA-aH-xz9"/>
                                                     <constraint firstItem="R5A-l6-IPe" firstAttribute="top" secondItem="A0x-kw-9cD" secondAttribute="bottom" constant="24" id="nus-AV-OGM"/>
-                                                    <constraint firstAttribute="bottomMargin" secondItem="bYs-sO-Yal" secondAttribute="bottom" constant="24" id="oIw-Wa-dwE"/>
+                                                    <constraint firstAttribute="bottomMargin" secondItem="bYs-sO-Yal" secondAttribute="bottom" constant="8" id="oIw-Wa-dwE"/>
                                                     <constraint firstAttribute="trailingMargin" secondItem="fN7-mx-4XO" secondAttribute="trailing" id="pTs-xU-Kss"/>
                                                 </constraints>
                                             </view>
                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Panda_talk" translatesAutoresizingMaskIntoConstraints="NO" id="oYJ-UM-IXW">
-                                                <rect key="frame" x="153" y="839" width="320" height="368.66666666666674"/>
+                                                <rect key="frame" x="153" y="907.99999999999989" width="320" height="368.66666666666663"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" secondItem="oYJ-UM-IXW" secondAttribute="height" multiplier="328:378" id="kuc-2A-zrY"/>
                                                     <constraint firstAttribute="width" constant="320" id="vgz-je-cMs"/>
                                                 </constraints>
                                             </imageView>
                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Progress6_5" translatesAutoresizingMaskIntoConstraints="NO" id="NI6-L5-aaR">
-                                                <rect key="frame" x="8" y="83" width="377" height="32.666666666666657"/>
+                                                <rect key="frame" x="8" y="186" width="377" height="32.666666666666657"/>
                                             </imageView>
                                         </subviews>
                                         <viewLayoutGuide key="safeArea" id="alS-c9-ahZ"/>
@@ -2235,20 +2226,20 @@ This might be recyclable.</string>
             <objects>
                 <viewController storyboardIdentifier="upload" title="Uploading 6" id="Rw8-tU-bpw" customClass="UploadViewController" customModule="TrashScan" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="6iY-B1-5pc">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BG_variant1" translatesAutoresizingMaskIntoConstraints="NO" id="naF-fO-kVS">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                             </imageView>
-                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Fz5-Nn-B0G">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" contentInsetAdjustmentBehavior="never" translatesAutoresizingMaskIntoConstraints="NO" id="Fz5-Nn-B0G">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dSq-Wy-tYV">
-                                        <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                                         <subviews>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="HbN-ne-Okb" customClass="SpeechBubbleView" customModule="TrashScan" customModuleProvider="target">
-                                                <rect key="frame" x="16" y="537" width="361" height="366"/>
+                                                <rect key="frame" x="16" y="630" width="361" height="342"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Analyzing..." textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="b1Z-62-uLZ" customClass="ScalableLabel" customModule="TrashScan" customModuleProvider="target">
                                                         <rect key="frame" x="8" y="24" width="345" height="21.666666666666671"/>
@@ -2282,7 +2273,7 @@ This might be recyclable.</string>
                                                         </connections>
                                                     </button>
                                                     <button opaque="NO" contentMode="scaleToFill" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="ZGJ-Xx-H4h" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="127.66666666666666" y="302" width="106" height="32"/>
+                                                        <rect key="frame" x="127.66666666666666" y="294" width="106" height="32"/>
                                                         <fontDescription key="fontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
                                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                         <state key="normal" title="share your scan">
@@ -2313,7 +2304,7 @@ This might be recyclable.</string>
                                                     <constraint firstItem="b1Z-62-uLZ" firstAttribute="leading" secondItem="HbN-ne-Okb" secondAttribute="leadingMargin" id="8lX-DO-FaU"/>
                                                     <constraint firstItem="mjs-2c-56u" firstAttribute="trailing" secondItem="HbN-ne-Okb" secondAttribute="trailingMargin" id="AAk-WK-x7j"/>
                                                     <constraint firstItem="jxT-UV-6ws" firstAttribute="centerY" secondItem="qSU-Cz-wrc" secondAttribute="centerY" id="F79-gt-VgW"/>
-                                                    <constraint firstAttribute="bottomMargin" secondItem="ZGJ-Xx-H4h" secondAttribute="bottom" constant="24" id="IgT-13-Jwn"/>
+                                                    <constraint firstAttribute="bottomMargin" secondItem="ZGJ-Xx-H4h" secondAttribute="bottom" constant="8" id="IgT-13-Jwn"/>
                                                     <constraint firstItem="zcj-9p-qnz" firstAttribute="leading" secondItem="HbN-ne-Okb" secondAttribute="leadingMargin" id="J5h-X3-Vqa"/>
                                                     <constraint firstItem="zcj-9p-qnz" firstAttribute="top" secondItem="jxT-UV-6ws" secondAttribute="bottom" constant="16" id="Lgx-Cw-k7g"/>
                                                     <constraint firstAttribute="trailingMargin" secondItem="jxT-UV-6ws" secondAttribute="trailing" id="M46-Og-Kpl"/>
@@ -2322,7 +2313,7 @@ This might be recyclable.</string>
                                                     <constraint firstItem="jxT-UV-6ws" firstAttribute="leading" secondItem="qSU-Cz-wrc" secondAttribute="trailing" constant="8" id="SZR-Ah-3H3"/>
                                                     <constraint firstItem="jxT-UV-6ws" firstAttribute="top" secondItem="b1Z-62-uLZ" secondAttribute="bottom" constant="16" id="Xdq-mv-Jhh"/>
                                                     <constraint firstItem="qSU-Cz-wrc" firstAttribute="leading" secondItem="HbN-ne-Okb" secondAttribute="leadingMargin" id="a9h-6f-YSX"/>
-                                                    <constraint firstItem="ZGJ-Xx-H4h" firstAttribute="top" secondItem="ned-wO-RLS" secondAttribute="bottom" constant="24" id="afI-Qz-Mh2"/>
+                                                    <constraint firstItem="ZGJ-Xx-H4h" firstAttribute="top" secondItem="ned-wO-RLS" secondAttribute="bottom" constant="16" id="afI-Qz-Mh2"/>
                                                     <constraint firstItem="b1Z-62-uLZ" firstAttribute="top" secondItem="HbN-ne-Okb" secondAttribute="topMargin" constant="16" id="gmI-pU-jae"/>
                                                     <constraint firstItem="mjs-2c-56u" firstAttribute="centerY" secondItem="Kq4-Ge-ic6" secondAttribute="centerY" id="lN2-Et-Lhx"/>
                                                     <constraint firstItem="Kq4-Ge-ic6" firstAttribute="leading" secondItem="HbN-ne-Okb" secondAttribute="leadingMargin" id="rcv-KY-Drq"/>
@@ -2331,14 +2322,14 @@ This might be recyclable.</string>
                                                 </constraints>
                                             </view>
                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Panda_insufficientFeatures" translatesAutoresizingMaskIntoConstraints="NO" id="Gs5-eY-1lD">
-                                                <rect key="frame" x="153" y="839" width="320" height="368.66666666666674"/>
+                                                <rect key="frame" x="153" y="907.99999999999989" width="320" height="368.66666666666663"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" constant="320" id="5I1-TT-X3C"/>
                                                     <constraint firstAttribute="width" secondItem="Gs5-eY-1lD" secondAttribute="height" multiplier="328:378" id="MdK-F1-azt"/>
                                                 </constraints>
                                             </imageView>
                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Progress6_6" translatesAutoresizingMaskIntoConstraints="NO" id="0Id-Vw-IUb">
-                                                <rect key="frame" x="8" y="83" width="377" height="32.666666666666657"/>
+                                                <rect key="frame" x="8" y="186" width="377" height="32.666666666666657"/>
                                             </imageView>
                                         </subviews>
                                         <viewLayoutGuide key="safeArea" id="KMt-rD-uCg"/>
@@ -2405,13 +2396,13 @@ This might be recyclable.</string>
             <objects>
                 <viewController storyboardIdentifier="abort_upload" title="Cancel" id="gvm-DU-fUZ" customClass="CancelViewController" customModule="TrashScan" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="vHZ-JG-gNX">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="831"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="900"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BG_variant1" translatesAutoresizingMaskIntoConstraints="NO" id="ucD-8g-Oxy">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="831"/>
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="900"/>
                             </imageView>
-                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="21x-XC-s2i">
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" contentInsetAdjustmentBehavior="never" translatesAutoresizingMaskIntoConstraints="NO" id="21x-XC-s2i">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="900"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="3JJ-r4-I9e">
@@ -2449,7 +2440,7 @@ This might be recyclable.</string>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="kt4-Rv-vbl" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="111.66666666666669" y="232" width="138" height="32"/>
+                                                        <rect key="frame" x="111.66666666666669" y="224" width="138" height="32"/>
                                                         <fontDescription key="fontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
                                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                         <state key="normal" title="throw away my scan">
@@ -2464,13 +2455,13 @@ This might be recyclable.</string>
                                                 <constraints>
                                                     <constraint firstAttribute="trailingMargin" secondItem="2nX-kK-WN2" secondAttribute="trailing" id="498-Gn-y9M"/>
                                                     <constraint firstItem="2nX-kK-WN2" firstAttribute="leading" secondItem="7QN-Ia-0Y1" secondAttribute="leadingMargin" id="CLh-76-lWF"/>
-                                                    <constraint firstItem="kt4-Rv-vbl" firstAttribute="top" secondItem="e2g-87-Xse" secondAttribute="bottom" constant="24" id="FeN-Gc-KMu"/>
+                                                    <constraint firstItem="kt4-Rv-vbl" firstAttribute="top" secondItem="e2g-87-Xse" secondAttribute="bottom" constant="16" id="FeN-Gc-KMu"/>
                                                     <constraint firstItem="e2g-87-Xse" firstAttribute="top" secondItem="2nX-kK-WN2" secondAttribute="bottom" constant="24" id="HO5-90-fnW"/>
                                                     <constraint firstItem="buo-Tg-s7r" firstAttribute="leading" secondItem="7QN-Ia-0Y1" secondAttribute="leadingMargin" id="Iqw-pP-E3U"/>
                                                     <constraint firstItem="kt4-Rv-vbl" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="7QN-Ia-0Y1" secondAttribute="leadingMargin" constant="16" id="Iuq-vo-ZxG"/>
                                                     <constraint firstItem="2nX-kK-WN2" firstAttribute="top" secondItem="buo-Tg-s7r" secondAttribute="bottom" constant="16" id="JbF-FU-nQF"/>
                                                     <constraint firstItem="kt4-Rv-vbl" firstAttribute="centerX" secondItem="7QN-Ia-0Y1" secondAttribute="centerX" id="Nzr-XS-Lvk"/>
-                                                    <constraint firstAttribute="bottomMargin" secondItem="kt4-Rv-vbl" secondAttribute="bottom" constant="16" id="P1n-kr-nSm"/>
+                                                    <constraint firstAttribute="bottomMargin" secondItem="kt4-Rv-vbl" secondAttribute="bottom" constant="8" id="P1n-kr-nSm"/>
                                                     <constraint firstItem="buo-Tg-s7r" firstAttribute="leading" secondItem="7QN-Ia-0Y1" secondAttribute="leadingMargin" id="S05-sc-9kx"/>
                                                     <constraint firstAttribute="trailingMargin" relation="greaterThanOrEqual" secondItem="kt4-Rv-vbl" secondAttribute="trailing" constant="16" id="SbC-ID-m98"/>
                                                     <constraint firstItem="buo-Tg-s7r" firstAttribute="top" secondItem="7QN-Ia-0Y1" secondAttribute="topMargin" id="aFO-bh-xUf"/>
@@ -2542,20 +2533,20 @@ This might be recyclable.</string>
             <objects>
                 <viewController title="Uploading 7" id="qMO-TR-Wo2" customClass="CompletedViewController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="hB1-Zi-YMp">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BG_variant1" translatesAutoresizingMaskIntoConstraints="NO" id="A0h-1N-5lf">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                             </imageView>
-                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="S82-Um-CNh">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" contentInsetAdjustmentBehavior="never" translatesAutoresizingMaskIntoConstraints="NO" id="S82-Um-CNh">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cxb-jX-ZMQ">
-                                        <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                                         <subviews>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="IuS-Kz-ehp" customClass="SpeechBubbleView" customModule="TrashScan" customModuleProvider="target">
-                                                <rect key="frame" x="16" y="637.66666666666663" width="361" height="265.33333333333337"/>
+                                                <rect key="frame" x="16" y="730.66666666666663" width="361" height="241.33333333333337"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3SV-jT-Tbo" customClass="ScalableLabel" customModule="TrashScan" customModuleProvider="target">
                                                         <rect key="frame" x="8" y="24" width="345" height="64.333333333333329"/>
@@ -2582,7 +2573,7 @@ You can share your scan or start a new one</string>
                                                         </connections>
                                                     </button>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="z8U-az-rzg" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="118" y="210.33333333333337" width="125" height="23"/>
+                                                        <rect key="frame" x="118" y="202.33333333333337" width="125" height="23"/>
                                                         <fontDescription key="fontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
                                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                         <state key="normal" title="share your scan" image="square.and.arrow.up" catalog="system">
@@ -2599,21 +2590,21 @@ You can share your scan or start a new one</string>
                                                     <constraint firstItem="e0R-Ll-f41" firstAttribute="top" secondItem="3SV-jT-Tbo" secondAttribute="bottom" constant="24" id="Jej-W4-VP4"/>
                                                     <constraint firstItem="3SV-jT-Tbo" firstAttribute="trailing" secondItem="IuS-Kz-ehp" secondAttribute="trailingMargin" id="Q7f-T6-nDF"/>
                                                     <constraint firstItem="3SV-jT-Tbo" firstAttribute="leading" secondItem="IuS-Kz-ehp" secondAttribute="leadingMargin" id="RAT-bf-AIW"/>
-                                                    <constraint firstItem="z8U-az-rzg" firstAttribute="top" secondItem="e0R-Ll-f41" secondAttribute="bottom" constant="24" id="Vdr-dN-WEx"/>
+                                                    <constraint firstItem="z8U-az-rzg" firstAttribute="top" secondItem="e0R-Ll-f41" secondAttribute="bottom" constant="16" id="Vdr-dN-WEx"/>
                                                     <constraint firstItem="3SV-jT-Tbo" firstAttribute="top" secondItem="IuS-Kz-ehp" secondAttribute="topMargin" constant="16" id="aLq-tc-BBE"/>
-                                                    <constraint firstAttribute="bottomMargin" secondItem="z8U-az-rzg" secondAttribute="bottom" constant="24" id="e43-jZ-HYT"/>
+                                                    <constraint firstAttribute="bottomMargin" secondItem="z8U-az-rzg" secondAttribute="bottom" constant="8" id="e43-jZ-HYT"/>
                                                     <constraint firstItem="e0R-Ll-f41" firstAttribute="centerX" secondItem="IuS-Kz-ehp" secondAttribute="centerX" id="e96-Zx-S5u"/>
                                                 </constraints>
                                             </view>
                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Panda_happy" translatesAutoresizingMaskIntoConstraints="NO" id="RyP-Ay-NEP">
-                                                <rect key="frame" x="153" y="839" width="320" height="368.66666666666674"/>
+                                                <rect key="frame" x="153" y="907.99999999999989" width="320" height="368.66666666666663"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" constant="320" id="CAk-AR-khD"/>
                                                     <constraint firstAttribute="width" secondItem="RyP-Ay-NEP" secondAttribute="height" multiplier="328:378" id="TDA-55-GkD"/>
                                                 </constraints>
                                             </imageView>
                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Progress6_7" translatesAutoresizingMaskIntoConstraints="NO" id="Oic-rk-Ecq">
-                                                <rect key="frame" x="8" y="83" width="377" height="32.666666666666657"/>
+                                                <rect key="frame" x="8" y="186" width="377" height="32.666666666666657"/>
                                             </imageView>
                                         </subviews>
                                         <viewLayoutGuide key="safeArea" id="7lH-fN-nQE"/>
@@ -2671,7 +2662,7 @@ You can share your scan or start a new one</string>
     </scenes>
     <inferredMetricsTieBreakers>
         <segue reference="Rf4-ui-k98"/>
-        <segue reference="uvY-Ke-os7"/>
+        <segue reference="N2T-X7-g6Z"/>
     </inferredMetricsTieBreakers>
     <resources>
         <image name="BG_variant1" width="440" height="956"/>
@@ -2701,6 +2692,7 @@ You can share your scan or start a new one</string>
         <image name="Progress6_5" width="395.66665649414062" height="32.666667938232422"/>
         <image name="Progress6_6" width="395.66665649414062" height="32.666667938232422"/>
         <image name="Progress6_7" width="395.66665649414062" height="32.666667938232422"/>
+        <image name="RecycleIconSmall" width="82" height="87.333335876464844"/>
         <image name="RecyclePhotoPlaceholder" width="130.66667175292969" height="179.66667175292969"/>
         <image name="RecyclebotLogo" width="124" height="70"/>
         <image name="ScanYourTrash" width="293.33334350585938" height="94.333335876464844"/>
