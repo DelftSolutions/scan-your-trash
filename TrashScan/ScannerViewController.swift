@@ -187,7 +187,7 @@ class ScannerViewController: UIViewController, ScannerViewDelegate {
     func onScanFinished(preview: URL) {
         guard let nav = navigationController as? ScannerNavigationController else { return }
         
-        nav.setVideoPreview(scanner: scanner, video: preview)
+        nav.setVideoPreview(scanner: scanner, video: preview, image: scanner.objectPicture!)
 
         performSegue(withIdentifier: "on_complete", sender: self)
     }

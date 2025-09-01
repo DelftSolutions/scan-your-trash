@@ -61,6 +61,7 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
     var hasStarted = false
     let serialQueue = DispatchQueue(label: "Scanner")
     var multiplexDelegator: ScannerStateDelegate?
+    var objectPicture: UIImage?
     
     weak var analysisDelegate: ScannerNavigationController?
 
@@ -151,6 +152,8 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
         guard let frame = cameraTracker.currentFrame else {
             return
         }
+        
+        
         guard subjectAnchor != nil else {
             if let delegate = viewDelegate {
                 DispatchQueue.main.async {
@@ -170,6 +173,28 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
             return
         }
         
+        let colorWidth = CVPixelBufferGetWidth(frame.capturedImage)
+        let colorHeight = CVPixelBufferGetHeight(frame.capturedImage)
+        let colorSize = Int(Double(min(colorWidth, colorHeight)) * 0.6)
+        let colorRect = CGRect(x: (colorWidth - colorSize) / 2, y: (colorHeight - colorSize) / 2, width: colorSize, height: colorSize)
+
+        let saliencyWidth = CGFloat(CVPixelBufferGetWidth(saliency))
+        let saliencyHeight = CGFloat(CVPixelBufferGetHeight(saliency))
+        let saliencyRect = CGRect(x: colorRect.minX / CGFloat(colorWidth) * saliencyWidth, y: colorRect.minY / CGFloat(colorHeight) * saliencyHeight, width: colorRect.width / CGFloat(colorWidth) * saliencyWidth, height: colorRect.height / CGFloat(colorHeight) * saliencyHeight)
+        
+        let ciColorImage = CIImage(cvPixelBuffer: frame.capturedImage).cropped(to: colorRect)
+        let ciClearImage = CIImage.clear.cropped(to: colorRect)
+        let ciAlphaImage = CIImage(cvPixelBuffer: saliency)
+            .cropped(to: saliencyRect)
+            .samplingNearest()
+            .transformed(by: CGAffineTransform(scaleX: colorRect.width / saliencyRect.width, y: colorRect.height / saliencyRect.height))
+
+        let filter = CIFilter(name: "CIBlendWithMask")!
+        filter.setValue(ciColorImage, forKey: kCIInputImageKey)
+        filter.setValue(ciClearImage, forKey: kCIInputBackgroundImageKey)
+        filter.setValue(ciAlphaImage, forKey: kCIInputMaskImageKey)
+        objectPicture = UIImage(ciImage: filter.outputImage!.oriented(.right))
+
         do {
             containerWriter = try ContainerWriter(lastFrame: frame, saliency: saliency, location: locationManager.location?.coordinate, depthEnabled: arConfig.frameSemantics.contains(.sceneDepth), targetWorldPosition: SIMD3<Float>(worldPos.x, worldPos.y, worldPos.z))
         } catch {

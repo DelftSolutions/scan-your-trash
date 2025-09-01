@@ -10,7 +10,7 @@ import AVKit
 import CoreLocation
 
 protocol ScannerStateDelegate {
-    func scannerVideoPreviewCreated(video: URL)
+    func scannerVideoPreviewCreated(video: URL, previewImage: UIImage)
     func scannerVideoResultCreated(video: URL)
     func scannerRecycleTypeProvided(recycleType: String?)
     func scannerRecycleLogoProvided(recycleLogo: UIImage?)
@@ -22,6 +22,7 @@ class ScannerNavigationController : UINavigationController {
     var analysisTask: Task<[ContainerWriter.AnalysisSample], any Error>?
     var writeMetadataTask: Task<Void, any Error>?
     var previewVideo: URL?
+    var previewImage: UIImage?
     var resultVideo: URL?
     var recycleTypeProvided = false
     var recycleType: String?
@@ -62,8 +63,8 @@ class ScannerNavigationController : UINavigationController {
     
     func sendDataTo(viewController: ScannerStateDelegate)
     {
-        if let video = previewVideo {
-            viewController.scannerVideoPreviewCreated(video: video)
+        if let video = previewVideo, let image = previewImage {
+            viewController.scannerVideoPreviewCreated(video: video, previewImage: image)
         }
         
         if recycleTypeProvided {
@@ -83,9 +84,10 @@ class ScannerNavigationController : UINavigationController {
         }
     }
     
-    func setVideoPreview(scanner: Scanner, video: URL)
+    func setVideoPreview(scanner: Scanner, video: URL, image: UIImage)
     {
         previewVideo = video
+        previewImage = image
         recycleTypeProvided = false
         recycleType = nil
         recycleLogoProvided = false
@@ -95,7 +97,7 @@ class ScannerNavigationController : UINavigationController {
         viewControllers.forEach {
             guard let delegate = $0 as? ScannerStateDelegate else { return }
             
-            delegate.scannerVideoPreviewCreated(video: video)
+            delegate.scannerVideoPreviewCreated(video: video, previewImage: image)
         }
         
         analysisProgress = nil
@@ -149,7 +151,7 @@ class ScannerNavigationController : UINavigationController {
         guard let scanner = scanner else { return }
 
         writeMetadataTask = Task {
-            await scanner.containerWriter!.writeMetadata(recycleType: recycleType ?? "", recycleLogo: recycleLogo, analysis: analysisTask, delegate: scanner)
+            await scanner.containerWriter!.writeMetadata(previewImage: previewImage!, recycleType: recycleType ?? "", recycleLogo: recycleLogo, analysis: analysisTask, delegate: scanner)
         }
     }
     

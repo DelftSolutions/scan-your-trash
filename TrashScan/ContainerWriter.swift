@@ -641,7 +641,7 @@ class ContainerWriter : NSObject
             reader = AVAssetReaderTrackOutput(track: track, outputSettings: nil)
         }
     }
-    func writeMetadata(recycleType: String, recycleLogo: UIImage?, analysis: Task<[AnalysisSample], any Error>, delegate: MetadataWriterProgressDelegate? = nil) async
+    func writeMetadata(previewImage: UIImage, recycleType: String, recycleLogo: UIImage?, analysis: Task<[AnalysisSample], any Error>, delegate: MetadataWriterProgressDelegate? = nil) async
     {
         self.recycleLogo = recycleLogo
         self.recycleType = recycleType
@@ -650,12 +650,16 @@ class ContainerWriter : NSObject
         recycleCodeMeta.identifier = AVMetadataIdentifier.commonIdentifierSubject
         recycleCodeMeta.value = NSString(utf8String: "Trash with recycling code: \(recycleType)")
         
-        var previewImageMeta: AVMutableMetadataItem? = nil
+        var previewImageMeta: AVMutableMetadataItem? = AVMutableMetadataItem()
+        previewImageMeta!.identifier = AVMetadataIdentifier.commonIdentifierArtwork
+        previewImageMeta!.value = previewImage.jpegData(compressionQuality: 0.95)! as NSData
+        
+        var symbolImageMeta: AVMutableMetadataItem? = nil
         if let logo = recycleLogo {
             if let png = logo.jpegData(compressionQuality: 0.95) {
-                previewImageMeta = AVMutableMetadataItem()
-                previewImageMeta!.identifier = AVMetadataIdentifier.commonIdentifierArtwork
-                previewImageMeta!.value = png as NSData
+                symbolImageMeta = AVMutableMetadataItem()
+                symbolImageMeta!.identifier = AVMetadataIdentifier("mdta/nl.delftsolutions.trashScan.symbol_image")
+                symbolImageMeta!.value = png as NSData
             }
         }
         

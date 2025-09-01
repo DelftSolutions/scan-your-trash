@@ -2058,20 +2058,20 @@ This might be recyclable.</string>
             <objects>
                 <viewController title="Uploading 5" id="xWx-kJ-F1b" customClass="ConsentViewController" customModule="TrashScan" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="iXS-DY-xKo">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="1105"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BG_variant1" translatesAutoresizingMaskIntoConstraints="NO" id="1C7-Gc-xa8">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="1105"/>
                             </imageView>
                             <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" contentInsetAdjustmentBehavior="never" translatesAutoresizingMaskIntoConstraints="NO" id="bS6-Bh-rad">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="1105"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rM0-Sf-zrJ">
-                                        <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="1105"/>
                                         <subviews>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="NU6-TM-iMI" customClass="SpeechBubbleView" customModule="TrashScan" customModuleProvider="target">
-                                                <rect key="frame" x="16" y="611.66666666666663" width="361" height="360.33333333333337"/>
+                                                <rect key="frame" x="16" y="628.66666666666663" width="361" height="348.33333333333337"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your scan is useful!" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Vpy-Zo-m9v" customClass="ScalableLabel" customModule="TrashScan" customModuleProvider="target">
                                                         <rect key="frame" x="8" y="8.0000000000000018" width="345" height="21.666666666666671"/>
@@ -2103,11 +2103,14 @@ This might be recyclable.</string>
                                                         </connections>
                                                     </button>
                                                     <button opaque="NO" contentMode="scaleToFill" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="bYs-sO-Yal" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="100.66666666666669" y="312.33333333333337" width="160" height="32"/>
+                                                        <rect key="frame" x="92.666666666666686" y="312.33333333333337" width="176" height="20"/>
                                                         <fontDescription key="fontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
                                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                                                        <state key="normal" title="share your scan instead">
+                                                        <state key="normal" title="share your scan instead" image="Empty">
                                                             <color key="titleColor" name="AccentColor"/>
+                                                        </state>
+                                                        <state key="disabled">
+                                                            <color key="titleColor" name="Grey6"/>
                                                         </state>
                                                         <connections>
                                                             <action selector="shareVideo:" destination="xWx-kJ-F1b" eventType="primaryActionTriggered" id="2Vd-Sb-WcH"/>
@@ -2131,6 +2134,9 @@ This might be recyclable.</string>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
+                                                    <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" animating="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="MWI-yF-ZKb">
+                                                        <rect key="frame" x="88.666666666666671" y="312.33333333333337" width="20" height="20"/>
+                                                    </activityIndicatorView>
                                                 </subviews>
                                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                 <constraints>
@@ -2139,8 +2145,10 @@ This might be recyclable.</string>
                                                     <constraint firstItem="fN7-mx-4XO" firstAttribute="centerY" secondItem="R5A-l6-IPe" secondAttribute="centerY" id="6qY-Vi-dSk"/>
                                                     <constraint firstItem="Vpy-Zo-m9v" firstAttribute="trailing" secondItem="NU6-TM-iMI" secondAttribute="trailingMargin" id="8fu-Ne-oIZ"/>
                                                     <constraint firstItem="A0x-kw-9cD" firstAttribute="top" secondItem="Vpy-Zo-m9v" secondAttribute="bottom" constant="16" id="CTz-sm-GQG"/>
+                                                    <constraint firstItem="MWI-yF-ZKb" firstAttribute="leading" secondItem="bYs-sO-Yal" secondAttribute="leading" constant="-4" id="GHc-mC-bnE"/>
                                                     <constraint firstItem="bYs-sO-Yal" firstAttribute="centerX" secondItem="NU6-TM-iMI" secondAttribute="centerX" id="Kdy-W8-g2J"/>
                                                     <constraint firstItem="fN7-mx-4XO" firstAttribute="leading" secondItem="R5A-l6-IPe" secondAttribute="trailing" constant="8" id="L93-B6-ADh"/>
+                                                    <constraint firstItem="MWI-yF-ZKb" firstAttribute="centerY" secondItem="bYs-sO-Yal" secondAttribute="centerY" id="QJp-yb-fnl"/>
                                                     <constraint firstItem="MXb-CI-1LA" firstAttribute="top" secondItem="R5A-l6-IPe" secondAttribute="bottom" constant="24" id="acB-Xw-GUz"/>
                                                     <constraint firstItem="bYs-sO-Yal" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="NU6-TM-iMI" secondAttribute="leadingMargin" constant="16" id="bx6-Rt-p8e"/>
                                                     <constraint firstItem="R5A-l6-IPe" firstAttribute="leading" secondItem="NU6-TM-iMI" secondAttribute="leadingMargin" id="dkW-g2-Cvn"/>
@@ -2155,7 +2163,7 @@ This might be recyclable.</string>
                                                 </constraints>
                                             </view>
                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Panda_talk" translatesAutoresizingMaskIntoConstraints="NO" id="oYJ-UM-IXW">
-                                                <rect key="frame" x="153" y="907.99999999999989" width="320" height="368.66666666666663"/>
+                                                <rect key="frame" x="153" y="912.99999999999989" width="320" height="368.66666666666663"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" secondItem="oYJ-UM-IXW" secondAttribute="height" multiplier="328:378" id="kuc-2A-zrY"/>
                                                     <constraint firstAttribute="width" constant="320" id="vgz-je-cMs"/>
@@ -2210,16 +2218,17 @@ This might be recyclable.</string>
                     <navigationItem key="navigationItem" title="Review and upload" id="Kbp-ni-iSK">
                         <barButtonItem key="backBarButtonItem" title="Cancel" id="It6-sa-fPB"/>
                     </navigationItem>
-                    <size key="freeformSize" width="393" height="1100"/>
+                    <size key="freeformSize" width="393" height="1105"/>
                     <connections>
                         <outlet property="consentToggle" destination="fN7-mx-4XO" id="IEn-l4-I2k"/>
                         <outlet property="continueButton" destination="MXb-CI-1LA" id="xig-Oe-LQe"/>
                         <outlet property="shareVideoButton" destination="bYs-sO-Yal" id="ofQ-E8-MCa"/>
+                        <outlet property="shareVideoSpinner" destination="MWI-yF-ZKb" id="ZYr-L7-PUI"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="p6A-La-PkG" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="9667.9389312977091" y="45.774647887323944"/>
+            <point key="canvasLocation" x="9667.9389312977091" y="46.126760563380287"/>
         </scene>
         <!--Uploading 6-->
         <scene sceneID="mFY-Kc-wVY">
@@ -2239,7 +2248,7 @@ This might be recyclable.</string>
                                         <rect key="frame" x="0.0" y="0.0" width="393" height="1100"/>
                                         <subviews>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="HbN-ne-Okb" customClass="SpeechBubbleView" customModule="TrashScan" customModuleProvider="target">
-                                                <rect key="frame" x="16" y="630" width="361" height="342"/>
+                                                <rect key="frame" x="16" y="642" width="361" height="330"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Analyzing..." textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="b1Z-62-uLZ" customClass="ScalableLabel" customModule="TrashScan" customModuleProvider="target">
                                                         <rect key="frame" x="8" y="24" width="345" height="21.666666666666671"/>
@@ -2273,11 +2282,14 @@ This might be recyclable.</string>
                                                         </connections>
                                                     </button>
                                                     <button opaque="NO" contentMode="scaleToFill" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="ZGJ-Xx-H4h" customClass="ScalableButton" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="127.66666666666666" y="294" width="106" height="32"/>
+                                                        <rect key="frame" x="119.66666666666666" y="294" width="122" height="20"/>
                                                         <fontDescription key="fontDescription" name="ShareTech-Regular" family="Share Tech" pointSize="17"/>
                                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                                                        <state key="normal" title="share your scan">
+                                                        <state key="normal" title="share your scan" image="Empty">
                                                             <color key="titleColor" name="AccentColor"/>
+                                                        </state>
+                                                        <state key="disabled">
+                                                            <color key="titleColor" name="Grey6"/>
                                                         </state>
                                                         <connections>
                                                             <action selector="shareVideo:" destination="Rw8-tU-bpw" eventType="primaryActionTriggered" id="25c-wi-ACQ"/>
@@ -2295,11 +2307,15 @@ This might be recyclable.</string>
                                                     <progressView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="750" progress="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="Kq4-Ge-ic6">
                                                         <rect key="frame" x="8" y="162" width="305" height="4"/>
                                                     </progressView>
+                                                    <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" animating="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="zxh-6l-CaA">
+                                                        <rect key="frame" x="115.66666666666666" y="294" width="20" height="20"/>
+                                                    </activityIndicatorView>
                                                 </subviews>
                                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                 <constraints>
                                                     <constraint firstItem="ZGJ-Xx-H4h" firstAttribute="centerX" secondItem="HbN-ne-Okb" secondAttribute="centerX" id="13f-s3-meV"/>
                                                     <constraint firstItem="mjs-2c-56u" firstAttribute="top" secondItem="zcj-9p-qnz" secondAttribute="bottom" constant="16" id="2Cz-Pf-Xeb"/>
+                                                    <constraint firstItem="zxh-6l-CaA" firstAttribute="leading" secondItem="ZGJ-Xx-H4h" secondAttribute="leading" constant="-4" id="4D6-qP-ug5"/>
                                                     <constraint firstItem="ned-wO-RLS" firstAttribute="centerX" secondItem="HbN-ne-Okb" secondAttribute="centerX" id="7lC-Tl-DPS"/>
                                                     <constraint firstItem="b1Z-62-uLZ" firstAttribute="leading" secondItem="HbN-ne-Okb" secondAttribute="leadingMargin" id="8lX-DO-FaU"/>
                                                     <constraint firstItem="mjs-2c-56u" firstAttribute="trailing" secondItem="HbN-ne-Okb" secondAttribute="trailingMargin" id="AAk-WK-x7j"/>
@@ -2316,6 +2332,7 @@ This might be recyclable.</string>
                                                     <constraint firstItem="ZGJ-Xx-H4h" firstAttribute="top" secondItem="ned-wO-RLS" secondAttribute="bottom" constant="16" id="afI-Qz-Mh2"/>
                                                     <constraint firstItem="b1Z-62-uLZ" firstAttribute="top" secondItem="HbN-ne-Okb" secondAttribute="topMargin" constant="16" id="gmI-pU-jae"/>
                                                     <constraint firstItem="mjs-2c-56u" firstAttribute="centerY" secondItem="Kq4-Ge-ic6" secondAttribute="centerY" id="lN2-Et-Lhx"/>
+                                                    <constraint firstItem="zxh-6l-CaA" firstAttribute="centerY" secondItem="ZGJ-Xx-H4h" secondAttribute="centerY" id="lhD-hz-74F"/>
                                                     <constraint firstItem="Kq4-Ge-ic6" firstAttribute="leading" secondItem="HbN-ne-Okb" secondAttribute="leadingMargin" id="rcv-KY-Drq"/>
                                                     <constraint firstItem="ned-wO-RLS" firstAttribute="top" secondItem="mjs-2c-56u" secondAttribute="bottom" constant="24" id="uA9-YN-gnF"/>
                                                     <constraint firstItem="mjs-2c-56u" firstAttribute="leading" secondItem="Kq4-Ge-ic6" secondAttribute="trailing" constant="8" id="uRr-Uk-f7Q"/>
@@ -2382,6 +2399,7 @@ This might be recyclable.</string>
                         <outlet property="continueButton" destination="ned-wO-RLS" id="E0k-tO-asw"/>
                         <outlet property="pandaImage" destination="Gs5-eY-1lD" id="whC-kX-zRh"/>
                         <outlet property="shareVideoButton" destination="ZGJ-Xx-H4h" id="evX-6r-QYu"/>
+                        <outlet property="shareVideoSpinner" destination="zxh-6l-CaA" id="bVD-5l-vlo"/>
                         <outlet property="uploadCompletionImage" destination="mjs-2c-56u" id="KMe-x9-MDH"/>
                         <outlet property="uploadProgressView" destination="Kq4-Ge-ic6" id="1Z8-gg-UTx"/>
                         <segue destination="qMO-TR-Wo2" kind="show" identifier="on_complete" id="I5r-2z-i0C"/>
@@ -2671,6 +2689,7 @@ You can share your scan or start a new one</string>
         <image name="Button_Inset33" width="46" height="38.333332061767578"/>
         <image name="CameraIcon" width="83.666664123535156" height="83.333335876464844"/>
         <image name="CorrectIcon" width="32" height="32.333332061767578"/>
+        <image name="Empty" width="16" height="16"/>
         <image name="HSAALogo" width="285.33334350585938" height="44"/>
         <image name="Instructions1" width="172.66667175292969" height="156"/>
         <image name="Instructions2" width="226.66667175292969" height="244.33332824707031"/>
@@ -2706,6 +2725,9 @@ You can share your scan or start a new one</string>
         </namedColor>
         <namedColor name="ButtonTextColor">
             <color red="0.99607843137254903" green="0.89411764705882357" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="Grey6">
+            <color red="0.40000000000000002" green="0.40000000000000002" blue="0.40000000000000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="TextBubbleBackground">
             <color red="0.99607843137254903" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>

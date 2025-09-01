@@ -16,6 +16,8 @@ class ReviewViewController : UIViewController, ScannerStateDelegate
     @IBOutlet weak var materialTypeTitle: UILabel!
     @IBOutlet weak var materialTypeText: UILabel!
     
+    @IBOutlet weak var segmentedImage: UIImageView?
+    
     var videoPlayer =  AVPlayerViewController()
     var looper: AVPlayerLooper?
     var shareVideoURL: URL?
@@ -44,7 +46,7 @@ class ReviewViewController : UIViewController, ScannerStateDelegate
         }
     }
     
-    func scannerVideoPreviewCreated(video: URL) {
+    func scannerVideoPreviewCreated(video: URL, previewImage: UIImage) {
         shareVideoURL = video
         
         let item = AVPlayerItem(url: video)
