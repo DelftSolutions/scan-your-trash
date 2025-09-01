@@ -2338,7 +2338,7 @@ This might be recyclable.</string>
                                                     <constraint firstItem="mjs-2c-56u" firstAttribute="leading" secondItem="Kq4-Ge-ic6" secondAttribute="trailing" constant="8" id="uRr-Uk-f7Q"/>
                                                 </constraints>
                                             </view>
-                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Panda_insufficientFeatures" translatesAutoresizingMaskIntoConstraints="NO" id="Gs5-eY-1lD">
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Panda_processing" translatesAutoresizingMaskIntoConstraints="NO" id="Gs5-eY-1lD">
                                                 <rect key="frame" x="153" y="907.99999999999989" width="320" height="368.66666666666663"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" constant="320" id="5I1-TT-X3C"/>
@@ -2695,9 +2695,9 @@ You can share your scan or start a new one</string>
         <image name="Instructions2" width="226.66667175292969" height="244.33332824707031"/>
         <image name="Instructions3" width="226.66667175292969" height="244.33332824707031"/>
         <image name="Panda_happy" width="328.33334350585938" height="378"/>
-        <image name="Panda_insufficientFeatures" width="328" height="378"/>
         <image name="Panda_normal" width="328" height="378"/>
         <image name="Panda_notAvailable" width="328" height="378"/>
+        <image name="Panda_processing" width="328.33334350585938" height="378"/>
         <image name="Panda_talk" width="328" height="378"/>
         <image name="Panda_wink_cropped" width="201.33332824707031" height="328.33334350585938"/>
         <image name="ProcessingIcon" width="32.333332061767578" height="32.333332061767578"/>
