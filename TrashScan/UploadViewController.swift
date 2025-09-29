@@ -178,7 +178,8 @@ class UploadViewController: SharableViewController {
         }
         
         if path.isConstrained {
-            let alert = UIAlertController(title: "Constrained Bandwidth", message: "This will upload this video of \(mbsize ?? 500)MB over a constrained connection. Are you sure?", preferredStyle: .alert)
+            let template = NSLocalizedString("This will upload this video of %d MB over a constrained connection. Are you sure?", comment: "")
+            let alert = UIAlertController(title: NSLocalizedString("Constrained Bandwidth", comment: ""), message: String(format: template, mbsize ?? 500), preferredStyle: .alert)
             alert.addAction(UIAlertAction(title: "OK", style: .default, handler: { (_) in
                 self.startUploadVideo()
             }))
@@ -189,11 +190,12 @@ class UploadViewController: SharableViewController {
             return
         }
         if path.isExpensive {
-            let alert = UIAlertController(title: "Expensive Bandwidth", message: "This will upload this video of \(mbsize ?? 500)MB over an expensive connection. Are you sure?", preferredStyle: .alert)
-            alert.addAction(UIAlertAction(title: "OK", style: .default, handler: { (_) in
+            let template = NSLocalizedString("This will upload this video of %d MB over an expensive connection. Are you sure?", comment: "")
+            let alert = UIAlertController(title: NSLocalizedString("Expensive Bandwidth", comment: ""), message: String(format: template, mbsize ?? 500), preferredStyle: .alert)
+            alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: { (_) in
                 self.startUploadVideo()
             }))
-            alert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: { (_) in
+            alert.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel, handler: { (_) in
                 self.failVideoUpload()
             }))
             self.present(alert, animated: true)
@@ -259,7 +261,7 @@ class UploadViewController: SharableViewController {
                 DispatchQueue.main.async {
                     self.uploadCompletionImage?.image = UIImage(named: "CorrectIcon")
                     self.pandaImage?.image = UIImage(named: "Panda_happy")
-                    self.continueButton?.setTitle("continue", for: .normal)
+                    self.continueButton?.setTitle(NSLocalizedString("continue", comment: "Upload continue button"), for: .normal)
                     self.continueButton?.isEnabled = true
                     self.uploadProgressView?.progress = 1
                 }
@@ -281,7 +283,7 @@ class UploadViewController: SharableViewController {
         uploadCompletionImage?.isHidden = false
         pandaImage?.image = UIImage(named: "Panda_notAvailable")
         
-        continueButton?.setTitle("retry upload", for: .normal)
+        continueButton?.setTitle(NSLocalizedString("retry upload", comment: "Upload retry button"), for: .normal)
         continueButton?.isEnabled = true
     }
     

@@ -69,21 +69,30 @@ class ScannerViewController: UIViewController, ScannerViewDelegate {
         self.renderView.device = MTLCreateSystemDefaultDevice()
         self.renderView.delegate = self.scanner!.visualizer
         self.scanner!.visualizer.recordButton = self.recordButton
+        #if targetEnvironment(simulator)
+        self.scanner!.visualizer.fallbackImage = UIImage(named: "BG_variant2")
+        onScannerInitialized()
+        onScannerState(state: .ready)
+        self.scanner!.visualizer.canRecord = true
+        #endif
     }
     
     @IBAction func onRecordButtonPressed(_ sender: Any) {
+        #if targetEnvironment(simulator)
+        performSegue(withIdentifier: "on_complete", sender: self)
+        #endif
         if (scanner.recording)
         {
-            recordButton.accessibilityLabel = "Record"
+            recordButton.accessibilityLabel = NSLocalizedString("Record", comment: "Record button")
             scanner.stopRecord();
         } else {
-            recordButton.accessibilityLabel = "Stop"
+            recordButton.accessibilityLabel = NSLocalizedString("Stop", comment: "Record button")
             scanner.startRecord();
         }
     }
     
     func onRecordingStartFailed() {
-        recordButton.accessibilityLabel = "Record"
+        recordButton.accessibilityLabel = NSLocalizedString("Record", comment: "Record button")
         heavyFeedbackGenerator.impactOccurred()
     }
     
@@ -117,7 +126,7 @@ class ScannerViewController: UIViewController, ScannerViewDelegate {
     }
     
     func onRecordingForciblyStopped() {
-        recordButton.accessibilityLabel = "Record"
+        recordButton.accessibilityLabel = NSLocalizedString("Record", comment: "Record button")
         lightFeedbackGenerator.impactOccurred()
     }
     
@@ -144,8 +153,8 @@ class ScannerViewController: UIViewController, ScannerViewDelegate {
         case .initializing:
             pandaHead.image = UIImage(named: "Panda_wink_cropped")
             errorIcon?.image = UIImage(named: "ProcessingIcon")
-            errorTitleLabel?.text = "Finding object"
-            errorBodyLabel?.text = "Please point the camera at the object"
+            errorTitleLabel?.text = NSLocalizedString("Finding object", comment: "Scanner state")
+            errorBodyLabel?.text = NSLocalizedString("Please point the camera at the object", comment: "")
             break
         case .ready:
             pandaHead.image = UIImage(named: "Panda_normal_cropped")
@@ -153,20 +162,20 @@ class ScannerViewController: UIViewController, ScannerViewDelegate {
         case .excessiveMotion:
             pandaHead.image = UIImage(named: "Panda_excessiveMotion_cropped")
             errorIcon?.image = UIImage(named: "WarningIcon")
-            errorTitleLabel?.text = "Too much motion"
-            errorBodyLabel?.text = "Please hold the camera steady"
+            errorTitleLabel?.text = NSLocalizedString("Too much motion", comment: "Scanner state")
+            errorBodyLabel?.text = NSLocalizedString("Please hold the camera steady", comment: "")
             break
         case .insufficientFeatures:
             pandaHead.image = UIImage(named: "Panda_insufficientFeatures_cropped")
             errorIcon?.image = UIImage(named: "WarningIcon")
-            errorTitleLabel?.text = "Unable to track the object"
-            errorBodyLabel?.text = "Try moving the object to somewhere with more contrast / light"
+            errorTitleLabel?.text = NSLocalizedString("Unable to track the object", comment: "Scanner state")
+            errorBodyLabel?.text = NSLocalizedString("Try moving the object to somewhere with more contrast / light", comment: "")
             break
         case .notAvailable, .saveFailed:
             pandaHead.image = UIImage(named: "Panda_notAvailable_cropped")
             errorIcon?.image = UIImage(named: "WarningIcon")
-            errorTitleLabel?.text = "Unable to create sample"
-            errorBodyLabel?.text = "We failed to save the sample"
+            errorTitleLabel?.text = NSLocalizedString("Unable to create sample", comment: "Scanner state")
+            errorBodyLabel?.text = NSLocalizedString("We failed to save the sample", comment: "")
             break
         }
     }

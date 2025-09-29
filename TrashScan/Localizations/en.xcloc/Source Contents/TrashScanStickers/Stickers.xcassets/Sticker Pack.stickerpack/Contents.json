@@ -1,0 +1,35 @@
+{
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  },
+  "properties" : {
+    "grid-size" : "regular"
+  },
+  "stickers" : [
+    {
+      "filename" : "Trash Panda Wink.sticker"
+    },
+    {
+      "filename" : "Trash Panda Talk.sticker"
+    },
+    {
+      "filename" : "Trash Bucket.sticker"
+    },
+    {
+      "filename" : "Trash Panda Disappointed.sticker"
+    },
+    {
+      "filename" : "Trash Panda.sticker"
+    },
+    {
+      "filename" : "Trash Panda Dizzy.sticker"
+    },
+    {
+      "filename" : "Trash Panda Happy.sticker"
+    },
+    {
+      "filename" : "Trash Panda Confused.sticker"
+    }
+  ]
+}

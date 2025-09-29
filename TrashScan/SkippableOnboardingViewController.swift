@@ -26,20 +26,20 @@ class SkippableViewController: UIViewController {
             return
         }
         
-        let alert = UIAlertController(title: "Are you sure you want to skip the instructions?", message: "You can always review the instructions by pressing ‘?’ while scanning", preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "Skip once", style: .default, handler: { _ in
+        let alert = UIAlertController(title: NSLocalizedString("Are you sure you want to skip the instructions?", comment: ""), message: NSLocalizedString("You can always review the instructions by pressing ‘?’ while scanning", comment: ""), preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: NSLocalizedString("Skip once", comment: "Skip instructions"), style: .default, handler: { _ in
             UserDefaults.standard.set(false, forKey: "skip_explainer")
 
             let view = storyboard.instantiateViewController(identifier: "scanner")
             navController.pushViewController(view, animated: true)
         }))
-        alert.addAction(UIAlertAction(title: "Always skip instructions", style: .default, handler: { _ in
+        alert.addAction(UIAlertAction(title: NSLocalizedString("Always skip instructions", comment: ""), style: .default, handler: { _ in
             UserDefaults.standard.set(true, forKey: "skip_explainer")
             
             let view = storyboard.instantiateViewController(identifier: "scanner")
             navController.pushViewController(view, animated: true)
         }))
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        alert.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: "Skip instructions"), style: .cancel))
 
         present(alert, animated: true)
     }

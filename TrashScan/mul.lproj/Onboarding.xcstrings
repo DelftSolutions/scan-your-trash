@@ -1,0 +1,1284 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "0Gr-Sl-o54.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"scan trash\"; ObjectID = \"0Gr-Sl-o54\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "scan trash"
+          }
+        }
+      }
+    },
+    "1Qh-Zo-ma8.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"no\"; ObjectID = \"1Qh-Zo-ma8\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "no"
+          }
+        }
+      }
+    },
+    "2nX-kK-WN2.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"This data is really useful for us.\"; ObjectID = \"2nX-kK-WN2\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "This data is really useful for us."
+          }
+        }
+      }
+    },
+    "3Rh-gc-bhx.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Yes\"; ObjectID = \"3Rh-gc-bhx\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Yes"
+          }
+        }
+      }
+    },
+    "3SV-jT-Tbo.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Your scan was succesful.\\nYou can share your scan or start a new one\"; ObjectID = \"3SV-jT-Tbo\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Your scan was succesful.\nYou can share your scan or start a new one"
+          }
+        }
+      }
+    },
+    "4ax-de-biy.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Your camera is currently restricted so we are unable to take samples.\"; ObjectID = \"4ax-de-biy\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Your camera is currently restricted so we are unable to take samples."
+          }
+        }
+      }
+    },
+    "4CI-Ht-IfW.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Unknown material found\"; ObjectID = \"4CI-Ht-IfW\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Unknown material found"
+          }
+        }
+      }
+    },
+    "4G9-vD-gBo.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"Tell me!\"; ObjectID = \"4G9-vD-gBo\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Tell me!"
+          }
+        }
+      }
+    },
+    "4G9-vD-gBo.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"4G9-vD-gBo\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
+          }
+        }
+      }
+    },
+    "4Wz-9d-sQ0.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"skip\"; ObjectID = \"4Wz-9d-sQ0\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "skip"
+          }
+        }
+      }
+    },
+    "6Wb-gs-iaK.title" : {
+      "comment" : "Class = \"UIViewController\"; title = \"Onboarding Init\"; ObjectID = \"6Wb-gs-iaK\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Onboarding Init"
+          }
+        }
+      }
+    },
+    "7P1-As-vFV.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Press record and move the camera around the trash while keeping the trash in the circle.\"; ObjectID = \"7P1-As-vFV\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Press record and move the camera around the trash while keeping the trash in the circle."
+          }
+        }
+      }
+    },
+    "9qT-7f-QPZ.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"Tell me!\"; ObjectID = \"9qT-7f-QPZ\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Tell me!"
+          }
+        }
+      }
+    },
+    "9qT-7f-QPZ.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"9qT-7f-QPZ\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
+          }
+        }
+      }
+    },
+    "A0x-kw-9cD.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"By permitting us to use your data for commerical research we can make our recycling systems better.\"; ObjectID = \"A0x-kw-9cD\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "By permitting us to use your data for commerical research we can make our recycling systems better."
+          }
+        }
+      }
+    },
+    "adc-ii-j7A.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Recycling symbol\"; ObjectID = \"adc-ii-j7A\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Recycling symbol"
+          }
+        }
+      }
+    },
+    "b1Z-62-uLZ.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Analyzing...\"; ObjectID = \"b1Z-62-uLZ\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Analyzing..."
+          }
+        }
+      }
+    },
+    "B2v-Ik-xPB.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"there is no recycling symbol\"; ObjectID = \"B2v-Ik-xPB\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "there is no recycling symbol"
+          }
+        }
+      }
+    },
+    "Bbo-ah-E02.title" : {
+      "comment" : "Class = \"UINavigationItem\"; title = \"Review and upload\"; ObjectID = \"Bbo-ah-E02\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Review and upload"
+          }
+        }
+      }
+    },
+    "buo-Tg-s7r.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Are you sure you want to cancel your scan?\"; ObjectID = \"buo-Tg-s7r\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Are you sure you want to cancel your scan?"
+          }
+        }
+      }
+    },
+    "bVL-BG-oBT.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"skip\"; ObjectID = \"bVL-BG-oBT\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "skip"
+          }
+        }
+      }
+    },
+    "bYs-sO-Yal.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"share your scan instead\"; ObjectID = \"bYs-sO-Yal\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "share your scan instead"
+          }
+        }
+      }
+    },
+    "CAa-HX-xnU.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"continue\"; ObjectID = \"CAa-HX-xnU\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "continue"
+          }
+        }
+      }
+    },
+    "cdm-1i-8l6.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"What number was in the middle of the icon?\"; ObjectID = \"cdm-1i-8l6\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "What number was in the middle of the icon?"
+          }
+        }
+      }
+    },
+    "cdY-Ik-dTH.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Let's review\"; ObjectID = \"cdY-Ik-dTH\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Let's review"
+          }
+        }
+      }
+    },
+    "Dqv-tC-aun.title" : {
+      "comment" : "Class = \"UINavigationItem\"; title = \"Instructions\"; ObjectID = \"Dqv-tC-aun\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Instructions"
+          }
+        }
+      }
+    },
+    "DRu-uc-UqA.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"next\"; ObjectID = \"DRu-uc-UqA\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "next"
+          }
+        }
+      }
+    },
+    "dtB-Up-ejN.title" : {
+      "comment" : "Class = \"UIViewController\"; title = \"Uploading 1\"; ObjectID = \"dtB-Up-ejN\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Uploading 1"
+          }
+        }
+      }
+    },
+    "e0R-Ll-f41.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"start a new scan!\"; ObjectID = \"e0R-Ll-f41\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "start a new scan!"
+          }
+        }
+      }
+    },
+    "e2g-87-Xse.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"submit scan\"; ObjectID = \"e2g-87-Xse\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "submit scan"
+          }
+        }
+      }
+    },
+    "Esh-Yc-dMS.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"We are trying to build a plastic sorting machine.\\nBy collecting data about your trash we can improve the algorhithms that work on seperating and properly recycling your trash\"; ObjectID = \"Esh-Yc-dMS\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "We are trying to build a plastic sorting machine.\nBy collecting data about your trash we can improve the algorhithms that work on seperating and properly recycling your trash"
+          }
+        }
+      }
+    },
+    "EUJ-uU-JIx.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"You did not give camera permission, we are unable to record samples without that.\"; ObjectID = \"EUJ-uU-JIx\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You did not give camera permission, we are unable to record samples without that."
+          }
+        }
+      }
+    },
+    "eWs-aX-B9l.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"We are going to need your camera to scan some trash. Do we have your permission to use your phone camera in this app?\"; ObjectID = \"eWs-aX-B9l\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "We are going to need your camera to scan some trash. Do we have your permission to use your phone camera in this app?"
+          }
+        }
+      }
+    },
+    "FHu-dv-gsr.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"skip\"; ObjectID = \"FHu-dv-gsr\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "skip"
+          }
+        }
+      }
+    },
+    "FHu-dv-gsr.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"FHu-dv-gsr\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
+          }
+        }
+      }
+    },
+    "gBp-dV-WIe.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Place the piece of trash you want to scan on an empty surface.\\nRemove any clutter around the trash.\"; ObjectID = \"gBp-dV-WIe\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Place the piece of trash you want to scan on an empty surface.\nRemove any clutter around the trash."
+          }
+        }
+      }
+    },
+    "gvm-DU-fUZ.title" : {
+      "comment" : "Class = \"UIViewController\"; title = \"Cancel\"; ObjectID = \"gvm-DU-fUZ\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "hNk-Rz-Oze.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"yes\"; ObjectID = \"hNk-Rz-Oze\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "yes"
+          }
+        }
+      }
+    },
+    "hWB-Ra-bws.title" : {
+      "comment" : "Class = \"UIViewController\"; title = \"Onboarding 3\"; ObjectID = \"hWB-Ra-bws\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Onboarding 3"
+          }
+        }
+      }
+    },
+    "i2Y-WD-ypY.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"take a picture\"; ObjectID = \"i2Y-WD-ypY\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "take a picture"
+          }
+        }
+      }
+    },
+    "ict-v4-Oc0.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"This device has been configured to limit camera usage.\"; ObjectID = \"ict-v4-Oc0\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "This device has been configured to limit camera usage."
+          }
+        }
+      }
+    },
+    "It6-sa-fPB.title" : {
+      "comment" : "Class = \"UIBarButtonItem\"; title = \"Cancel\"; ObjectID = \"It6-sa-fPB\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "Ivx-f2-TNQ.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Please point the camera at the object\"; ObjectID = \"Ivx-f2-TNQ\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Please point the camera at the object"
+          }
+        }
+      }
+    },
+    "jYa-Iy-H7p.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Great work! Review your video\"; ObjectID = \"jYa-Iy-H7p\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Great work! Review your video"
+          }
+        }
+      }
+    },
+    "Kbp-ni-iSK.title" : {
+      "comment" : "Class = \"UINavigationItem\"; title = \"Review and upload\"; ObjectID = \"Kbp-ni-iSK\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Review and upload"
+          }
+        }
+      }
+    },
+    "KhC-aJ-4HZ.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Please talk to your device administrator to enable camera access.\"; ObjectID = \"KhC-aJ-4HZ\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Please talk to your device administrator to enable camera access."
+          }
+        }
+      }
+    },
+    "kqu-8b-vO7.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Hold your phone around 30cm from the trash. The object will light up with green dots.\"; ObjectID = \"kqu-8b-vO7\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Hold your phone around 30cm from the trash. The object will light up with green dots."
+          }
+        }
+      }
+    },
+    "KRY-Ss-QfK.title" : {
+      "comment" : "Class = \"UINavigationItem\"; title = \"Instructions\"; ObjectID = \"KRY-Ss-QfK\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Instructions"
+          }
+        }
+      }
+    },
+    "ks0-zy-MsN.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"learn more about ScanYourTrash\"; ObjectID = \"ks0-zy-MsN\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "learn more about ScanYourTrash"
+          }
+        }
+      }
+    },
+    "kt4-Rv-vbl.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"throw away my scan\"; ObjectID = \"kt4-Rv-vbl\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "throw away my scan"
+          }
+        }
+      }
+    },
+    "LcX-IA-g0T.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"visit website\"; ObjectID = \"LcX-IA-g0T\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "visit website"
+          }
+        }
+      }
+    },
+    "lj1-Ha-BBy.title" : {
+      "comment" : "Class = \"UIViewController\"; title = \"About Scan Your Trash\"; ObjectID = \"lj1-Ha-BBy\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "About Scan Your Trash"
+          }
+        }
+      }
+    },
+    "lL1-p5-Rjw.title" : {
+      "comment" : "Class = \"UINavigationItem\"; title = \"Instructions\"; ObjectID = \"lL1-p5-Rjw\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Instructions"
+          }
+        }
+      }
+    },
+    "MO3-0Z-iX8.title" : {
+      "comment" : "Class = \"UINavigationItem\"; title = \"Analyse and upload\"; ObjectID = \"MO3-0Z-iX8\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Analyse and upload"
+          }
+        }
+      }
+    },
+    "MoK-O5-e7f.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"skip\"; ObjectID = \"MoK-O5-e7f\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "skip"
+          }
+        }
+      }
+    },
+    "MoK-O5-e7f.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"MoK-O5-e7f\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
+          }
+        }
+      }
+    },
+    "Mwf-TP-pOs.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"there is no recycling logo\"; ObjectID = \"Mwf-TP-pOs\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "there is no recycling logo"
+          }
+        }
+      }
+    },
+    "MXb-CI-1LA.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"continue\"; ObjectID = \"MXb-CI-1LA\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "continue"
+          }
+        }
+      }
+    },
+    "mz5-NX-sK2.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Looks like you found an unknown material.\\n\\nThis might be recyclable.\"; ObjectID = \"mz5-NX-sK2\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Looks like you found an unknown material.\n\nThis might be recyclable."
+          }
+        }
+      }
+    },
+    "ned-wO-RLS.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"continue\"; ObjectID = \"ned-wO-RLS\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "continue"
+          }
+        }
+      }
+    },
+    "NGM-qa-jmG.title" : {
+      "comment" : "Class = \"UINavigationItem\"; title = \"Instructions\"; ObjectID = \"NGM-qa-jmG\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Instructions"
+          }
+        }
+      }
+    },
+    "oeB-Ed-cxO.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"We would like to store the rough location of the trash you find.\"; ObjectID = \"oeB-Ed-cxO\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "We would like to store the rough location of the trash you find."
+          }
+        }
+      }
+    },
+    "ohr-ea-TvJ.title" : {
+      "comment" : "Class = \"UIBarButtonItem\"; title = \"Help\"; ObjectID = \"ohr-ea-TvJ\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Help"
+          }
+        }
+      }
+    },
+    "oQT-7V-PWo.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"skip\"; ObjectID = \"oQT-7V-PWo\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "skip"
+          }
+        }
+      }
+    },
+    "oZT-N2-qPp.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"tell me\"; ObjectID = \"oZT-N2-qPp\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "tell me"
+          }
+        }
+      }
+    },
+    "pAD-NM-rYR.title" : {
+      "comment" : "Class = \"UIViewController\"; title = \"Uploading 2\"; ObjectID = \"pAD-NM-rYR\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Uploading 2"
+          }
+        }
+      }
+    },
+    "Plu-eq-22U.title" : {
+      "comment" : "Class = \"UINavigationItem\"; title = \"Done\"; ObjectID = \"Plu-eq-22U\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "pRu-2Y-Og4.accessibilityLabel" : {
+      "comment" : "Class = \"UIImageView\"; accessibilityLabel = \"Scan Your Trash\"; ObjectID = \"pRu-2Y-Og4\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Scan Your Trash"
+          }
+        }
+      }
+    },
+    "Qca-fZ-lY0.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"continue\"; ObjectID = \"Qca-fZ-lY0\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "continue"
+          }
+        }
+      }
+    },
+    "qjN-ft-qWQ.title" : {
+      "comment" : "Class = \"UIViewController\"; title = \"Uploading 4\"; ObjectID = \"qjN-ft-qWQ\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Uploading 4"
+          }
+        }
+      }
+    },
+    "qln-Z8-TKF.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"next\"; ObjectID = \"qln-Z8-TKF\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "next"
+          }
+        }
+      }
+    },
+    "qMO-TR-Wo2.title" : {
+      "comment" : "Class = \"UIViewController\"; title = \"Uploading 7\"; ObjectID = \"qMO-TR-Wo2\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Uploading 7"
+          }
+        }
+      }
+    },
+    "qqS-Ia-A5c.placeholder" : {
+      "comment" : "Class = \"UITextField\"; placeholder = \"42\"; ObjectID = \"qqS-Ia-A5c\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "42"
+          }
+        }
+      }
+    },
+    "Qt4-gc-zIp.title" : {
+      "comment" : "Class = \"UIViewController\"; title = \"Onboarding 2\"; ObjectID = \"Qt4-gc-zIp\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Onboarding 2"
+          }
+        }
+      }
+    },
+    "R1j-Ys-Zju.title" : {
+      "comment" : "Class = \"UIViewController\"; title = \"Uploading 3\"; ObjectID = \"R1j-Ys-Zju\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Uploading 3"
+          }
+        }
+      }
+    },
+    "R5A-l6-IPe.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"This recording can be used for commercial purposes\"; ObjectID = \"R5A-l6-IPe\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "This recording can be used for commercial purposes"
+          }
+        }
+      }
+    },
+    "rBu-GS-086.title" : {
+      "comment" : "Class = \"UINavigationItem\"; title = \"Review and upload\"; ObjectID = \"rBu-GS-086\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Review and upload"
+          }
+        }
+      }
+    },
+    "RCD-eG-U6J.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"You have not approved us to use the camera.\"; ObjectID = \"RCD-eG-U6J\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You have not approved us to use the camera."
+          }
+        }
+      }
+    },
+    "rIC-ln-qBE.title" : {
+      "comment" : "Class = \"UINavigationItem\"; title = \"Analyse and upload\"; ObjectID = \"rIC-ln-qBE\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Analyse and upload"
+          }
+        }
+      }
+    },
+    "rM7-Oy-jgS.title" : {
+      "comment" : "Class = \"UINavigationItem\"; title = \"Review and upload\"; ObjectID = \"rM7-Oy-jgS\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Review and upload"
+          }
+        }
+      }
+    },
+    "rQ6-RQ-7yY.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"next\"; ObjectID = \"rQ6-RQ-7yY\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "next"
+          }
+        }
+      }
+    },
+    "Rw8-tU-bpw.title" : {
+      "comment" : "Class = \"UIViewController\"; title = \"Uploading 6\"; ObjectID = \"Rw8-tU-bpw\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Uploading 6"
+          }
+        }
+      }
+    },
+    "SOQ-7H-FaY.title" : {
+      "comment" : "Class = \"UINavigationItem\"; title = \"About Scan Your Trash\"; ObjectID = \"SOQ-7H-FaY\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "About Scan Your Trash"
+          }
+        }
+      }
+    },
+    "SYh-ps-KDC.accessibilityLabel" : {
+      "comment" : "Class = \"UIView\"; accessibilityLabel = \"Record\"; ObjectID = \"SYh-ps-KDC\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Record"
+          }
+        }
+      }
+    },
+    "tG5-lj-8Sp.title" : {
+      "comment" : "Class = \"UIViewController\"; title = \"Onboarding 1\"; ObjectID = \"tG5-lj-8Sp\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Onboarding 1"
+          }
+        }
+      }
+    },
+    "TTj-Pv-h0L.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"next\"; ObjectID = \"TTj-Pv-h0L\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "next"
+          }
+        }
+      }
+    },
+    "ttq-dE-rUD.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"retake video\"; ObjectID = \"ttq-dE-rUD\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "retake video"
+          }
+        }
+      }
+    },
+    "Twd-WE-LNY.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"skip\"; ObjectID = \"Twd-WE-LNY\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "skip"
+          }
+        }
+      }
+    },
+    "UaX-KN-DgP.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Great, you are almost ready to start scanning!\"; ObjectID = \"UaX-KN-DgP\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Great, you are almost ready to start scanning!"
+          }
+        }
+      }
+    },
+    "uvJ-HS-Jbr.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Go to settings to fix this:\"; ObjectID = \"uvJ-HS-Jbr\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Go to settings to fix this:"
+          }
+        }
+      }
+    },
+    "Vm0-Tx-HJ4.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"But first, we need to review some rules that will make you a better trash scanner\"; ObjectID = \"Vm0-Tx-HJ4\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "But first, we need to review some rules that will make you a better trash scanner"
+          }
+        }
+      }
+    },
+    "vPQ-xc-6Vt.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"open settings\"; ObjectID = \"vPQ-xc-6Vt\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "open settings"
+          }
+        }
+      }
+    },
+    "Vpy-Zo-m9v.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Your scan is useful!\"; ObjectID = \"Vpy-Zo-m9v\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Your scan is useful!"
+          }
+        }
+      }
+    },
+    "XBA-On-hYY.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Go to settings to fix this:\"; ObjectID = \"XBA-On-hYY\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Go to settings to fix this:"
+          }
+        }
+      }
+    },
+    "XDw-6y-AkX.title" : {
+      "comment" : "Class = \"UIBarButtonItem\"; title = \"Cancel\"; ObjectID = \"XDw-6y-AkX\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "xpn-7f-pZU.title" : {
+      "comment" : "Class = \"UINavigationItem\"; title = \"Cancel\"; ObjectID = \"xpn-7f-pZU\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "xWx-kJ-F1b.title" : {
+      "comment" : "Class = \"UIViewController\"; title = \"Uploading 5\"; ObjectID = \"xWx-kJ-F1b\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Uploading 5"
+          }
+        }
+      }
+    },
+    "YaS-Ze-Kd6.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Would that be ok?\"; ObjectID = \"YaS-Ze-Kd6\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Would that be ok?"
+          }
+        }
+      }
+    },
+    "yRm-e9-8wd.title" : {
+      "comment" : "Class = \"UIViewController\"; title = \"Home\"; ObjectID = \"yRm-e9-8wd\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Home"
+          }
+        }
+      }
+    },
+    "z8U-az-rzg.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"share your scan\"; ObjectID = \"z8U-az-rzg\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "share your scan"
+          }
+        }
+      }
+    },
+    "zcj-9p-qnz.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Uploading...\"; ObjectID = \"zcj-9p-qnz\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Uploading..."
+          }
+        }
+      }
+    },
+    "ZCS-Zu-Cpe.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Finding object\"; ObjectID = \"ZCS-Zu-Cpe\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Finding object"
+          }
+        }
+      }
+    },
+    "zeG-pt-I1A.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Recycling number\"; ObjectID = \"zeG-pt-I1A\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Recycling number"
+          }
+        }
+      }
+    },
+    "zfG-sp-msn.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"If you want to take samples, open settings and allow camera usage\"; ObjectID = \"zfG-sp-msn\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "If you want to take samples, open settings and allow camera usage"
+          }
+        }
+      }
+    },
+    "ZGJ-Xx-H4h.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"share your scan\"; ObjectID = \"ZGJ-Xx-H4h\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "share your scan"
+          }
+        }
+      }
+    },
+    "zLI-8V-L5D.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Look for a recycling symbol on the trash. it will look a little like this with a number in the center.\"; ObjectID = \"zLI-8V-L5D\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Look for a recycling symbol on the trash. it will look a little like this with a number in the center."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.1"
+}

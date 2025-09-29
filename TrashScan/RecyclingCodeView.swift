@@ -84,14 +84,18 @@ import UIKit
     
     func updateAccessibilityLabel() {
         if recyclingIdentifier == "" && recyclingCode == "" {
-            accessibilityLabel = "Empty recycling logo"
+            accessibilityLabel = NSLocalizedString("Empty recycling logo", comment: "")
         } else {
             if recyclingIdentifier != "" && recyclingCode != "" {
-                accessibilityLabel = "Recycling code with number \(recyclingCode) and identifier \(recyclingIdentifier)"
+                let accessibilityTemplate = NSLocalizedString("Recycling code with number %@ and identifier %@", comment: "")
+                
+                accessibilityLabel = String(format: accessibilityTemplate, recyclingCode, recyclingIdentifier)
             } else if recyclingIdentifier != "" {
-                accessibilityLabel = "Recycling code with identifier \(recyclingIdentifier)"
+                let accessibilityTemplate = NSLocalizedString("Recycling code with identifier %@", comment: "")
+                accessibilityLabel = String(format: accessibilityTemplate, recyclingIdentifier)
             } else {
-                accessibilityLabel = "Recycling code with number \(recyclingCode)"
+                let accessibilityTemplate = NSLocalizedString("Recycling code with number %@", comment: "")
+                accessibilityLabel = String(format: accessibilityTemplate, recyclingCode)
             }
         }
     }

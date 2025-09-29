@@ -1,0 +1,1062 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.2" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 http://docs.oasis-open.org/xliff/v1.2/os/xliff-core-1.2-strict.xsd">
+  <file original="TrashScan/Base.lproj/Onboarding.storyboard" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.0.1" build-num="17A400"/>
+    </header>
+    <body>
+      <trans-unit id="0Gr-Sl-o54.normalTitle" xml:space="preserve">
+        <source>scan trash</source>
+        <target state="new">scan trash</target>
+        <note>Class = "UIButton"; normalTitle = "scan trash"; ObjectID = "0Gr-Sl-o54";</note>
+      </trans-unit>
+      <trans-unit id="1Qh-Zo-ma8.normalTitle" xml:space="preserve">
+        <source>no</source>
+        <target state="new">no</target>
+        <note>Class = "UIButton"; normalTitle = "no"; ObjectID = "1Qh-Zo-ma8";</note>
+      </trans-unit>
+      <trans-unit id="2nX-kK-WN2.text" xml:space="preserve">
+        <source>This data is really useful for us.</source>
+        <target state="new">This data is really useful for us.</target>
+        <note>Class = "UILabel"; text = "This data is really useful for us."; ObjectID = "2nX-kK-WN2";</note>
+      </trans-unit>
+      <trans-unit id="3Rh-gc-bhx.normalTitle" xml:space="preserve">
+        <source>Yes</source>
+        <target state="new">Yes</target>
+        <note>Class = "UIButton"; normalTitle = "Yes"; ObjectID = "3Rh-gc-bhx";</note>
+      </trans-unit>
+      <trans-unit id="3SV-jT-Tbo.text" xml:space="preserve">
+        <source>Your scan was succesful.
+You can share your scan or start a new one</source>
+        <target state="new">Your scan was succesful.
+You can share your scan or start a new one</target>
+        <note>Class = "UILabel"; text = "Your scan was succesful.\nYou can share your scan or start a new one"; ObjectID = "3SV-jT-Tbo";</note>
+      </trans-unit>
+      <trans-unit id="4CI-Ht-IfW.text" xml:space="preserve">
+        <source>Unknown material found</source>
+        <target state="new">Unknown material found</target>
+        <note>Class = "UILabel"; text = "Unknown material found"; ObjectID = "4CI-Ht-IfW";</note>
+      </trans-unit>
+      <trans-unit id="4G9-vD-gBo.configuration.title" xml:space="preserve">
+        <source>Tell me!</source>
+        <target state="new">Tell me!</target>
+        <note>Class = "UIButton"; configuration.title = "Tell me!"; ObjectID = "4G9-vD-gBo";</note>
+      </trans-unit>
+      <trans-unit id="4G9-vD-gBo.normalTitle" xml:space="preserve">
+        <source>Button</source>
+        <target state="new">Button</target>
+        <note>Class = "UIButton"; normalTitle = "Button"; ObjectID = "4G9-vD-gBo";</note>
+      </trans-unit>
+      <trans-unit id="4Wz-9d-sQ0.normalTitle" xml:space="preserve">
+        <source>skip</source>
+        <target state="new">skip</target>
+        <note>Class = "UIButton"; normalTitle = "skip"; ObjectID = "4Wz-9d-sQ0";</note>
+      </trans-unit>
+      <trans-unit id="4ax-de-biy.text" xml:space="preserve">
+        <source>Your camera is currently restricted so we are unable to take samples.</source>
+        <target state="new">Your camera is currently restricted so we are unable to take samples.</target>
+        <note>Class = "UILabel"; text = "Your camera is currently restricted so we are unable to take samples."; ObjectID = "4ax-de-biy";</note>
+      </trans-unit>
+      <trans-unit id="6Wb-gs-iaK.title" xml:space="preserve">
+        <source>Onboarding Init</source>
+        <target state="new">Onboarding Init</target>
+        <note>Class = "UIViewController"; title = "Onboarding Init"; ObjectID = "6Wb-gs-iaK";</note>
+      </trans-unit>
+      <trans-unit id="7P1-As-vFV.text" xml:space="preserve">
+        <source>Press record and move the camera around the trash while keeping the trash in the circle.</source>
+        <target state="new">Press record and move the camera around the trash while keeping the trash in the circle.</target>
+        <note>Class = "UILabel"; text = "Press record and move the camera around the trash while keeping the trash in the circle."; ObjectID = "7P1-As-vFV";</note>
+      </trans-unit>
+      <trans-unit id="9qT-7f-QPZ.configuration.title" xml:space="preserve">
+        <source>Tell me!</source>
+        <target state="new">Tell me!</target>
+        <note>Class = "UIButton"; configuration.title = "Tell me!"; ObjectID = "9qT-7f-QPZ";</note>
+      </trans-unit>
+      <trans-unit id="9qT-7f-QPZ.normalTitle" xml:space="preserve">
+        <source>Button</source>
+        <target state="new">Button</target>
+        <note>Class = "UIButton"; normalTitle = "Button"; ObjectID = "9qT-7f-QPZ";</note>
+      </trans-unit>
+      <trans-unit id="A0x-kw-9cD.text" xml:space="preserve">
+        <source>By permitting us to use your data for commerical research we can make our recycling systems better.</source>
+        <target state="new">By permitting us to use your data for commerical research we can make our recycling systems better.</target>
+        <note>Class = "UILabel"; text = "By permitting us to use your data for commerical research we can make our recycling systems better."; ObjectID = "A0x-kw-9cD";</note>
+      </trans-unit>
+      <trans-unit id="B2v-Ik-xPB.normalTitle" xml:space="preserve">
+        <source>there is no recycling symbol</source>
+        <target state="new">there is no recycling symbol</target>
+        <note>Class = "UIButton"; normalTitle = "there is no recycling symbol"; ObjectID = "B2v-Ik-xPB";</note>
+      </trans-unit>
+      <trans-unit id="Bbo-ah-E02.title" xml:space="preserve">
+        <source>Review and upload</source>
+        <target state="new">Review and upload</target>
+        <note>Class = "UINavigationItem"; title = "Review and upload"; ObjectID = "Bbo-ah-E02";</note>
+      </trans-unit>
+      <trans-unit id="CAa-HX-xnU.normalTitle" xml:space="preserve">
+        <source>continue</source>
+        <target state="new">continue</target>
+        <note>Class = "UIButton"; normalTitle = "continue"; ObjectID = "CAa-HX-xnU";</note>
+      </trans-unit>
+      <trans-unit id="DRu-uc-UqA.normalTitle" xml:space="preserve">
+        <source>next</source>
+        <target state="new">next</target>
+        <note>Class = "UIButton"; normalTitle = "next"; ObjectID = "DRu-uc-UqA";</note>
+      </trans-unit>
+      <trans-unit id="Dqv-tC-aun.title" xml:space="preserve">
+        <source>Instructions</source>
+        <target state="new">Instructions</target>
+        <note>Class = "UINavigationItem"; title = "Instructions"; ObjectID = "Dqv-tC-aun";</note>
+      </trans-unit>
+      <trans-unit id="EUJ-uU-JIx.text" xml:space="preserve">
+        <source>You did not give camera permission, we are unable to record samples without that.</source>
+        <target state="new">You did not give camera permission, we are unable to record samples without that.</target>
+        <note>Class = "UILabel"; text = "You did not give camera permission, we are unable to record samples without that."; ObjectID = "EUJ-uU-JIx";</note>
+      </trans-unit>
+      <trans-unit id="Esh-Yc-dMS.text" xml:space="preserve">
+        <source>We are trying to build a plastic sorting machine.
+By collecting data about your trash we can improve the algorhithms that work on seperating and properly recycling your trash</source>
+        <target state="new">We are trying to build a plastic sorting machine.
+By collecting data about your trash we can improve the algorhithms that work on seperating and properly recycling your trash</target>
+        <note>Class = "UILabel"; text = "We are trying to build a plastic sorting machine.\nBy collecting data about your trash we can improve the algorhithms that work on seperating and properly recycling your trash"; ObjectID = "Esh-Yc-dMS";</note>
+      </trans-unit>
+      <trans-unit id="FHu-dv-gsr.configuration.title" xml:space="preserve">
+        <source>skip</source>
+        <target state="new">skip</target>
+        <note>Class = "UIButton"; configuration.title = "skip"; ObjectID = "FHu-dv-gsr";</note>
+      </trans-unit>
+      <trans-unit id="FHu-dv-gsr.normalTitle" xml:space="preserve">
+        <source>Button</source>
+        <target state="new">Button</target>
+        <note>Class = "UIButton"; normalTitle = "Button"; ObjectID = "FHu-dv-gsr";</note>
+      </trans-unit>
+      <trans-unit id="It6-sa-fPB.title" xml:space="preserve">
+        <source>Cancel</source>
+        <target state="new">Cancel</target>
+        <note>Class = "UIBarButtonItem"; title = "Cancel"; ObjectID = "It6-sa-fPB";</note>
+      </trans-unit>
+      <trans-unit id="Ivx-f2-TNQ.text" xml:space="preserve">
+        <source>Please point the camera at the object</source>
+        <target state="new">Please point the camera at the object</target>
+        <note>Class = "UILabel"; text = "Please point the camera at the object"; ObjectID = "Ivx-f2-TNQ";</note>
+      </trans-unit>
+      <trans-unit id="KRY-Ss-QfK.title" xml:space="preserve">
+        <source>Instructions</source>
+        <target state="new">Instructions</target>
+        <note>Class = "UINavigationItem"; title = "Instructions"; ObjectID = "KRY-Ss-QfK";</note>
+      </trans-unit>
+      <trans-unit id="Kbp-ni-iSK.title" xml:space="preserve">
+        <source>Review and upload</source>
+        <target state="new">Review and upload</target>
+        <note>Class = "UINavigationItem"; title = "Review and upload"; ObjectID = "Kbp-ni-iSK";</note>
+      </trans-unit>
+      <trans-unit id="KhC-aJ-4HZ.text" xml:space="preserve">
+        <source>Please talk to your device administrator to enable camera access.</source>
+        <target state="new">Please talk to your device administrator to enable camera access.</target>
+        <note>Class = "UILabel"; text = "Please talk to your device administrator to enable camera access."; ObjectID = "KhC-aJ-4HZ";</note>
+      </trans-unit>
+      <trans-unit id="LcX-IA-g0T.normalTitle" xml:space="preserve">
+        <source>visit website</source>
+        <target state="new">visit website</target>
+        <note>Class = "UIButton"; normalTitle = "visit website"; ObjectID = "LcX-IA-g0T";</note>
+      </trans-unit>
+      <trans-unit id="MO3-0Z-iX8.title" xml:space="preserve">
+        <source>Analyse and upload</source>
+        <target state="new">Analyse and upload</target>
+        <note>Class = "UINavigationItem"; title = "Analyse and upload"; ObjectID = "MO3-0Z-iX8";</note>
+      </trans-unit>
+      <trans-unit id="MXb-CI-1LA.normalTitle" xml:space="preserve">
+        <source>continue</source>
+        <target state="new">continue</target>
+        <note>Class = "UIButton"; normalTitle = "continue"; ObjectID = "MXb-CI-1LA";</note>
+      </trans-unit>
+      <trans-unit id="MoK-O5-e7f.configuration.title" xml:space="preserve">
+        <source>skip</source>
+        <target state="new">skip</target>
+        <note>Class = "UIButton"; configuration.title = "skip"; ObjectID = "MoK-O5-e7f";</note>
+      </trans-unit>
+      <trans-unit id="MoK-O5-e7f.normalTitle" xml:space="preserve">
+        <source>Button</source>
+        <target state="new">Button</target>
+        <note>Class = "UIButton"; normalTitle = "Button"; ObjectID = "MoK-O5-e7f";</note>
+      </trans-unit>
+      <trans-unit id="Mwf-TP-pOs.normalTitle" xml:space="preserve">
+        <source>there is no recycling logo</source>
+        <target state="new">there is no recycling logo</target>
+        <note>Class = "UIButton"; normalTitle = "there is no recycling logo"; ObjectID = "Mwf-TP-pOs";</note>
+      </trans-unit>
+      <trans-unit id="NGM-qa-jmG.title" xml:space="preserve">
+        <source>Instructions</source>
+        <target state="new">Instructions</target>
+        <note>Class = "UINavigationItem"; title = "Instructions"; ObjectID = "NGM-qa-jmG";</note>
+      </trans-unit>
+      <trans-unit id="Plu-eq-22U.title" xml:space="preserve">
+        <source>Done</source>
+        <target state="new">Done</target>
+        <note>Class = "UINavigationItem"; title = "Done"; ObjectID = "Plu-eq-22U";</note>
+      </trans-unit>
+      <trans-unit id="Qca-fZ-lY0.normalTitle" xml:space="preserve">
+        <source>continue</source>
+        <target state="new">continue</target>
+        <note>Class = "UIButton"; normalTitle = "continue"; ObjectID = "Qca-fZ-lY0";</note>
+      </trans-unit>
+      <trans-unit id="Qt4-gc-zIp.title" xml:space="preserve">
+        <source>Onboarding 2</source>
+        <target state="new">Onboarding 2</target>
+        <note>Class = "UIViewController"; title = "Onboarding 2"; ObjectID = "Qt4-gc-zIp";</note>
+      </trans-unit>
+      <trans-unit id="R1j-Ys-Zju.title" xml:space="preserve">
+        <source>Uploading 3</source>
+        <target state="new">Uploading 3</target>
+        <note>Class = "UIViewController"; title = "Uploading 3"; ObjectID = "R1j-Ys-Zju";</note>
+      </trans-unit>
+      <trans-unit id="R5A-l6-IPe.text" xml:space="preserve">
+        <source>This recording can be used for commercial purposes</source>
+        <target state="new">This recording can be used for commercial purposes</target>
+        <note>Class = "UILabel"; text = "This recording can be used for commercial purposes"; ObjectID = "R5A-l6-IPe";</note>
+      </trans-unit>
+      <trans-unit id="RCD-eG-U6J.text" xml:space="preserve">
+        <source>You have not approved us to use the camera.</source>
+        <target state="new">You have not approved us to use the camera.</target>
+        <note>Class = "UILabel"; text = "You have not approved us to use the camera."; ObjectID = "RCD-eG-U6J";</note>
+      </trans-unit>
+      <trans-unit id="Rw8-tU-bpw.title" xml:space="preserve">
+        <source>Uploading 6</source>
+        <target state="new">Uploading 6</target>
+        <note>Class = "UIViewController"; title = "Uploading 6"; ObjectID = "Rw8-tU-bpw";</note>
+      </trans-unit>
+      <trans-unit id="SOQ-7H-FaY.title" xml:space="preserve">
+        <source>About Scan Your Trash</source>
+        <target state="new">About Scan Your Trash</target>
+        <note>Class = "UINavigationItem"; title = "About Scan Your Trash"; ObjectID = "SOQ-7H-FaY";</note>
+      </trans-unit>
+      <trans-unit id="SYh-ps-KDC.accessibilityLabel" xml:space="preserve">
+        <source>Record</source>
+        <target state="new">Record</target>
+        <note>Class = "UIView"; accessibilityLabel = "Record"; ObjectID = "SYh-ps-KDC";</note>
+      </trans-unit>
+      <trans-unit id="TTj-Pv-h0L.normalTitle" xml:space="preserve">
+        <source>next</source>
+        <target state="new">next</target>
+        <note>Class = "UIButton"; normalTitle = "next"; ObjectID = "TTj-Pv-h0L";</note>
+      </trans-unit>
+      <trans-unit id="Twd-WE-LNY.normalTitle" xml:space="preserve">
+        <source>skip</source>
+        <target state="new">skip</target>
+        <note>Class = "UIButton"; normalTitle = "skip"; ObjectID = "Twd-WE-LNY";</note>
+      </trans-unit>
+      <trans-unit id="UaX-KN-DgP.text" xml:space="preserve">
+        <source>Great, you are almost ready to start scanning!</source>
+        <target state="new">Great, you are almost ready to start scanning!</target>
+        <note>Class = "UILabel"; text = "Great, you are almost ready to start scanning!"; ObjectID = "UaX-KN-DgP";</note>
+      </trans-unit>
+      <trans-unit id="Vm0-Tx-HJ4.text" xml:space="preserve">
+        <source>But first, we need to review some rules that will make you a better trash scanner</source>
+        <target state="new">But first, we need to review some rules that will make you a better trash scanner</target>
+        <note>Class = "UILabel"; text = "But first, we need to review some rules that will make you a better trash scanner"; ObjectID = "Vm0-Tx-HJ4";</note>
+      </trans-unit>
+      <trans-unit id="Vpy-Zo-m9v.text" xml:space="preserve">
+        <source>Your scan is useful!</source>
+        <target state="new">Your scan is useful!</target>
+        <note>Class = "UILabel"; text = "Your scan is useful!"; ObjectID = "Vpy-Zo-m9v";</note>
+      </trans-unit>
+      <trans-unit id="XBA-On-hYY.text" xml:space="preserve">
+        <source>Go to settings to fix this:</source>
+        <target state="new">Go to settings to fix this:</target>
+        <note>Class = "UILabel"; text = "Go to settings to fix this:"; ObjectID = "XBA-On-hYY";</note>
+      </trans-unit>
+      <trans-unit id="XDw-6y-AkX.title" xml:space="preserve">
+        <source>Cancel</source>
+        <target state="new">Cancel</target>
+        <note>Class = "UIBarButtonItem"; title = "Cancel"; ObjectID = "XDw-6y-AkX";</note>
+      </trans-unit>
+      <trans-unit id="YaS-Ze-Kd6.text" xml:space="preserve">
+        <source>Would that be ok?</source>
+        <target state="new">Would that be ok?</target>
+        <note>Class = "UILabel"; text = "Would that be ok?"; ObjectID = "YaS-Ze-Kd6";</note>
+      </trans-unit>
+      <trans-unit id="ZCS-Zu-Cpe.text" xml:space="preserve">
+        <source>Finding object</source>
+        <target state="new">Finding object</target>
+        <note>Class = "UILabel"; text = "Finding object"; ObjectID = "ZCS-Zu-Cpe";</note>
+      </trans-unit>
+      <trans-unit id="ZGJ-Xx-H4h.normalTitle" xml:space="preserve">
+        <source>share your scan</source>
+        <target state="new">share your scan</target>
+        <note>Class = "UIButton"; normalTitle = "share your scan"; ObjectID = "ZGJ-Xx-H4h";</note>
+      </trans-unit>
+      <trans-unit id="adc-ii-j7A.text" xml:space="preserve">
+        <source>Recycling symbol</source>
+        <target state="new">Recycling symbol</target>
+        <note>Class = "UILabel"; text = "Recycling symbol"; ObjectID = "adc-ii-j7A";</note>
+      </trans-unit>
+      <trans-unit id="b1Z-62-uLZ.text" xml:space="preserve">
+        <source>Analyzing...</source>
+        <target state="new">Analyzing...</target>
+        <note>Class = "UILabel"; text = "Analyzing..."; ObjectID = "b1Z-62-uLZ";</note>
+      </trans-unit>
+      <trans-unit id="bVL-BG-oBT.normalTitle" xml:space="preserve">
+        <source>skip</source>
+        <target state="new">skip</target>
+        <note>Class = "UIButton"; normalTitle = "skip"; ObjectID = "bVL-BG-oBT";</note>
+      </trans-unit>
+      <trans-unit id="bYs-sO-Yal.normalTitle" xml:space="preserve">
+        <source>share your scan instead</source>
+        <target state="new">share your scan instead</target>
+        <note>Class = "UIButton"; normalTitle = "share your scan instead"; ObjectID = "bYs-sO-Yal";</note>
+      </trans-unit>
+      <trans-unit id="buo-Tg-s7r.text" xml:space="preserve">
+        <source>Are you sure you want to cancel your scan?</source>
+        <target state="new">Are you sure you want to cancel your scan?</target>
+        <note>Class = "UILabel"; text = "Are you sure you want to cancel your scan?"; ObjectID = "buo-Tg-s7r";</note>
+      </trans-unit>
+      <trans-unit id="cdY-Ik-dTH.text" xml:space="preserve">
+        <source>Let's review</source>
+        <target state="new">Let's review</target>
+        <note>Class = "UILabel"; text = "Let's review"; ObjectID = "cdY-Ik-dTH";</note>
+      </trans-unit>
+      <trans-unit id="cdm-1i-8l6.text" xml:space="preserve">
+        <source>What number was in the middle of the icon?</source>
+        <target state="new">What number was in the middle of the icon?</target>
+        <note>Class = "UILabel"; text = "What number was in the middle of the icon?"; ObjectID = "cdm-1i-8l6";</note>
+      </trans-unit>
+      <trans-unit id="dtB-Up-ejN.title" xml:space="preserve">
+        <source>Uploading 1</source>
+        <target state="new">Uploading 1</target>
+        <note>Class = "UIViewController"; title = "Uploading 1"; ObjectID = "dtB-Up-ejN";</note>
+      </trans-unit>
+      <trans-unit id="e0R-Ll-f41.normalTitle" xml:space="preserve">
+        <source>start a new scan!</source>
+        <target state="new">start a new scan!</target>
+        <note>Class = "UIButton"; normalTitle = "start a new scan!"; ObjectID = "e0R-Ll-f41";</note>
+      </trans-unit>
+      <trans-unit id="e2g-87-Xse.normalTitle" xml:space="preserve">
+        <source>submit scan</source>
+        <target state="new">submit scan</target>
+        <note>Class = "UIButton"; normalTitle = "submit scan"; ObjectID = "e2g-87-Xse";</note>
+      </trans-unit>
+      <trans-unit id="eWs-aX-B9l.text" xml:space="preserve">
+        <source>We are going to need your camera to scan some trash. Do we have your permission to use your phone camera in this app?</source>
+        <target state="new">We are going to need your camera to scan some trash. Do we have your permission to use your phone camera in this app?</target>
+        <note>Class = "UILabel"; text = "We are going to need your camera to scan some trash. Do we have your permission to use your phone camera in this app?"; ObjectID = "eWs-aX-B9l";</note>
+      </trans-unit>
+      <trans-unit id="gBp-dV-WIe.text" xml:space="preserve">
+        <source>Place the piece of trash you want to scan on an empty surface.
+Remove any clutter around the trash.</source>
+        <target state="new">Place the piece of trash you want to scan on an empty surface.
+Remove any clutter around the trash.</target>
+        <note>Class = "UILabel"; text = "Place the piece of trash you want to scan on an empty surface.\nRemove any clutter around the trash."; ObjectID = "gBp-dV-WIe";</note>
+      </trans-unit>
+      <trans-unit id="gvm-DU-fUZ.title" xml:space="preserve">
+        <source>Cancel</source>
+        <target state="new">Cancel</target>
+        <note>Class = "UIViewController"; title = "Cancel"; ObjectID = "gvm-DU-fUZ";</note>
+      </trans-unit>
+      <trans-unit id="hNk-Rz-Oze.normalTitle" xml:space="preserve">
+        <source>yes</source>
+        <target state="new">yes</target>
+        <note>Class = "UIButton"; normalTitle = "yes"; ObjectID = "hNk-Rz-Oze";</note>
+      </trans-unit>
+      <trans-unit id="hWB-Ra-bws.title" xml:space="preserve">
+        <source>Onboarding 3</source>
+        <target state="new">Onboarding 3</target>
+        <note>Class = "UIViewController"; title = "Onboarding 3"; ObjectID = "hWB-Ra-bws";</note>
+      </trans-unit>
+      <trans-unit id="i2Y-WD-ypY.normalTitle" xml:space="preserve">
+        <source>take a picture</source>
+        <target state="new">take a picture</target>
+        <note>Class = "UIButton"; normalTitle = "take a picture"; ObjectID = "i2Y-WD-ypY";</note>
+      </trans-unit>
+      <trans-unit id="ict-v4-Oc0.text" xml:space="preserve">
+        <source>This device has been configured to limit camera usage.</source>
+        <target state="new">This device has been configured to limit camera usage.</target>
+        <note>Class = "UILabel"; text = "This device has been configured to limit camera usage."; ObjectID = "ict-v4-Oc0";</note>
+      </trans-unit>
+      <trans-unit id="jYa-Iy-H7p.text" xml:space="preserve">
+        <source>Great work! Review your video</source>
+        <target state="new">Great work! Review your video</target>
+        <note>Class = "UILabel"; text = "Great work! Review your video"; ObjectID = "jYa-Iy-H7p";</note>
+      </trans-unit>
+      <trans-unit id="kqu-8b-vO7.text" xml:space="preserve">
+        <source>Hold your phone around 30cm from the trash. The object will light up with green dots.</source>
+        <target state="new">Hold your phone around 30cm from the trash. The object will light up with green dots.</target>
+        <note>Class = "UILabel"; text = "Hold your phone around 30cm from the trash. The object will light up with green dots."; ObjectID = "kqu-8b-vO7";</note>
+      </trans-unit>
+      <trans-unit id="ks0-zy-MsN.normalTitle" xml:space="preserve">
+        <source>learn more about ScanYourTrash</source>
+        <target state="new">learn more about ScanYourTrash</target>
+        <note>Class = "UIButton"; normalTitle = "learn more about ScanYourTrash"; ObjectID = "ks0-zy-MsN";</note>
+      </trans-unit>
+      <trans-unit id="kt4-Rv-vbl.normalTitle" xml:space="preserve">
+        <source>throw away my scan</source>
+        <target state="new">throw away my scan</target>
+        <note>Class = "UIButton"; normalTitle = "throw away my scan"; ObjectID = "kt4-Rv-vbl";</note>
+      </trans-unit>
+      <trans-unit id="lL1-p5-Rjw.title" xml:space="preserve">
+        <source>Instructions</source>
+        <target state="new">Instructions</target>
+        <note>Class = "UINavigationItem"; title = "Instructions"; ObjectID = "lL1-p5-Rjw";</note>
+      </trans-unit>
+      <trans-unit id="lj1-Ha-BBy.title" xml:space="preserve">
+        <source>About Scan Your Trash</source>
+        <target state="new">About Scan Your Trash</target>
+        <note>Class = "UIViewController"; title = "About Scan Your Trash"; ObjectID = "lj1-Ha-BBy";</note>
+      </trans-unit>
+      <trans-unit id="mz5-NX-sK2.text" xml:space="preserve">
+        <source>Looks like you found an unknown material.
+
+This might be recyclable.</source>
+        <target state="new">Looks like you found an unknown material.
+
+This might be recyclable.</target>
+        <note>Class = "UILabel"; text = "Looks like you found an unknown material.\n\nThis might be recyclable."; ObjectID = "mz5-NX-sK2";</note>
+      </trans-unit>
+      <trans-unit id="ned-wO-RLS.normalTitle" xml:space="preserve">
+        <source>continue</source>
+        <target state="new">continue</target>
+        <note>Class = "UIButton"; normalTitle = "continue"; ObjectID = "ned-wO-RLS";</note>
+      </trans-unit>
+      <trans-unit id="oQT-7V-PWo.normalTitle" xml:space="preserve">
+        <source>skip</source>
+        <target state="new">skip</target>
+        <note>Class = "UIButton"; normalTitle = "skip"; ObjectID = "oQT-7V-PWo";</note>
+      </trans-unit>
+      <trans-unit id="oZT-N2-qPp.normalTitle" xml:space="preserve">
+        <source>tell me</source>
+        <target state="new">tell me</target>
+        <note>Class = "UIButton"; normalTitle = "tell me"; ObjectID = "oZT-N2-qPp";</note>
+      </trans-unit>
+      <trans-unit id="oeB-Ed-cxO.text" xml:space="preserve">
+        <source>We would like to store the rough location of the trash you find.</source>
+        <target state="new">We would like to store the rough location of the trash you find.</target>
+        <note>Class = "UILabel"; text = "We would like to store the rough location of the trash you find."; ObjectID = "oeB-Ed-cxO";</note>
+      </trans-unit>
+      <trans-unit id="ohr-ea-TvJ.title" xml:space="preserve">
+        <source>Help</source>
+        <target state="new">Help</target>
+        <note>Class = "UIBarButtonItem"; title = "Help"; ObjectID = "ohr-ea-TvJ";</note>
+      </trans-unit>
+      <trans-unit id="pAD-NM-rYR.title" xml:space="preserve">
+        <source>Uploading 2</source>
+        <target state="new">Uploading 2</target>
+        <note>Class = "UIViewController"; title = "Uploading 2"; ObjectID = "pAD-NM-rYR";</note>
+      </trans-unit>
+      <trans-unit id="pRu-2Y-Og4.accessibilityLabel" xml:space="preserve">
+        <source>Scan Your Trash</source>
+        <target state="new">Scan Your Trash</target>
+        <note>Class = "UIImageView"; accessibilityLabel = "Scan Your Trash"; ObjectID = "pRu-2Y-Og4";</note>
+      </trans-unit>
+      <trans-unit id="qMO-TR-Wo2.title" xml:space="preserve">
+        <source>Uploading 7</source>
+        <target state="new">Uploading 7</target>
+        <note>Class = "UIViewController"; title = "Uploading 7"; ObjectID = "qMO-TR-Wo2";</note>
+      </trans-unit>
+      <trans-unit id="qjN-ft-qWQ.title" xml:space="preserve">
+        <source>Uploading 4</source>
+        <target state="new">Uploading 4</target>
+        <note>Class = "UIViewController"; title = "Uploading 4"; ObjectID = "qjN-ft-qWQ";</note>
+      </trans-unit>
+      <trans-unit id="qln-Z8-TKF.normalTitle" xml:space="preserve">
+        <source>next</source>
+        <target state="new">next</target>
+        <note>Class = "UIButton"; normalTitle = "next"; ObjectID = "qln-Z8-TKF";</note>
+      </trans-unit>
+      <trans-unit id="qqS-Ia-A5c.placeholder" xml:space="preserve">
+        <source>42</source>
+        <target state="new">42</target>
+        <note>Class = "UITextField"; placeholder = "42"; ObjectID = "qqS-Ia-A5c";</note>
+      </trans-unit>
+      <trans-unit id="rBu-GS-086.title" xml:space="preserve">
+        <source>Review and upload</source>
+        <target state="new">Review and upload</target>
+        <note>Class = "UINavigationItem"; title = "Review and upload"; ObjectID = "rBu-GS-086";</note>
+      </trans-unit>
+      <trans-unit id="rIC-ln-qBE.title" xml:space="preserve">
+        <source>Analyse and upload</source>
+        <target state="new">Analyse and upload</target>
+        <note>Class = "UINavigationItem"; title = "Analyse and upload"; ObjectID = "rIC-ln-qBE";</note>
+      </trans-unit>
+      <trans-unit id="rM7-Oy-jgS.title" xml:space="preserve">
+        <source>Review and upload</source>
+        <target state="new">Review and upload</target>
+        <note>Class = "UINavigationItem"; title = "Review and upload"; ObjectID = "rM7-Oy-jgS";</note>
+      </trans-unit>
+      <trans-unit id="rQ6-RQ-7yY.normalTitle" xml:space="preserve">
+        <source>next</source>
+        <target state="new">next</target>
+        <note>Class = "UIButton"; normalTitle = "next"; ObjectID = "rQ6-RQ-7yY";</note>
+      </trans-unit>
+      <trans-unit id="tG5-lj-8Sp.title" xml:space="preserve">
+        <source>Onboarding 1</source>
+        <target state="new">Onboarding 1</target>
+        <note>Class = "UIViewController"; title = "Onboarding 1"; ObjectID = "tG5-lj-8Sp";</note>
+      </trans-unit>
+      <trans-unit id="ttq-dE-rUD.normalTitle" xml:space="preserve">
+        <source>retake video</source>
+        <target state="new">retake video</target>
+        <note>Class = "UIButton"; normalTitle = "retake video"; ObjectID = "ttq-dE-rUD";</note>
+      </trans-unit>
+      <trans-unit id="uvJ-HS-Jbr.text" xml:space="preserve">
+        <source>Go to settings to fix this:</source>
+        <target state="new">Go to settings to fix this:</target>
+        <note>Class = "UILabel"; text = "Go to settings to fix this:"; ObjectID = "uvJ-HS-Jbr";</note>
+      </trans-unit>
+      <trans-unit id="vPQ-xc-6Vt.normalTitle" xml:space="preserve">
+        <source>open settings</source>
+        <target state="new">open settings</target>
+        <note>Class = "UIButton"; normalTitle = "open settings"; ObjectID = "vPQ-xc-6Vt";</note>
+      </trans-unit>
+      <trans-unit id="xWx-kJ-F1b.title" xml:space="preserve">
+        <source>Uploading 5</source>
+        <target state="new">Uploading 5</target>
+        <note>Class = "UIViewController"; title = "Uploading 5"; ObjectID = "xWx-kJ-F1b";</note>
+      </trans-unit>
+      <trans-unit id="xpn-7f-pZU.title" xml:space="preserve">
+        <source>Cancel</source>
+        <target state="new">Cancel</target>
+        <note>Class = "UINavigationItem"; title = "Cancel"; ObjectID = "xpn-7f-pZU";</note>
+      </trans-unit>
+      <trans-unit id="yRm-e9-8wd.title" xml:space="preserve">
+        <source>Home</source>
+        <target state="new">Home</target>
+        <note>Class = "UIViewController"; title = "Home"; ObjectID = "yRm-e9-8wd";</note>
+      </trans-unit>
+      <trans-unit id="z8U-az-rzg.normalTitle" xml:space="preserve">
+        <source>share your scan</source>
+        <target state="new">share your scan</target>
+        <note>Class = "UIButton"; normalTitle = "share your scan"; ObjectID = "z8U-az-rzg";</note>
+      </trans-unit>
+      <trans-unit id="zLI-8V-L5D.text" xml:space="preserve">
+        <source>Look for a recycling symbol on the trash. it will look a little like this with a number in the center.</source>
+        <target state="new">Look for a recycling symbol on the trash. it will look a little like this with a number in the center.</target>
+        <note>Class = "UILabel"; text = "Look for a recycling symbol on the trash. it will look a little like this with a number in the center."; ObjectID = "zLI-8V-L5D";</note>
+      </trans-unit>
+      <trans-unit id="zcj-9p-qnz.text" xml:space="preserve">
+        <source>Uploading...</source>
+        <target state="new">Uploading...</target>
+        <note>Class = "UILabel"; text = "Uploading..."; ObjectID = "zcj-9p-qnz";</note>
+      </trans-unit>
+      <trans-unit id="zeG-pt-I1A.text" xml:space="preserve">
+        <source>Recycling number</source>
+        <target state="new">Recycling number</target>
+        <note>Class = "UILabel"; text = "Recycling number"; ObjectID = "zeG-pt-I1A";</note>
+      </trans-unit>
+      <trans-unit id="zfG-sp-msn.text" xml:space="preserve">
+        <source>If you want to take samples, open settings and allow camera usage</source>
+        <target state="new">If you want to take samples, open settings and allow camera usage</target>
+        <note>Class = "UILabel"; text = "If you want to take samples, open settings and allow camera usage"; ObjectID = "zfG-sp-msn";</note>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="TrashScan/InfoPlist.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.0.1" build-num="17A400"/>
+    </header>
+    <body>
+      <trans-unit id="CFBundleDisplayName" xml:space="preserve">
+        <source>Scan Your Trash</source>
+        <target state="new">Scan Your Trash</target>
+        <note>Bundle display name</note>
+      </trans-unit>
+      <trans-unit id="CFBundleName" xml:space="preserve">
+        <source>TrashScan</source>
+        <target state="new">TrashScan</target>
+        <note>Bundle name</note>
+      </trans-unit>
+      <trans-unit id="NSCameraUsageDescription" xml:space="preserve">
+        <source>We use the camera to record samples for use in machine learning</source>
+        <target state="new">We use the camera to record samples for use in machine learning</target>
+        <note>Privacy - Camera Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSLocationWhenInUseUsageDescription" xml:space="preserve">
+        <source>We use rough location for mapping regional differences in found trash.</source>
+        <target state="new">We use rough location for mapping regional differences in found trash.</target>
+        <note>Privacy - Location When In Use Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSWorldSensingUsageDescription" xml:space="preserve">
+        <source>We use world sensing to automatically start and stop recordings.</source>
+        <target state="new">We use world sensing to automatically start and stop recordings.</target>
+        <note>Privacy - World Sensing Usage Description</note>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="TrashScan/Localizable.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.0.1" build-num="17A400"/>
+    </header>
+    <body>
+      <trans-unit id="%@ found!" xml:space="preserve">
+        <source>%@ found!</source>
+        <target state="new">%@ found!</target>
+        <note>First %@ is the material type</note>
+      </trans-unit>
+      <trans-unit id="Alkaline battery" xml:space="preserve">
+        <source>Alkaline battery</source>
+        <target state="new">Alkaline battery</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="All other plastics" xml:space="preserve">
+        <source>All other plastics</source>
+        <target state="new">All other plastics</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Aluminum" xml:space="preserve">
+        <source>Aluminum</source>
+        <target state="new">Aluminum</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Always skip instructions" xml:space="preserve">
+        <source>Always skip instructions</source>
+        <target state="new">Always skip instructions</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Are you sure you want to skip the instructions?" xml:space="preserve">
+        <source>Are you sure you want to skip the instructions?</source>
+        <target state="new">Are you sure you want to skip the instructions?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Biodegradable plastic" xml:space="preserve">
+        <source>Biodegradable plastic</source>
+        <target state="new">Biodegradable plastic</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Brown glass" xml:space="preserve">
+        <source>Brown glass</source>
+        <target state="new">Brown glass</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cancel" xml:space="preserve">
+        <source>Cancel</source>
+        <target state="new">Cancel</target>
+        <note>Skip instructions</note>
+      </trans-unit>
+      <trans-unit id="Clear glass" xml:space="preserve">
+        <source>Clear glass</source>
+        <target state="new">Clear glass</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Constrained Bandwidth" xml:space="preserve">
+        <source>Constrained Bandwidth</source>
+        <target state="new">Constrained Bandwidth</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Copper mixed glass" xml:space="preserve">
+        <source>Copper mixed glass</source>
+        <target state="new">Copper mixed glass</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cork" xml:space="preserve">
+        <source>Cork</source>
+        <target state="new">Cork</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Corrugated fiberboard (cardboard)" xml:space="preserve">
+        <source>Corrugated fiberboard (cardboard)</source>
+        <target state="new">Corrugated fiberboard (cardboard)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cotton" xml:space="preserve">
+        <source>Cotton</source>
+        <target state="new">Cotton</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Dark sort glass" xml:space="preserve">
+        <source>Dark sort glass</source>
+        <target state="new">Dark sort glass</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Empty recycling logo" xml:space="preserve">
+        <source>Empty recycling logo</source>
+        <target state="new">Empty recycling logo</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Expensive Bandwidth" xml:space="preserve">
+        <source>Expensive Bandwidth</source>
+        <target state="new">Expensive Bandwidth</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Finding object" xml:space="preserve">
+        <source>Finding object</source>
+        <target state="new">Finding object</target>
+        <note>Scanner state</note>
+      </trans-unit>
+      <trans-unit id="Glass/aluminium" xml:space="preserve">
+        <source>Glass/aluminium</source>
+        <target state="new">Glass/aluminium</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Glass/miscellaneous metals" xml:space="preserve">
+        <source>Glass/miscellaneous metals</source>
+        <target state="new">Glass/miscellaneous metals</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Glass/plastic" xml:space="preserve">
+        <source>Glass/plastic</source>
+        <target state="new">Glass/plastic</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Glass/tinplate" xml:space="preserve">
+        <source>Glass/tinplate</source>
+        <target state="new">Glass/tinplate</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Gold mixed glass" xml:space="preserve">
+        <source>Gold mixed glass</source>
+        <target state="new">Gold mixed glass</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Green glass" xml:space="preserve">
+        <source>Green glass</source>
+        <target state="new">Green glass</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="High-density polyethylene" xml:space="preserve">
+        <source>High-density polyethylene</source>
+        <target state="new">High-density polyethylene</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Jute" xml:space="preserve">
+        <source>Jute</source>
+        <target state="new">Jute</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Leaded glass" xml:space="preserve">
+        <source>Leaded glass</source>
+        <target state="new">Leaded glass</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Lead–acid battery" xml:space="preserve">
+        <source>Lead–acid battery</source>
+        <target state="new">Lead–acid battery</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Light leaded glass" xml:space="preserve">
+        <source>Light leaded glass</source>
+        <target state="new">Light leaded glass</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Light sort glass" xml:space="preserve">
+        <source>Light sort glass</source>
+        <target state="new">Light sort glass</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Lithium battery" xml:space="preserve">
+        <source>Lithium battery</source>
+        <target state="new">Lithium battery</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Looks like you found some %@.&#10;&#10;%@" xml:space="preserve">
+        <source>Looks like you found some %1$@.
+
+%2$@</source>
+        <target state="new">Looks like you found some %1$@.
+
+%2$@</target>
+        <note>First %@ is the material type, second %@ is the recyclability info</note>
+      </trans-unit>
+      <trans-unit id="Low-density polyethylene" xml:space="preserve">
+        <source>Low-density polyethylene</source>
+        <target state="new">Low-density polyethylene</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Nickel–cadmium battery" xml:space="preserve">
+        <source>Nickel–cadmium battery</source>
+        <target state="new">Nickel–cadmium battery</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Nickel–metal hydride battery" xml:space="preserve">
+        <source>Nickel–metal hydride battery</source>
+        <target state="new">Nickel–metal hydride battery</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Non-corrugated fiberboard (paperboard)" xml:space="preserve">
+        <source>Non-corrugated fiberboard (paperboard)</source>
+        <target state="new">Non-corrugated fiberboard (paperboard)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="OK" xml:space="preserve">
+        <source>OK</source>
+        <target state="new">OK</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Other" xml:space="preserve">
+        <source>Other</source>
+        <target state="new">Other</target>
+        <note>Material type</note>
+      </trans-unit>
+      <trans-unit id="Other textiles" xml:space="preserve">
+        <source>Other textiles</source>
+        <target state="new">Other textiles</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Paper" xml:space="preserve">
+        <source>Paper</source>
+        <target state="new">Paper</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Paper + Plastic" xml:space="preserve">
+        <source>Paper + Plastic</source>
+        <target state="new">Paper + Plastic</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Paper and cardboard/plastic/aluminium" xml:space="preserve">
+        <source>Paper and cardboard/plastic/aluminium</source>
+        <target state="new">Paper and cardboard/plastic/aluminium</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Paper and fibreboard/aluminium" xml:space="preserve">
+        <source>Paper and fibreboard/aluminium</source>
+        <target state="new">Paper and fibreboard/aluminium</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Paper and fibreboard/plastic/aluminium" xml:space="preserve">
+        <source>Paper and fibreboard/plastic/aluminium</source>
+        <target state="new">Paper and fibreboard/plastic/aluminium</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Paper and fibreboard/tinplate" xml:space="preserve">
+        <source>Paper and fibreboard/tinplate</source>
+        <target state="new">Paper and fibreboard/tinplate</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Paper and miscellaneous metals" xml:space="preserve">
+        <source>Paper and miscellaneous metals</source>
+        <target state="new">Paper and miscellaneous metals</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Plastics/aluminium" xml:space="preserve">
+        <source>Plastics/aluminium</source>
+        <target state="new">Plastics/aluminium</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Plastics/miscellaneous" xml:space="preserve">
+        <source>Plastics/miscellaneous</source>
+        <target state="new">Plastics/miscellaneous</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Plastics/tinplate" xml:space="preserve">
+        <source>Plastics/tinplate</source>
+        <target state="new">Plastics/tinplate</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Please hold the camera steady" xml:space="preserve">
+        <source>Please hold the camera steady</source>
+        <target state="new">Please hold the camera steady</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Please point the camera at the object" xml:space="preserve">
+        <source>Please point the camera at the object</source>
+        <target state="new">Please point the camera at the object</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Polyethylene terephthalate" xml:space="preserve">
+        <source>Polyethylene terephthalate</source>
+        <target state="new">Polyethylene terephthalate</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Polypropylene" xml:space="preserve">
+        <source>Polypropylene</source>
+        <target state="new">Polypropylene</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Polystyrene" xml:space="preserve">
+        <source>Polystyrene</source>
+        <target state="new">Polystyrene</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Polyvinyl chloride" xml:space="preserve">
+        <source>Polyvinyl chloride</source>
+        <target state="new">Polyvinyl chloride</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Record" xml:space="preserve">
+        <source>Record</source>
+        <target state="new">Record</target>
+        <note>Record button</note>
+      </trans-unit>
+      <trans-unit id="Recycling code with identifier %@" xml:space="preserve">
+        <source>Recycling code with identifier %@</source>
+        <target state="new">Recycling code with identifier %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Recycling code with number %@" xml:space="preserve">
+        <source>Recycling code with number %@</source>
+        <target state="new">Recycling code with number %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Recycling code with number %@ and identifier %@" xml:space="preserve">
+        <source>Recycling code with number %1$@ and identifier %2$@</source>
+        <target state="new">Recycling code with number %1$@ and identifier %2$@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Silver mixed glass" xml:space="preserve">
+        <source>Silver mixed glass</source>
+        <target state="new">Silver mixed glass</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Silver-oxide battery" xml:space="preserve">
+        <source>Silver-oxide battery</source>
+        <target state="new">Silver-oxide battery</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Skip once" xml:space="preserve">
+        <source>Skip once</source>
+        <target state="new">Skip once</target>
+        <note>Skip instructions</note>
+      </trans-unit>
+      <trans-unit id="Steel" xml:space="preserve">
+        <source>Steel</source>
+        <target state="new">Steel</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Stop" xml:space="preserve">
+        <source>Stop</source>
+        <target state="new">Stop</target>
+        <note>Record button</note>
+      </trans-unit>
+      <trans-unit id="This is not recyclable" xml:space="preserve">
+        <source>This is not recyclable</source>
+        <target state="new">This is not recyclable</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This material is not recyclable" xml:space="preserve">
+        <source>This material is not recyclable</source>
+        <target state="new">This material is not recyclable</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This material is not very recyclable" xml:space="preserve">
+        <source>This material is not very recyclable</source>
+        <target state="new">This material is not very recyclable</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This material is recyclable" xml:space="preserve">
+        <source>This material is recyclable</source>
+        <target state="new">This material is recyclable</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This material is sometimes recyclable" xml:space="preserve">
+        <source>This material is sometimes recyclable</source>
+        <target state="new">This material is sometimes recyclable</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This material is very recyclable" xml:space="preserve">
+        <source>This material is very recyclable</source>
+        <target state="new">This material is very recyclable</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This will upload this video of %d MB over a constrained connection. Are you sure?" xml:space="preserve">
+        <source>This will upload this video of %d MB over a constrained connection. Are you sure?</source>
+        <target state="new">This will upload this video of %d MB over a constrained connection. Are you sure?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This will upload this video of %d MB over an expensive connection. Are you sure?" xml:space="preserve">
+        <source>This will upload this video of %d MB over an expensive connection. Are you sure?</source>
+        <target state="new">This will upload this video of %d MB over an expensive connection. Are you sure?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Too much motion" xml:space="preserve">
+        <source>Too much motion</source>
+        <target state="new">Too much motion</target>
+        <note>Scanner state</note>
+      </trans-unit>
+      <trans-unit id="Try moving the object to somewhere with more contrast / light" xml:space="preserve">
+        <source>Try moving the object to somewhere with more contrast / light</source>
+        <target state="new">Try moving the object to somewhere with more contrast / light</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Unable to create sample" xml:space="preserve">
+        <source>Unable to create sample</source>
+        <target state="new">Unable to create sample</target>
+        <note>Scanner state</note>
+      </trans-unit>
+      <trans-unit id="Unable to track the object" xml:space="preserve">
+        <source>Unable to track the object</source>
+        <target state="new">Unable to track the object</target>
+        <note>Scanner state</note>
+      </trans-unit>
+      <trans-unit id="We failed to save the sample" xml:space="preserve">
+        <source>We failed to save the sample</source>
+        <target state="new">We failed to save the sample</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Wood" xml:space="preserve">
+        <source>Wood</source>
+        <target state="new">Wood</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You can always review the instructions by pressing ‘?’ while scanning" xml:space="preserve">
+        <source>You can always review the instructions by pressing ‘?’ while scanning</source>
+        <target state="new">You can always review the instructions by pressing ‘?’ while scanning</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Zinc–carbon battery" xml:space="preserve">
+        <source>Zinc–carbon battery</source>
+        <target state="new">Zinc–carbon battery</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="continue" xml:space="preserve">
+        <source>continue</source>
+        <target state="new">continue</target>
+        <note>Upload continue button</note>
+      </trans-unit>
+      <trans-unit id="retry upload" xml:space="preserve">
+        <source>retry upload</source>
+        <target state="new">retry upload</target>
+        <note>Upload retry button</note>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="TrashScan/Resources/InfoPlist.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.0.1" build-num="17A400"/>
+    </header>
+    <body>
+      <trans-unit id="CFBundleDisplayName" xml:space="preserve">
+        <source>Scan Your Trash</source>
+        <target state="new">Scan Your Trash</target>
+        <note>Bundle display name</note>
+      </trans-unit>
+      <trans-unit id="CFBundleName" xml:space="preserve">
+        <source>TrashScanClip</source>
+        <target state="new">TrashScanClip</target>
+        <note>Bundle name</note>
+      </trans-unit>
+      <trans-unit id="NSCameraUsageDescription" xml:space="preserve">
+        <source>We use the camera to record samples for use in machine learning</source>
+        <target state="new">We use the camera to record samples for use in machine learning</target>
+        <note>Privacy - Camera Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSLocationWhenInUseUsageDescription" xml:space="preserve">
+        <source>We use rough location for mapping regional differences in found trash.</source>
+        <target state="new">We use rough location for mapping regional differences in found trash.</target>
+        <note>Privacy - Location When In Use Usage Description</note>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="TrashScan/Settings.bundle/en.lproj/Root.strings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.0.1" build-num="17A400"/>
+    </header>
+    <body>
+      <trans-unit id="Enabled" xml:space="preserve">
+        <source>Enabled</source>
+        <target>Enabled</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Group" xml:space="preserve">
+        <source>Group</source>
+        <target>Group</target>
+        <note>A single strings file, whose title is specified in your preferences schema. The strings files provide the localized content to display to the user for each of your preferences.</note>
+      </trans-unit>
+      <trans-unit id="Name" xml:space="preserve">
+        <source>Name</source>
+        <target>Name</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="none given" xml:space="preserve">
+        <source>none given</source>
+        <target>none given</target>
+        <note/>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

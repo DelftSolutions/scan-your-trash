@@ -67,8 +67,11 @@ class ReviewViewController : UIViewController, ScannerStateDelegate
         
         symbolPreviewView?.recyclingIdentifier = fetched.label
         
-        materialTypeTitle?.text = "\(fetched.description) found!"
-        materialTypeText?.text = "Looks like you found some \(fetched.description).\n\n\(fetched.recyclability)"
+        let titleTemplate = NSLocalizedString("%@ found!", comment: "First %@ is the material type")
+        let textTemplate = NSLocalizedString("Looks like you found some %@.\n\n%@", comment: "First %@ is the material type, second %@ is the recyclability info")
+        
+        materialTypeTitle?.text = String(format: titleTemplate, fetched.description)
+        materialTypeText?.text = String(format: textTemplate, fetched.description, fetched.recyclability)
     }
     
     func scannerRecycleLogoProvided(recycleLogo: UIImage?) {

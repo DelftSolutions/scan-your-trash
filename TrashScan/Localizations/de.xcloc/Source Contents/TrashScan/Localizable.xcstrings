@@ -1,0 +1,270 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ found!" : {
+      "comment" : "First %@ is the material type"
+    },
+    "Alkaline battery" : {
+
+    },
+    "All other plastics" : {
+
+    },
+    "Aluminum" : {
+
+    },
+    "Always skip instructions" : {
+
+    },
+    "Are you sure you want to skip the instructions?" : {
+
+    },
+    "Biodegradable plastic" : {
+
+    },
+    "Brown glass" : {
+
+    },
+    "Cancel" : {
+      "comment" : "Skip instructions"
+    },
+    "Clear glass" : {
+
+    },
+    "Constrained Bandwidth" : {
+
+    },
+    "continue" : {
+      "comment" : "Upload continue button"
+    },
+    "Copper mixed glass" : {
+
+    },
+    "Cork" : {
+
+    },
+    "Corrugated fiberboard (cardboard)" : {
+
+    },
+    "Cotton" : {
+
+    },
+    "Dark sort glass" : {
+
+    },
+    "Empty recycling logo" : {
+
+    },
+    "Expensive Bandwidth" : {
+
+    },
+    "Finding object" : {
+      "comment" : "Scanner state"
+    },
+    "Glass/aluminium" : {
+
+    },
+    "Glass/miscellaneous metals" : {
+
+    },
+    "Glass/plastic" : {
+
+    },
+    "Glass/tinplate" : {
+
+    },
+    "Gold mixed glass" : {
+
+    },
+    "Green glass" : {
+
+    },
+    "High-density polyethylene" : {
+
+    },
+    "Jute" : {
+
+    },
+    "Lead–acid battery" : {
+
+    },
+    "Leaded glass" : {
+
+    },
+    "Light leaded glass" : {
+
+    },
+    "Light sort glass" : {
+
+    },
+    "Lithium battery" : {
+
+    },
+    "Looks like you found some %@.\n\n%@" : {
+      "comment" : "First %@ is the material type, second %@ is the recyclability info",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Looks like you found some %1$@.\n\n%2$@"
+          }
+        }
+      }
+    },
+    "Low-density polyethylene" : {
+
+    },
+    "Nickel–cadmium battery" : {
+
+    },
+    "Nickel–metal hydride battery" : {
+
+    },
+    "Non-corrugated fiberboard (paperboard)" : {
+
+    },
+    "OK" : {
+
+    },
+    "Other" : {
+      "comment" : "Material type"
+    },
+    "Other textiles" : {
+
+    },
+    "Paper" : {
+
+    },
+    "Paper + Plastic" : {
+
+    },
+    "Paper and cardboard/plastic/aluminium" : {
+
+    },
+    "Paper and fibreboard/aluminium" : {
+
+    },
+    "Paper and fibreboard/plastic/aluminium" : {
+
+    },
+    "Paper and fibreboard/tinplate" : {
+
+    },
+    "Paper and miscellaneous metals" : {
+
+    },
+    "Plastics/aluminium" : {
+
+    },
+    "Plastics/miscellaneous" : {
+
+    },
+    "Plastics/tinplate" : {
+
+    },
+    "Please hold the camera steady" : {
+
+    },
+    "Please point the camera at the object" : {
+
+    },
+    "Polyethylene terephthalate" : {
+
+    },
+    "Polypropylene" : {
+
+    },
+    "Polystyrene" : {
+
+    },
+    "Polyvinyl chloride" : {
+
+    },
+    "Record" : {
+      "comment" : "Record button"
+    },
+    "Recycling code with identifier %@" : {
+
+    },
+    "Recycling code with number %@" : {
+
+    },
+    "Recycling code with number %@ and identifier %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Recycling code with number %1$@ and identifier %2$@"
+          }
+        }
+      }
+    },
+    "retry upload" : {
+      "comment" : "Upload retry button"
+    },
+    "Silver mixed glass" : {
+
+    },
+    "Silver-oxide battery" : {
+
+    },
+    "Skip once" : {
+      "comment" : "Skip instructions"
+    },
+    "Steel" : {
+
+    },
+    "Stop" : {
+      "comment" : "Record button"
+    },
+    "This is not recyclable" : {
+
+    },
+    "This material is not recyclable" : {
+
+    },
+    "This material is not very recyclable" : {
+
+    },
+    "This material is recyclable" : {
+
+    },
+    "This material is sometimes recyclable" : {
+
+    },
+    "This material is very recyclable" : {
+
+    },
+    "This will upload this video of %d MB over a constrained connection. Are you sure?" : {
+
+    },
+    "This will upload this video of %d MB over an expensive connection. Are you sure?" : {
+
+    },
+    "Too much motion" : {
+      "comment" : "Scanner state"
+    },
+    "Try moving the object to somewhere with more contrast / light" : {
+
+    },
+    "Unable to create sample" : {
+      "comment" : "Scanner state"
+    },
+    "Unable to track the object" : {
+      "comment" : "Scanner state"
+    },
+    "We failed to save the sample" : {
+
+    },
+    "Wood" : {
+
+    },
+    "You can always review the instructions by pressing ‘?’ while scanning" : {
+
+    },
+    "Zinc–carbon battery" : {
+
+    }
+  },
+  "version" : "1.1"
+}

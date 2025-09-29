@@ -85,6 +85,9 @@ class ScannerVisualizer : NSObject, MTKViewDelegate {
     var saliencyBestRect: CGRect? = nil
     var salienceSmoothRect: CGRect! = nil
     var recordingPercentage: Float = 0.0
+    #if targetEnvironment(simulator)
+    var fallbackImage: UIImage? = nil
+    #endif
     
     
     var debugPoint: CGPoint? = nil
@@ -258,6 +261,57 @@ class ScannerVisualizer : NSObject, MTKViewDelegate {
     }
     
     func updateGameState() {
+        #if targetEnvironment(simulator)
+        let uniforms = sharedUniformBufferAddress.assumingMemoryBound(to: SharedUniforms.self)
+        
+        uniforms.pointee.viewportSize = vector2(Float(view.bounds.width), Float(view.bounds.height))
+        uniforms.pointee.viewportOffset = vector2(Float(view.frame.minX), Float(view.frame.minY));
+        
+        uniforms.pointee.cameraSize = vector2(Float(2160), Float(3840))
+        
+        uniforms.pointee.saliencySize = vector2(Float(0), Float(0))
+        
+        uniforms.pointee.isRecording = isRecording ? 1 : 0
+        uniforms.pointee.hasAnchor = 0;
+        uniforms.pointee.anchorPosition = vector3(0.0, 0.0, 0.0);
+        trackingDisplayPosition = nil
+        
+        uniforms.pointee.hasRect = 0;
+        uniforms.pointee.rectMins = vector2(0.0, 0.0);
+        uniforms.pointee.rectMaxs = vector2(0.0, 0.0);
+        
+        uniforms.pointee.recordingPercentage = recordingPercentage
+        uniforms.pointee.canRecord = canRecord ? 1 : 0
+        
+        uniforms.pointee.debugPoint = vector2(-1, -1);
+        
+        if let recordButton = recordButton {
+            uniforms.pointee.recordButtonRadius = Float(min(recordButton.bounds.width, recordButton.bounds.height)) / 2.0;
+            uniforms.pointee.recordButtonCenter = vector2(Float(recordButton.frame.midX), Float(recordButton.frame.midY));
+        } else {
+            uniforms.pointee.recordButtonRadius = -1;
+            uniforms.pointee.recordButtonCenter = vector2(0.0, 0.0);
+        }
+        
+        let speed = 0.1;
+        if isRecording {
+            recordingCurrentTween += speed
+            if recordingCurrentTween > 1 { recordingCurrentTween = 1.0 }
+        } else {
+            recordingCurrentTween -= speed
+            if recordingCurrentTween < 0 { recordingCurrentTween = 0.0 }
+        }
+        uniforms.pointee.recordingTweenProgress = Float(recordingCurrentTween)
+        
+        let vertexData = imagePlaneVertexBuffer.contents().assumingMemoryBound(to: Float.self)
+        for index in 0...3 {
+            let textureCoordIndex = 4 * index + 2
+            let textureCoord = CGPoint(x: CGFloat(kImagePlaneVertexData[textureCoordIndex]), y: CGFloat(kImagePlaneVertexData[textureCoordIndex + 1]))
+            vertexData[textureCoordIndex] = Float(textureCoord.x)
+            vertexData[textureCoordIndex + 1] = Float(textureCoord.y)
+        }
+        #endif
+
         guard let currentFrame = session?.currentFrame else {
             return
         }
@@ -385,9 +439,6 @@ class ScannerVisualizer : NSObject, MTKViewDelegate {
     }
     
     func updateImagePlane(frame: ARFrame) {
-        // Update the texture coordinates of our image plane to aspect fill the viewport
-        let displayToCameraTransform = frame.displayTransform(for: .portrait, viewportSize: view.bounds.size).inverted()
-
         let vertexData = imagePlaneVertexBuffer.contents().assumingMemoryBound(to: Float.self)
         for index in 0...3 {
             let textureCoordIndex = 4 * index + 2
@@ -398,6 +449,69 @@ class ScannerVisualizer : NSObject, MTKViewDelegate {
     }
     
     func drawCapturedImage(renderEncoder: MTLRenderCommandEncoder) {
+        #if targetEnvironment(simulator)
+        guard let bg = fallbackImage else { return }
+        
+        if capturedImageTextureY == nil || capturedImageTextureCbCr == nil {
+            guard let cgImage = bg.cgImage else { return }
+            
+            var pixelBuffer: CVPixelBuffer?
+            let attrs: [CFString: Any] = [
+                kCVPixelBufferCGImageCompatibilityKey: true,
+                kCVPixelBufferCGBitmapContextCompatibilityKey: true,
+                kCVPixelBufferIOSurfacePropertiesKey: [:]
+            ]
+            let status = CVPixelBufferCreate(kCFAllocatorDefault,
+                                             cgImage.width,
+                                             cgImage.height,
+                                             kCVPixelFormatType_420YpCbCr8BiPlanarFullRange,
+                                             attrs as CFDictionary,
+                                             &pixelBuffer)
+            guard status == kCVReturnSuccess, let pixelBuffer = pixelBuffer else {
+                return
+            }
+            
+            CVPixelBufferLockBaseAddress(pixelBuffer, .readOnly)
+
+            let ciContext = CIContext()
+            let ciImage = CIImage(cgImage: cgImage)
+            ciContext.render(ciImage, to: pixelBuffer)
+
+            CVPixelBufferUnlockBaseAddress(pixelBuffer, .readOnly)
+
+            var yTextureRef: CVMetalTexture?
+            CVMetalTextureCacheCreateTextureFromImage(nil,
+                                                      capturedImageTextureCache,
+                                                      pixelBuffer,
+                                                      nil,
+                                                      .r8Unorm,
+                                                      CVPixelBufferGetWidthOfPlane(pixelBuffer, 0),
+                                                      CVPixelBufferGetHeightOfPlane(pixelBuffer, 0),
+                                                      0,
+                                                      &yTextureRef)
+
+            if let yTextureRef = yTextureRef {
+                capturedImageTextureY = yTextureRef
+            }
+
+            // CbCr plane (interleaved)
+            var cbcrTextureRef: CVMetalTexture?
+            CVMetalTextureCacheCreateTextureFromImage(nil,
+                                                      capturedImageTextureCache,
+                                                      pixelBuffer,
+                                                      nil,
+                                                      .rg8Unorm,
+                                                      CVPixelBufferGetWidthOfPlane(pixelBuffer, 1),
+                                                      CVPixelBufferGetHeightOfPlane(pixelBuffer, 1),
+                                                      1,
+                                                      &cbcrTextureRef)
+
+            if let cbcrTextureRef = cbcrTextureRef {
+                capturedImageTextureCbCr = cbcrTextureRef
+            }
+        }
+        #endif
+        
         guard let textureY = capturedImageTextureY, let textureCbCr = capturedImageTextureCbCr else {
             return
         }
