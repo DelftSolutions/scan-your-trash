@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		503E58872E8423AC0061492A /* TrashScanStickers.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 503E58802E8423AC0061492A /* TrashScanStickers.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		503E588D2E84297C0061492A /* Messages.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 503E588C2E84297C0061492A /* Messages.framework */; };
 		5072F31C2E60697000DCAF67 /* AWSS3 in Frameworks */ = {isa = PBXBuildFile; productRef = 5072F31B2E60697000DCAF67 /* AWSS3 */; };
 		5072F31E2E606A7400DCAF67 /* AWSClientRuntime in Frameworks */ = {isa = PBXBuildFile; productRef = 5072F31D2E606A7400DCAF67 /* AWSClientRuntime */; };
 		5072F3202E606B0400DCAF67 /* AWSClientRuntime in Frameworks */ = {isa = PBXBuildFile; productRef = 5072F31F2E606B0400DCAF67 /* AWSClientRuntime */; };
@@ -36,6 +38,13 @@
 			remoteGlobalIDString = 50176EBE2E2F0C5500CFD9AD;
 			remoteInfo = TrashScanClip;
 		};
+		503E58852E8423AC0061492A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 50171BE52DDBD69E0088D899 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 503E587F2E8423AC0061492A;
+			remoteInfo = TrashScanStickers;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -49,6 +58,17 @@
 			name = "Embed App Clips";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		503E58732E8410430061492A /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				503E58872E8423AC0061492A /* TrashScanStickers.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
@@ -56,6 +76,8 @@
 		50171C032DDBD69F0088D899 /* TrashScanTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TrashScanTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		50171C0D2DDBD69F0088D899 /* TrashScanUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TrashScanUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		50176EBF2E2F0C5500CFD9AD /* TrashScanClip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TrashScanClip.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		503E58802E8423AC0061492A /* TrashScanStickers.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TrashScanStickers.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		503E588C2E84297C0061492A /* Messages.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Messages.framework; path = System/Library/Frameworks/Messages.framework; sourceTree = SDKROOT; };
 		50EB6EA92E2FBC4B00A1FE15 /* README.md */ = {isa = PBXFileReference; explicitFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -109,7 +131,6 @@
 				"Fonts/ShareTech-Regular.ttf",
 				"Fonts/SourceCodePro-Bold.ttf",
 				"Fonts/SourceCodePro-Regular.ttf",
-				Onboarding.storyboard,
 				OpenURLSegue.swift,
 				PermissionConditionalSegue.swift,
 				RecyclingCode.swift,
@@ -134,6 +155,13 @@
 				UploadViewController.swift,
 			);
 			target = 50176EBE2E2F0C5500CFD9AD /* TrashScanClip */;
+		};
+		503E588B2E8423AC0061492A /* Exceptions for "TrashScanStickers" folder in "TrashScanStickers" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 503E587F2E8423AC0061492A /* TrashScanStickers */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -165,6 +193,14 @@
 			path = TrashScanClip;
 			sourceTree = "<group>";
 		};
+		503E58812E8423AC0061492A /* TrashScanStickers */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				503E588B2E8423AC0061492A /* Exceptions for "TrashScanStickers" folder in "TrashScanStickers" target */,
+			);
+			path = TrashScanStickers;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -174,6 +210,7 @@
 			files = (
 				5072F31E2E606A7400DCAF67 /* AWSClientRuntime in Frameworks */,
 				5072F31C2E60697000DCAF67 /* AWSS3 in Frameworks */,
+				503E588D2E84297C0061492A /* Messages.framework in Frameworks */,
 				50EB6EAD2E31056F00A1FE15 /* Sentry in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -212,6 +249,7 @@
 				50171C062DDBD69F0088D899 /* TrashScanTests */,
 				50171C102DDBD69F0088D899 /* TrashScanUITests */,
 				50176EC02E2F0C5500CFD9AD /* TrashScanClip */,
+				503E58812E8423AC0061492A /* TrashScanStickers */,
 				50D27E942E0C290A000D0731 /* Frameworks */,
 				50171BEE2DDBD69E0088D899 /* Products */,
 			);
@@ -224,6 +262,7 @@
 				50171C032DDBD69F0088D899 /* TrashScanTests.xctest */,
 				50171C0D2DDBD69F0088D899 /* TrashScanUITests.xctest */,
 				50176EBF2E2F0C5500CFD9AD /* TrashScanClip.app */,
+				503E58802E8423AC0061492A /* TrashScanStickers.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -231,6 +270,7 @@
 		50D27E942E0C290A000D0731 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				503E588C2E84297C0061492A /* Messages.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -246,11 +286,13 @@
 				50171BEA2DDBD69E0088D899 /* Frameworks */,
 				50171BEB2DDBD69E0088D899 /* Resources */,
 				50176ED82E2F0C5600CFD9AD /* Embed App Clips */,
+				503E58732E8410430061492A /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				50176ED22E2F0C5600CFD9AD /* PBXTargetDependency */,
+				503E58862E8423AC0061492A /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				50171BEF2DDBD69E0088D899 /* TrashScan */,
@@ -335,6 +377,26 @@
 			productReference = 50176EBF2E2F0C5500CFD9AD /* TrashScanClip.app */;
 			productType = "com.apple.product-type.application.on-demand-install-capable";
 		};
+		503E587F2E8423AC0061492A /* TrashScanStickers */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 503E58882E8423AC0061492A /* Build configuration list for PBXNativeTarget "TrashScanStickers" */;
+			buildPhases = (
+				503E587E2E8423AC0061492A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				503E58812E8423AC0061492A /* TrashScanStickers */,
+			);
+			name = TrashScanStickers;
+			packageProductDependencies = (
+			);
+			productName = TrashScanStickers;
+			productReference = 503E58802E8423AC0061492A /* TrashScanStickers.appex */;
+			productType = "com.apple.product-type.app-extension.messages-sticker-pack";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -359,6 +421,9 @@
 					50176EBE2E2F0C5500CFD9AD = {
 						CreatedOnToolsVersion = 16.4;
 					};
+					503E587F2E8423AC0061492A = {
+						CreatedOnToolsVersion = 26.0.1;
+					};
 				};
 			};
 			buildConfigurationList = 50171BE82DDBD69E0088D899 /* Build configuration list for PBXProject "TrashScan" */;
@@ -366,6 +431,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				de,
 				Base,
 			);
 			mainGroup = 50171BE42DDBD69E0088D899;
@@ -383,6 +449,7 @@
 				50171C022DDBD69F0088D899 /* TrashScanTests */,
 				50171C0C2DDBD69F0088D899 /* TrashScanUITests */,
 				50176EBE2E2F0C5500CFD9AD /* TrashScanClip */,
+				503E587F2E8423AC0061492A /* TrashScanStickers */,
 			);
 		};
 /* End PBXProject section */
@@ -410,6 +477,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		50176EBD2E2F0C5500CFD9AD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		503E587E2E8423AC0061492A /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -464,6 +538,11 @@
 			isa = PBXTargetDependency;
 			target = 50176EBE2E2F0C5500CFD9AD /* TrashScanClip */;
 			targetProxy = 50176ED12E2F0C5600CFD9AD /* PBXContainerItemProxy */;
+		};
+		503E58862E8423AC0061492A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 503E587F2E8423AC0061492A /* TrashScanStickers */;
+			targetProxy = 503E58852E8423AC0061492A /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -549,6 +628,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -613,6 +693,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -827,6 +908,50 @@
 			};
 			name = Release;
 		};
+		503E58892E8423AC0061492A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 26;
+				DEVELOPMENT_TEAM = 82FWW43MKF;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TrashScanStickers/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Trash Scan Stickers";
+				INFOPLIST_KEY_NSStickerSharingLevel = OS;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = nl.delftsolutions.TrashScan.TrashScanStickers;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		503E588A2E8423AC0061492A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 26;
+				DEVELOPMENT_TEAM = 82FWW43MKF;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TrashScanStickers/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Trash Scan Stickers";
+				INFOPLIST_KEY_NSStickerSharingLevel = OS;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = nl.delftsolutions.TrashScan.TrashScanStickers;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -871,6 +996,15 @@
 			buildConfigurations = (
 				50176ED52E2F0C5600CFD9AD /* Debug */,
 				50176ED62E2F0C5600CFD9AD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		503E58882E8423AC0061492A /* Build configuration list for PBXNativeTarget "TrashScanStickers" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				503E58892E8423AC0061492A /* Debug */,
+				503E588A2E8423AC0061492A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

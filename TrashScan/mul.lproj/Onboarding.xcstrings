@@ -67,18 +67,6 @@
         }
       }
     },
-    "4ax-de-biy.text" : {
-      "comment" : "Class = \"UILabel\"; text = \"Your camera is currently restricted so we are unable to take samples.\"; ObjectID = \"4ax-de-biy\";",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Your camera is currently restricted so we are unable to take samples."
-          }
-        }
-      }
-    },
     "4CI-Ht-IfW.text" : {
       "comment" : "Class = \"UILabel\"; text = \"Unknown material found\"; ObjectID = \"4CI-Ht-IfW\";",
       "extractionState" : "extracted_with_value",
@@ -87,30 +75,6 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Unknown material found"
-          }
-        }
-      }
-    },
-    "4G9-vD-gBo.configuration.title" : {
-      "comment" : "Class = \"UIButton\"; configuration.title = \"Tell me!\"; ObjectID = \"4G9-vD-gBo\";",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Tell me!"
-          }
-        }
-      }
-    },
-    "4G9-vD-gBo.normalTitle" : {
-      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"4G9-vD-gBo\";",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Button"
           }
         }
       }
@@ -147,30 +111,6 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Press record and move the camera around the trash while keeping the trash in the circle."
-          }
-        }
-      }
-    },
-    "9qT-7f-QPZ.configuration.title" : {
-      "comment" : "Class = \"UIButton\"; configuration.title = \"Tell me!\"; ObjectID = \"9qT-7f-QPZ\";",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Tell me!"
-          }
-        }
-      }
-    },
-    "9qT-7f-QPZ.normalTitle" : {
-      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"9qT-7f-QPZ\";",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Button"
           }
         }
       }
@@ -379,18 +319,6 @@
         }
       }
     },
-    "EUJ-uU-JIx.text" : {
-      "comment" : "Class = \"UILabel\"; text = \"You did not give camera permission, we are unable to record samples without that.\"; ObjectID = \"EUJ-uU-JIx\";",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "You did not give camera permission, we are unable to record samples without that."
-          }
-        }
-      }
-    },
     "eWs-aX-B9l.text" : {
       "comment" : "Class = \"UILabel\"; text = \"We are going to need your camera to scan some trash. Do we have your permission to use your phone camera in this app?\"; ObjectID = \"eWs-aX-B9l\";",
       "extractionState" : "extracted_with_value",
@@ -399,30 +327,6 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "We are going to need your camera to scan some trash. Do we have your permission to use your phone camera in this app?"
-          }
-        }
-      }
-    },
-    "FHu-dv-gsr.configuration.title" : {
-      "comment" : "Class = \"UIButton\"; configuration.title = \"skip\"; ObjectID = \"FHu-dv-gsr\";",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "skip"
-          }
-        }
-      }
-    },
-    "FHu-dv-gsr.normalTitle" : {
-      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"FHu-dv-gsr\";",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Button"
           }
         }
       }
@@ -651,30 +555,6 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Analyse and upload"
-          }
-        }
-      }
-    },
-    "MoK-O5-e7f.configuration.title" : {
-      "comment" : "Class = \"UIButton\"; configuration.title = \"skip\"; ObjectID = \"MoK-O5-e7f\";",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "skip"
-          }
-        }
-      }
-    },
-    "MoK-O5-e7f.normalTitle" : {
-      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"MoK-O5-e7f\";",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Button"
           }
         }
       }
@@ -1075,18 +955,6 @@
         }
       }
     },
-    "uvJ-HS-Jbr.text" : {
-      "comment" : "Class = \"UILabel\"; text = \"Go to settings to fix this:\"; ObjectID = \"uvJ-HS-Jbr\";",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Go to settings to fix this:"
-          }
-        }
-      }
-    },
     "Vm0-Tx-HJ4.text" : {
       "comment" : "Class = \"UILabel\"; text = \"But first, we need to review some rules that will make you a better trash scanner\"; ObjectID = \"Vm0-Tx-HJ4\";",
       "extractionState" : "extracted_with_value",
@@ -1119,18 +987,6 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Your scan is useful!"
-          }
-        }
-      }
-    },
-    "XBA-On-hYY.text" : {
-      "comment" : "Class = \"UILabel\"; text = \"Go to settings to fix this:\"; ObjectID = \"XBA-On-hYY\";",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Go to settings to fix this:"
           }
         }
       }
