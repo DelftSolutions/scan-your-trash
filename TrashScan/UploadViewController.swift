@@ -105,6 +105,7 @@ class UploadViewController: SharableViewController {
     var sampleType: String?
     var sampleTypeGiven = false
     var uploadTask: Task<Void, any Error>?
+    var animatedPanda: UIImage?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -118,6 +119,20 @@ class UploadViewController: SharableViewController {
         
         guard let nav = navigationController as? ScannerNavigationController else { return }
         nav.sendDataTo(viewController: self)
+        
+        let images = [
+            UIImage(named: "Panda_processing_anim_00")!,
+            UIImage(named: "Panda_processing_anim_01")!,
+            UIImage(named: "Panda_processing_anim_02")!,
+            UIImage(named: "Panda_processing_anim_03")!,
+            UIImage(named: "Panda_processing_anim_04")!,
+            UIImage(named: "Panda_processing_anim_05")!,
+            UIImage(named: "Panda_processing_anim_06")!,
+            UIImage(named: "Panda_processing_anim_07")!,
+            UIImage(named: "Panda_processing_anim_08")!,
+            UIImage(named: "Panda_processing_anim_09")!,
+        ]
+        animatedPanda = UIImage.animatedImage(with: images, duration: 0.5)
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -209,7 +224,7 @@ class UploadViewController: SharableViewController {
     {
         uploadCompletionImage?.image = UIImage(named: "ProcessingIcon")
         uploadCompletionImage?.isHidden = false
-        pandaImage?.image = UIImage(named: "Panda_processing")
+        pandaImage?.image = animatedPanda ?? UIImage(named: "Panda_processing")
         print("uploading video")
         
         let bucket = UserDefaults.standard.string(forKey: "storage_bucket_preference") ?? ""
