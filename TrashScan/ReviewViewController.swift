@@ -26,6 +26,7 @@ class ReviewViewController : UIViewController, ScannerStateDelegate
         super.viewDidLoad()
         
         if let placeholder = videoPlaceholderView {
+            videoPlayer.updatesNowPlayingInfoCenter = false
             videoPlayer.allowsPictureInPicturePlayback = false
             videoPlayer.videoGravity = .resizeAspect
             videoPlayer.willMove(toParent: self)

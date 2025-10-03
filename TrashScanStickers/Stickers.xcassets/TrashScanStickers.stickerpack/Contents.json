@@ -4,7 +4,7 @@
     "version" : 1
   },
   "properties" : {
-    "grid-size" : "regular"
+    "grid-size" : "small"
   },
   "stickers" : [
     {
@@ -30,6 +30,9 @@
     },
     {
       "filename" : "Trash Panda Confused.sticker"
+    },
+    {
+      "filename" : "Recycle Icon.sticker"
     }
   ]
 }

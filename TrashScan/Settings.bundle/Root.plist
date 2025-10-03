@@ -30,7 +30,7 @@
 			<key>Key</key>
 			<string>storage_server_preference</string>
 			<key>DefaultValue</key>
-			<string>https://s3.vincent.dev.delftsolutions.nl</string>
+			<string>https://landfill.scantrash.de</string>
 			<key>IsSecure</key>
 			<false/>
 			<key>KeyboardType</key>
@@ -48,7 +48,7 @@
 			<key>Key</key>
 			<string>storage_bucket_preference</string>
 			<key>DefaultValue</key>
-			<string>ds-dummy-01</string>
+			<string>trashapp-files</string>
 		</dict>
 		<dict>
 			<key>Type</key>
@@ -58,7 +58,7 @@
 			<key>Key</key>
 			<string>storage_key_preference</string>
 			<key>DefaultValue</key>
-			<string>3LN15GYBGXM8JEP2J7D9</string>
+			<string>VN7URS0IZAQK5WF2JX0M</string>
 			<key>IsSecure</key>
 			<true/>
 		</dict>
@@ -70,7 +70,7 @@
 			<key>Key</key>
 			<string>storage_secret_preference</string>
 			<key>DefaultValue</key>
-			<string>4tgVnXW14O9LC1KS20pxOCYAdj0c7BN83Mah0Nzf</string>
+			<string>6zJdzAvjNyfjtp6kbVLIbOuk6zU3PEJXAA2cAaoQ</string>
 			<key>IsSecure</key>
 			<true/>
 		</dict>

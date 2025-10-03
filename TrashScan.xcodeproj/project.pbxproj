@@ -7,11 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		503E58872E8423AC0061492A /* TrashScanStickers.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 503E58802E8423AC0061492A /* TrashScanStickers.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		5072F31C2E60697000DCAF67 /* AWSS3 in Frameworks */ = {isa = PBXBuildFile; productRef = 5072F31B2E60697000DCAF67 /* AWSS3 */; };
 		5072F31E2E606A7400DCAF67 /* AWSClientRuntime in Frameworks */ = {isa = PBXBuildFile; productRef = 5072F31D2E606A7400DCAF67 /* AWSClientRuntime */; };
 		5072F3202E606B0400DCAF67 /* AWSClientRuntime in Frameworks */ = {isa = PBXBuildFile; productRef = 5072F31F2E606B0400DCAF67 /* AWSClientRuntime */; };
 		5072F3222E606B1500DCAF67 /* AWSS3 in Frameworks */ = {isa = PBXBuildFile; productRef = 5072F3212E606B1500DCAF67 /* AWSS3 */; };
+		507727762E900C3B00BD616D /* TrashScanStickers.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 503E58802E8423AC0061492A /* TrashScanStickers.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		50BB8E6B2E8AB78000677436 /* Messages.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 503E588C2E84297C0061492A /* Messages.framework */; };
 		50EB6EAD2E31056F00A1FE15 /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = 50EB6EAC2E31056F00A1FE15 /* Sentry */; };
 /* End PBXBuildFile section */
@@ -48,25 +48,15 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		50176ED82E2F0C5600CFD9AD /* Embed App Clips */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "$(CONTENTS_FOLDER_PATH)/AppClips";
-			dstSubfolderSpec = 16;
-			files = (
-			);
-			name = "Embed App Clips";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		503E58732E8410430061492A /* Embed Foundation Extensions */ = {
+		50176ED82E2F0C5600CFD9AD /* Embed App Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				503E58872E8423AC0061492A /* TrashScanStickers.appex in Embed Foundation Extensions */,
+				507727762E900C3B00BD616D /* TrashScanStickers.appex in Embed App Extensions */,
 			);
-			name = "Embed Foundation Extensions";
+			name = "Embed App Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
@@ -285,8 +275,7 @@
 				50171BE92DDBD69E0088D899 /* Sources */,
 				50171BEA2DDBD69E0088D899 /* Frameworks */,
 				50171BEB2DDBD69E0088D899 /* Resources */,
-				50176ED82E2F0C5600CFD9AD /* Embed App Clips */,
-				503E58732E8410430061492A /* Embed Foundation Extensions */,
+				50176ED82E2F0C5600CFD9AD /* Embed App Extensions */,
 			);
 			buildRules = (
 			);
@@ -553,7 +542,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 31;
+				CURRENT_PROJECT_VERSION = 35;
 				DEVELOPMENT_TEAM = 82FWW43MKF;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TrashScan/Info.plist;
@@ -592,7 +581,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 31;
+				CURRENT_PROJECT_VERSION = 35;
 				DEVELOPMENT_TEAM = 82FWW43MKF;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TrashScan/Info.plist;
@@ -839,7 +828,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = TrashScanClip/TrashScanClip.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 31;
+				CURRENT_PROJECT_VERSION = 35;
 				DEVELOPMENT_TEAM = 82FWW43MKF;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TrashScanClip/Info.plist;
@@ -878,7 +867,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = TrashScanClip/TrashScanClip.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 31;
+				CURRENT_PROJECT_VERSION = 35;
 				DEVELOPMENT_TEAM = 82FWW43MKF;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TrashScanClip/Info.plist;
@@ -915,7 +904,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 31;
+				CURRENT_PROJECT_VERSION = 35;
 				DEVELOPMENT_TEAM = 82FWW43MKF;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TrashScanStickers/Info.plist;
@@ -937,7 +926,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 31;
+				CURRENT_PROJECT_VERSION = 35;
 				DEVELOPMENT_TEAM = 82FWW43MKF;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TrashScanStickers/Info.plist;

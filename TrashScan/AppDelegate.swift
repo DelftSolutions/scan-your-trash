@@ -7,6 +7,7 @@
 
 import UIKit
 import Sentry
+import AVFAudio
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -22,6 +23,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         }
         
         registerDefaultsFromSettingsBundle()
+        
+        // Video previews should not pause music
+        // https://stackoverflow.com/a/39084300
+        _ = try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: .mixWithOthers)
         
         return true
     }
