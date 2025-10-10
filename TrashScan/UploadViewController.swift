@@ -277,16 +277,16 @@ class UploadViewController: SharableViewController {
         }
 
         if stream.length! <= s3ChunkSize {
-            let input = PutObjectInput(
-                body: ByteStream.stream(stream),
-                bucket: bucket,
-                contentType: "video/quicktime",
-                key: uploadKey,
-            )
-            
-            print("Start single upload")
             uploadTask = Task {
                 do {
+                    let data = try await stream.readAsync(upToCount: s3ChunkSize)
+                    let input = PutObjectInput(
+                        body: ByteStream.data(data),
+                        bucket: bucket,
+                        contentType: "video/quicktime",
+                        key: uploadKey,
+                    )
+
                     _ = try await client.putObject(input: input)
                     DispatchQueue.main.async {
                         self.uploadCompletionImage?.image = UIImage(named: "CorrectIcon")
