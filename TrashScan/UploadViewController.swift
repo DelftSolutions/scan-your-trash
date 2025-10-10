@@ -89,6 +89,12 @@ final class StreamWrapper: Smithy.Stream {
     
 }
 
+enum TransferError: Error {
+    case multipartStartError
+    case multipartUploadError(String)
+    case multipartFinishError(String)
+}
+
 class UploadViewController: SharableViewController {
     @IBOutlet weak var analysisProgressView: UIProgressView?
     @IBOutlet weak var uploadProgressView: UIProgressView?
@@ -263,30 +269,198 @@ class UploadViewController: SharableViewController {
             }
         }
         
-        let input = PutObjectInput(
-            body: ByteStream.stream(stream),
-            bucket: bucket,
-            contentType: "video/quicktime",
-            key: uploadKey,
-        )
-        print("start")
-        uploadTask = Task {
-            do {
-                _ = try await client.putObject(input: input)
-                DispatchQueue.main.async {
-                    self.uploadCompletionImage?.image = UIImage(named: "CorrectIcon")
-                    self.pandaImage?.image = UIImage(named: "Panda_happy")
-                    self.continueButton?.setTitle(NSLocalizedString("continue", comment: "Upload continue button"), for: .normal)
-                    self.continueButton?.isEnabled = true
-                    self.uploadProgressView?.progress = 1
-                }
-            } catch {
-                print(error)
-                Sentry.SentrySDK.capture(error: error)
-                DispatchQueue.main.async {
-                    self.failVideoUpload()
+        let s3ChunkSize = 5 * 1024 * 1024 as Int
+        if stream.length! > s3ChunkSize * 10000 {
+            print("File larger than 50.000 MiB, exceeding current upload size limit")
+            failVideoUpload()
+            return
+        }
+
+        if stream.length! <= s3ChunkSize {
+            uploadTask = Task {
+                do {
+                    let data = try await stream.readAsync(upToCount: s3ChunkSize)
+                    let input = PutObjectInput(
+                        body: ByteStream.data(data),
+                        bucket: bucket,
+                        contentType: "video/quicktime",
+                        key: uploadKey,
+                    )
+
+                    _ = try await client.putObject(input: input)
+                    DispatchQueue.main.async {
+                        self.uploadCompletionImage?.image = UIImage(named: "CorrectIcon")
+                        self.pandaImage?.image = UIImage(named: "Panda_happy")
+                        self.continueButton?.setTitle(NSLocalizedString("continue", comment: "Upload continue button"), for: .normal)
+                        self.continueButton?.isEnabled = true
+                        self.uploadProgressView?.progress = 1
+                    }
+                } catch {
+                    print(error)
+                    Sentry.SentrySDK.capture(error: error)
+                    DispatchQueue.main.async {
+                        self.failVideoUpload()
+                    }
                 }
             }
+        } else {
+            print("Start multipart upload")
+            uploadTask = Task {
+                do {
+                    // Get uploadId for the chunks
+                    let uploadId = try await startMultipartUpload(client: client, bucket: bucket, key: uploadKey)
+                    print("Retrieved uploadId")
+                    
+                    var partNumber = 1 as Int
+                    var completedParts = [] as [S3ClientTypes.CompletedPart]
+                    while stream.position < stream.length! {
+                        print("Stream Position: \(stream.position), Uploading part number: \(partNumber)")
+
+                        // Read the block from the stream.
+                        let data = try await stream.readAsync(upToCount: s3ChunkSize)
+                        guard let data = data else {
+                            break
+                        }
+                        
+                        // Upload the part and append the `CompletedPart` to
+                        // the array `completedParts` for use after all parts are uploaded.
+                        let completedPart = try await uploadPart(
+                            client: client,
+                            uploadID: uploadId,
+                            bucket: bucket,
+                            key: uploadKey,
+                            partNumber: partNumber,
+                            data: data
+                        )
+                        completedParts.append(completedPart)
+                        partNumber += 1
+                    }
+
+                    try await finishMultipartUpload(
+                        client: client,
+                        uploadId: uploadId,
+                        bucket: bucket,
+                        key: uploadKey,
+                        parts: completedParts
+                    )
+                    print("Finished Multipart Upload")
+                    
+                    // Success, proceed UX
+                    DispatchQueue.main.async {
+                        self.uploadCompletionImage?.image = UIImage(named: "CorrectIcon")
+                        self.pandaImage?.image = UIImage(named: "Panda_happy")
+                        self.continueButton?.setTitle(NSLocalizedString("continue", comment: "Upload continue button"), for: .normal)
+                        self.continueButton?.isEnabled = true
+                        self.uploadProgressView?.progress = 1
+                    }
+                } catch {
+                    print(error)
+                    Sentry.SentrySDK.capture(error: error)
+                    DispatchQueue.main.async {
+                        self.failVideoUpload()
+                    }
+                }
+            }
+        }
+    }
+    
+    /// Start a multi-part upload to S3.
+    /// - Parameters:
+    ///   - bucket: The name of the bucket to upload into.
+    ///   - key: The name of the object to store in the bucket.
+    ///
+    /// - Returns: A string containing the `uploadId` of the multi-part upload job.
+    ///
+    /// - Throws:
+    func startMultipartUpload(client: S3Client, bucket: String, key: String) async throws -> String {
+        let multiPartUploadOutput: CreateMultipartUploadOutput
+
+        // First, create the multi-part upload.
+        do {
+            multiPartUploadOutput = try await client.createMultipartUpload(
+                input: CreateMultipartUploadInput(
+                    bucket: bucket,
+                    contentType: "video/quicktime",
+                    key: key,
+                )
+            )
+        } catch {
+            throw TransferError.multipartStartError
+        }
+        
+        // Get the upload ID. This needs to be included with each part sent.
+        guard let uploadID = multiPartUploadOutput.uploadId else {
+            throw TransferError.multipartUploadError("Unable to get the upload ID")
+        }
+
+        return uploadID
+    }
+    
+    /// Upload the specified data as part of an S3 multi-part upload.
+    ///
+    /// - Parameters:
+    ///   - client: The S3Client to use to upload the part.
+    ///   - uploadID: The upload ID of the multi-part upload to add the part to.
+    ///   - bucket: The name of the bucket the data is being written to.
+    ///   - key: A string giving the key which names the S3 object the file is being added to.
+    ///   - partNumber: The part number within the file that the specified data represents.
+    ///   - data: The data to send as the specified object part number in the object.
+    ///
+    /// - Throws: `TransferError.uploadError`
+    ///
+    /// - Returns: A `CompletedPart` object describing the part that was uploaded.
+    ///   contains the part number as well as the ETag returned by S3.
+    func uploadPart(client: S3Client, uploadID: String, bucket: String, key: String, partNumber: Int, data: Data) async throws -> S3ClientTypes.CompletedPart {
+        let uploadPartInput = UploadPartInput(
+            body: ByteStream.data(data),
+            bucket: bucket,
+            key: key,
+            partNumber: partNumber,
+            uploadId: uploadID
+        )
+
+        // Upload the part
+        do {
+            let uploadPartOutput = try await client.uploadPart(input: uploadPartInput)
+
+            guard let eTag = uploadPartOutput.eTag else {
+                throw TransferError.multipartUploadError("Missing eTag")
+            }
+
+            return S3ClientTypes.CompletedPart(
+                eTag: eTag,
+                partNumber: partNumber
+            )
+        } catch {
+            throw TransferError.multipartUploadError(error.localizedDescription)
+        }
+    }
+    
+    /// Complete a multi-part upload using an array of `CompletedMultipartUpload`
+    /// objects describing the completed parts.
+    ///
+    /// - Parameters:
+    ///   - client: The S3Client to finish uploading with.
+    ///   - uploadId: The multi-part upload's ID string.
+    ///   - bucket: The name of the bucket the upload is targeting.
+    ///   - key: The name of the object being written to the bucket.
+    ///   - parts: An array of `CompletedPart` objects describing each part
+    ///     of the upload.
+    ///
+    /// - Throws: `TransferError.multipartFinishError`
+    func finishMultipartUpload(client: S3Client, uploadId: String, bucket: String, key: String, parts: [S3ClientTypes.CompletedPart]) async throws {
+        do {
+            let partInfo = S3ClientTypes.CompletedMultipartUpload(parts: parts)
+            let multiPartCompleteInput = CompleteMultipartUploadInput(
+                bucket: bucket,
+                key: key,
+                multipartUpload: partInfo,
+                uploadId: uploadId
+            )
+            _ = try await client.completeMultipartUpload(input: multiPartCompleteInput)
+        } catch {
+            dump(error)
+            throw TransferError.multipartFinishError(error.localizedDescription)
         }
     }
     
