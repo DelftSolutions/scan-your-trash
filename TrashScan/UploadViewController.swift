@@ -270,6 +270,12 @@ class UploadViewController: SharableViewController {
         }
         
         let s3ChunkSize = 5 * 1024 * 1024 as Int
+        if stream.length! > s3ChunkSize * 10000 {
+            print("File larger than 50.000 MiB, exceeding current upload size limit")
+            failVideoUpload()
+            return
+        }
+
         if stream.length! <= s3ChunkSize {
             let input = PutObjectInput(
                 body: ByteStream.stream(stream),
