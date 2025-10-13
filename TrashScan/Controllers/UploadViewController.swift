@@ -502,12 +502,12 @@ class UploadViewController: SharableViewController {
         uploadCompletionImage?.isHidden = false
         pandaImage?.image = UIImage(named: "Panda_notAvailable")
         
-        //continueButton?.setTitle(NSLocalizedString("retry upload", comment: "Upload retry button"), for: .normal)
+        continueButton?.setTitle(NSLocalizedString("retry upload", comment: "Upload retry button"), for: .normal)
         continueButton?.isEnabled = true
     }
     
     @IBAction func nextButtonTapped() {
-        if !isUploading && !isUploadFailed {
+        if isUploading && !isUploadFailed {
             performSegue(withIdentifier: "on_complete", sender: nil)
             return
         }

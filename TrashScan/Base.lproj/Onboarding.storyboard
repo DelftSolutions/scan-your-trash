@@ -2450,7 +2450,7 @@ This might be recyclable.</string>
         <!--Uploading 7-->
         <scene sceneID="6mF-G7-Za6">
             <objects>
-                <viewController title="Uploading 7" id="qMO-TR-Wo2" customClass="CompletedViewController" sceneMemberID="viewController">
+                <viewController title="Uploading 7" id="qMO-TR-Wo2" customClass="CompletedViewController" customModule="TrashScan" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="hB1-Zi-YMp">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="1031"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
@@ -2571,7 +2571,7 @@ You can share your scan or start a new one</string>
                     <navigationItem key="navigationItem" title="Done" id="Plu-eq-22U"/>
                     <size key="freeformSize" width="393" height="1100"/>
                     <connections>
-                        <outlet property="shareVideoButton" destination="z8U-az-rzg" id="qPv-5r-lIK"/>
+                        <outlet property="shareVideoButton" destination="z8U-az-rzg" id="bXM-Bf-9H5"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="jil-ty-wcr" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
