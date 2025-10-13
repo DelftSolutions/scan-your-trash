@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="01J-lp-oVM">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24128" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="01J-lp-oVM">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24063"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -19,21 +19,22 @@
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BG_variant1" translatesAutoresizingMaskIntoConstraints="NO" id="XWo-sX-Khc">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                             </imageView>
-                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" animating="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="tlu-qA-sOP">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
-                            </activityIndicatorView>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ScanYourTrash_Animation_v3_00" translatesAutoresizingMaskIntoConstraints="NO" id="c1S-he-Tvs">
+                                <rect key="frame" x="32.666666666666657" y="160" width="328" height="300"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="300" id="6FF-Vh-gW8"/>
+                                </constraints>
+                            </imageView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="bDP-lH-1fM"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstAttribute="bottom" secondItem="tlu-qA-sOP" secondAttribute="bottom" id="4H6-VU-ZeY"/>
                             <constraint firstItem="XWo-sX-Khc" firstAttribute="leading" secondItem="bDP-lH-1fM" secondAttribute="leading" id="56V-IV-6p0"/>
-                            <constraint firstItem="tlu-qA-sOP" firstAttribute="top" secondItem="iRr-0x-dmh" secondAttribute="top" id="HYZ-8o-KZM"/>
                             <constraint firstItem="XWo-sX-Khc" firstAttribute="top" secondItem="iRr-0x-dmh" secondAttribute="top" id="MIU-ou-k5G"/>
                             <constraint firstAttribute="bottom" secondItem="XWo-sX-Khc" secondAttribute="bottom" id="O3z-hV-0e4"/>
                             <constraint firstItem="XWo-sX-Khc" firstAttribute="trailing" secondItem="bDP-lH-1fM" secondAttribute="trailing" id="Vvz-FU-SDV"/>
-                            <constraint firstItem="tlu-qA-sOP" firstAttribute="leading" secondItem="bDP-lH-1fM" secondAttribute="leading" id="aKV-p6-GsS"/>
-                            <constraint firstItem="tlu-qA-sOP" firstAttribute="trailing" secondItem="bDP-lH-1fM" secondAttribute="trailing" id="zEd-ET-VJW"/>
+                            <constraint firstItem="c1S-he-Tvs" firstAttribute="centerX" secondItem="iRr-0x-dmh" secondAttribute="centerX" id="XQO-SP-Ha5"/>
+                            <constraint firstItem="c1S-he-Tvs" firstAttribute="top" secondItem="iRr-0x-dmh" secondAttribute="top" constant="160" id="lhE-fS-BxF"/>
                         </constraints>
                     </view>
                 </viewController>
@@ -44,6 +45,7 @@
     </scenes>
     <resources>
         <image name="BG_variant1" width="440" height="956"/>
+        <image name="ScanYourTrash_Animation_v3_00" width="328" height="378"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

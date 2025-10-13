@@ -104,38 +104,42 @@
 			membershipExceptions = (
 				"/Localized: LaunchScreen.storyboard",
 				AppDelegate.swift,
-				AppSettingsViewSegue.swift,
 				Assets.xcassets,
-				CancelViewController.swift,
-				CompletedViewController.swift,
-				ConsentViewController.swift,
-				ContainerWriter.swift,
+				Controllers/CancelViewController.swift,
+				Controllers/CompletedViewController.swift,
+				Controllers/ConsentViewController.swift,
+				Controllers/IntroViewController.swift,
+				Controllers/RequestCameraPermissionViewController.swift,
+				Controllers/RequestLocationPermissionViewController.swift,
+				Controllers/RequestMetadataViewController.swift,
+				Controllers/ReviewViewController.swift,
+				Controllers/ScannerNavigationController.swift,
+				Controllers/ScannerViewController.swift,
+				Controllers/SharableViewController.swift,
+				Controllers/SkippableOnboardingViewController.swift,
+				Controllers/UploadViewController.swift,
+				ConveyorAnimation.xcassets,
 				"Fonts/PixelifySans-Bold.ttf",
 				"Fonts/ShareTech-Regular.ttf",
 				"Fonts/SourceCodePro-Bold.ttf",
 				"Fonts/SourceCodePro-Regular.ttf",
-				OpenURLSegue.swift,
-				PermissionConditionalSegue.swift,
-				RecyclingCode.swift,
-				RecyclingCodeView.swift,
-				ReplaceRootViewSegue.swift,
-				RequestCameraPermissionViewController.swift,
-				RequestLocationPermissionViewController.swift,
-				RequestMetadataViewController.swift,
-				ReviewViewController.swift,
-				ScalableButton.swift,
-				ScalableLabel.swift,
-				ScalableTextField.swift,
-				Scanner.swift,
-				ScannerNavigationController.swift,
-				ScannerViewController.swift,
-				ScannerVisualizer.swift,
+				IntroAnimation.xcassets,
+				Model/ContainerWriter.swift,
+				Model/RecyclingCode.swift,
+				Model/Scanner.swift,
+				Model/ScannerVisualizer.swift,
 				SceneDelegate.swift,
+				Segues/AppSettingsViewSegue.swift,
+				Segues/OpenURLSegue.swift,
+				Segues/PermissionConditionalSegue.swift,
+				Segues/ReplaceRootViewSegue.swift,
 				Shaders.metal,
-				SharableViewController.swift,
-				SkippableOnboardingViewController.swift,
-				SpeechBubbleView.swift,
-				UploadViewController.swift,
+				Views/ConveyorBeltView.swift,
+				Views/RecyclingCodeView.swift,
+				Views/ScalableButton.swift,
+				Views/ScalableLabel.swift,
+				Views/ScalableTextField.swift,
+				Views/SpeechBubbleView.swift,
 			);
 			target = 50176EBE2E2F0C5500CFD9AD /* TrashScanClip */;
 		};
@@ -547,6 +551,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TrashScan/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Scan Your Trash";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "We use the camera to record samples for use in machine learning";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "We use rough location for mapping regional differences in found trash.";
@@ -586,6 +591,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TrashScan/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Scan Your Trash";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "We use the camera to record samples for use in machine learning";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "We use rough location for mapping regional differences in found trash.";

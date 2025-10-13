@@ -4,14 +4,14 @@
     "version" : 1
   },
   "properties" : {
-    "grid-size" : "small"
+    "grid-size" : "large"
   },
   "stickers" : [
     {
       "filename" : "Trash Panda Wink.sticker"
     },
     {
-      "filename" : "Trash Panda Talk.sticker"
+      "filename" : "Trash Panda Smiling.sticker"
     },
     {
       "filename" : "Trash Bucket.sticker"
@@ -30,9 +30,6 @@
     },
     {
       "filename" : "Trash Panda Confused.sticker"
-    },
-    {
-      "filename" : "Recycle Icon.sticker"
     }
   ]
 }
