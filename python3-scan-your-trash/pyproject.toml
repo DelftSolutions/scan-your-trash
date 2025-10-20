@@ -6,10 +6,14 @@ authors = [
 ]
 description = "A tool that extracts samples created using the Scan Your Trash app."
 classifiers = [
-    "Programming Language :: Python :: 3",
-    "Operating System :: OS Independent",
+	"Programming Language :: Python :: 3",
+	"Operating System :: OS Independent",
 ]
 dependencies = ["av >= 10.0.0", "numpy >= 1.24.2", "pillow >= 9.4.0", "boto3 >= 1.26.27"]
+license = "MIT"
+license-files = [
+	"LICENSE"
+]
 
 [project.scripts]
 scan-your-trash = "scan_your_trash.cli:main"
