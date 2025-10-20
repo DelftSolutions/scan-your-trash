@@ -1,194 +1,13 @@
 #!/usr/bin/env python3
 
 import av
-import html.parser
-import subprocess
 import json
-import base64
 import math
 import PIL.Image
 import numpy
 import io
 import collections
-import struct
-
-class ExifHTMLParser(html.parser.HTMLParser):
-    def __init__(self):
-        html.parser.HTMLParser.__init__(self)
-        self.column = -2
-        self.metadata_item = None
-        self.frame_start = None
-        self.frame_duration = None
-        self.in_td = False
-
-        self.global_meta = []
-        self.frames = []
-        self.timed_meta = {}
-
-
-    def handle_starttag(self, tag, attrs):
-        if tag == "tr":
-            self.column = -1
-
-        if tag == "td":
-            self.column += 1
-            self.in_td = True
-
-    def handle_endtag(self, tag):
-        if tag == "td":
-            self.in_td = False
-
-    def handle_data(self, data):
-        if not self.in_td:
-            return
-
-        if self.column == 0:
-            self.metadata_item = data
-            if data == "Handler Type":
-                self.frame_start = None
-                self.frame_duration = None
-
-        if self.column == 1:
-            if self.metadata_item == "Sample Time":
-                self.frame_start = int(round(float(data.split(' ')[0]) * 600))
-                return
-            if self.metadata_item == "Sample Duration":
-                self.frame_duration = int(round(float(data.split(' ')[0]) * 600))
-                return
-            if self.metadata_item == "Handler Type":
-                return
-
-            if self.frame_start == None:
-                self.global_meta.append([self.metadata_item, data])
-            else:
-                key = (self.frame_start, self.frame_duration)
-                if key not in self.timed_meta:
-                    self.timed_meta[key] = []
-                    self.frames.append(key)
-                
-                self.timed_meta[key].append((self.metadata_item, data))
-
-class StreamBuffer:
-    def __init__(self, stream):
-        self.stream = stream
-        self.queue = collections.deque()
-        self.last_presentation_timestamp = -1
-
-    def add_packet(self, packet):
-        if packet.dts == None:
-            return
-        self.queue.append((packet.pts, packet))
-
-    def next_presentation_timestamp(self):
-        if len(self.queue) == 0:
-            return self.last_presentation_timestamp
-
-        return self.queue[0][0]
-    
-    def read(self):
-        if len(self.queue) == 0:
-            raise ValueError("No packet available")
-        
-        timestamp, result = self.queue.popleft()
-        self.last_presentation_timestamp = timestamp
-        return result
-
-class Demuxer:
-    def __init__(self, container):
-        self.container = container
-        self.stream_buffers = []
-        self.available_frames = collections.deque()
-    
-    def add_stream(self, stream):
-        self.stream_buffers.append(StreamBuffer(stream))
-
-    def add_packet(self, packet):
-        for buffer in self.stream_buffers:
-            if buffer.stream != packet.stream:
-                continue
-            buffer.add_packet(packet)
-
-        min_next_presentation = 100000000
-        min_last_emitted = 100000000
-
-        for buffer in self.stream_buffers:
-            next_presentation = buffer.next_presentation_timestamp()
-            if next_presentation < min_next_presentation:
-                min_next_presentation = next_presentation
-
-            if buffer.last_presentation_timestamp < min_last_emitted:
-                min_last_emitted = buffer.last_presentation_timestamp
-
-        if min_next_presentation <= min_last_emitted:
-            return
-
-        frame = {}
-        for buffer in self.stream_buffers:
-            if buffer.next_presentation_timestamp() == min_next_presentation:
-                frame[buffer.stream] = buffer.read()
-
-        self.available_frames.append((min_next_presentation, frame))
-
-    def has_frame(self):
-        return len(self.available_frames) > 0
-
-    def get_frame(self):
-        if len(self.available_frames) == 0:
-            return None
-        return self.available_frames.popleft()
-
-    @classmethod
-    def parse_metadata(self, packet, meta_defs):
-        buffer = bytes(packet)
-        offset = 0
-        result = []
-
-        while offset < len(buffer):
-            packet_length = int.from_bytes(buffer[offset:(offset + 4)], byteorder='big')
-            metadata_type = int.from_bytes(buffer[(offset + 4):(offset + 4 + 4)], byteorder='big')
-            packet = buffer[(offset + 4 + 4):(offset + packet_length)]
-            offset += packet_length
-
-            if metadata_type in meta_defs:
-                identifier, metadata_parser = meta_defs[metadata_type]
-                
-                if metadata_parser == "json":
-                    result.append((identifier, json.loads(packet.decode('utf-8'))))
-                    continue
-                
-                if metadata_parser == "float32":
-                    parsed = struct.unpack('>f', packet)[0]
-                    result.append((identifier, parsed))
-                    continue
-
-            result.append((f"<unknown: {metadata_type}>", packet))
-
-        return result
-
-    @classmethod
-    def demux_container(self, container, streams, meta_defs):
-        demuxer = Demuxer(container)
-        for stream in streams:
-            demuxer.add_stream(stream)
-
-        for packet in container.demux(streams):
-            demuxer.add_packet(packet)
-
-            if demuxer.has_frame():
-                frame_timestamp, decodable_frame = demuxer.get_frame()
-
-                available_streams = decodable_frame.keys()
-                for stream in available_streams:
-                    if stream.type == 'video':
-                        decodable_frame[stream] = decodable_frame[stream].decode()
-                    if stream.type == 'data':
-                        if stream in meta_defs:
-                            decodable_frame[stream] = self.parse_metadata(decodable_frame[stream], meta_defs[stream])
-                        else:
-                            decodable_frame[stream] = self.parse_metadata(decodable_frame[stream], {})
-                
-                yield (frame_timestamp, decodable_frame)
-
+from .demuxer import *
 
 class Reader:
     def __init__(self, file):
@@ -221,15 +40,15 @@ class Reader:
         if self._recycling_logo != None:
             return self._recycling_logo
 
-        recycling_logo_stream = None
+        image_streams = []
         for stream in self._container.streams:
             if stream.type == 'video' and stream.codec.name == 'mjpeg':
-                recycling_logo_stream = stream
+                image_streams.append(stream)
 
-        if recycling_logo_stream == None:
+        if len(image_streams) < 2:
             return None
 
-        for frame in self._container.decode(recycling_logo_stream):
+        for frame in self._container.decode(image_streams[1]):
             self._recycling_logo = frame.to_image()
             return self._recycling_logo
     
@@ -323,6 +142,13 @@ class Reader:
                 fill_queue.append((x, y + 1))
 
         return PIL.Image.fromarray((small_mask * 255.0).astype(numpy.uint8)).resize(main_size, resample=PIL.Image.NEAREST)
+    
+    def get_metadata(self):
+        if self._container == None:
+            raise ValueError("Unable to get metadata from unopened reader")
+
+        return self._container.metadata
+
 
     def get_samples(self, compute_mask = True):
         if self._container == None:
@@ -330,25 +156,30 @@ class Reader:
 
         container = self._container
 
-        # TODO: base metadata
-
         main_stream = None
         depth_stream = None
         saliency_stream = None
         for stream in container.streams.video:
             if stream.codec.name == 'png':
                 continue
-            
+
             if stream.codec.name == 'prores':
                 main_stream = stream
                 continue
-            
+
+            if stream.codec.name == 'mjpeg':
+                if stream.width >= 1920 and main_stream == None:
+                    main_stream = stream
+
             if stream.codec.name == 'hevc':
                 # Not very robust but can't think of a better way
                 if stream.width == 68:
                     saliency_stream = stream
                 else:
-                    depth_stream = stream
+                    if stream.width >= 1920:
+                        main_stream = stream
+                    else:
+                        depth_stream = stream
 
         realtime_datastream = container.streams.data[0]
         analysed_datastream = container.streams.data[1]
@@ -412,33 +243,5 @@ class Reader:
                 continue
 
             yield (timestamp, main_frame, depth_frame, saliency_frame, object_mask, frame_meta)
-
-
-file = "result8"
-with Reader(f"{file}.mov") as reader:
-    for framecounter, main, depth, saliency, mask, meta in reader.get_samples(compute_mask = False):
-        timestamp = str(framecounter).zfill(4)
-        main.save(f"{file}/{timestamp}-main.jpg")
-        if mask != None:
-            mask.save(f"{file}/{timestamp}-mask.png")
-
-            main_cropped = numpy.zeros((main.height, main.width, 4))
-            main_cropped[:,:,0:3] = numpy.asarray(main)
-            main_cropped[:,:,3] = numpy.asarray(mask)[:,:,0]
-            cropped_zeroes = main_cropped[:,:,3] <= 5
-            main_cropped[cropped_zeroes, 0:3] = 0
-
-            main_cropped = PIL.Image.fromarray(main_cropped.astype(numpy.uint8))
-            main_cropped.save(f"{file}/{timestamp}-cropped.png")
-        if depth != None:
-            depth.save(f"{file}/{timestamp}-depth.png")
-        if saliency != None:
-            saliency.save(f"{file}/{timestamp}-saliency.png")
-        with open(f"{file}/{timestamp}-meta.json", 'w') as f:
-            json.dump(meta, f)
-        print(timestamp)
-
-    print(reader.get_recycling_logo())
-
 
 
