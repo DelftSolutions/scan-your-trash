@@ -1,0 +1,861 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ found!" : {
+      "comment" : "First %@ is the material type",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wir haben %@ erkannt!"
+          }
+        }
+      }
+    },
+    "Alkaline battery" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alkaline Batterie"
+          }
+        }
+      }
+    },
+    "All other plastics" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonstige Kunststoffe"
+          }
+        }
+      }
+    },
+    "Aluminum" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aluminum"
+          }
+        }
+      }
+    },
+    "Always skip instructions" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipps immer überspringen"
+          }
+        }
+      }
+    },
+    "Are you sure you want to skip the instructions?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bist du dir sicher, dass du die Tipps überspringen möchtest?"
+          }
+        }
+      }
+    },
+    "Biodegradable plastic" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "biologisch abbaubarer Kunststoff"
+          }
+        }
+      }
+    },
+    "Brown glass" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Braunes Glas"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "comment" : "Skip instructions",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbruch"
+          }
+        }
+      }
+    },
+    "Clear glass" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weisses Glas"
+          }
+        }
+      }
+    },
+    "Constrained Bandwidth" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Begrenzte Datenübertragungsrate"
+          }
+        }
+      }
+    },
+    "continue" : {
+      "comment" : "Upload continue button",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "weiter"
+          }
+        }
+      }
+    },
+    "Copper mixed glass" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kupferverunreinigtes Glas"
+          }
+        }
+      }
+    },
+    "Cork" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kork"
+          }
+        }
+      }
+    },
+    "Corrugated fiberboard (cardboard)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wellpappe"
+          }
+        }
+      }
+    },
+    "Cotton" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baumwolle"
+          }
+        }
+      }
+    },
+    "Dark sort glass" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dunkles Glas"
+          }
+        }
+      }
+    },
+    "Empty recycling logo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbeschriftetes Recycling-Symbol"
+          }
+        }
+      }
+    },
+    "Expensive Bandwidth" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kostenintensive Datenverbindung"
+          }
+        }
+      }
+    },
+    "Finding object" : {
+      "comment" : "Scanner state",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objekterkennung läuft"
+          }
+        }
+      }
+    },
+    "Glass/aluminium" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glas/Aluminium"
+          }
+        }
+      }
+    },
+    "Glass/miscellaneous metals" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glas/sonstige Metalle"
+          }
+        }
+      }
+    },
+    "Glass/plastic" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glas/Plastik"
+          }
+        }
+      }
+    },
+    "Glass/tinplate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glas/Weißblech"
+          }
+        }
+      }
+    },
+    "Gold mixed glass" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Goldfarbenes Mischglas"
+          }
+        }
+      }
+    },
+    "Green glass" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grünes Glas"
+          }
+        }
+      }
+    },
+    "High-density polyethylene" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "High-density polyethylene"
+          }
+        }
+      }
+    },
+    "Jute" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "Lead–acid battery" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blei-Säure-Batterie"
+          }
+        }
+      }
+    },
+    "Leaded glass" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bleiglas"
+          }
+        }
+      }
+    },
+    "Light leaded glass" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "leicht bleihaltiges Glas"
+          }
+        }
+      }
+    },
+    "Light sort glass" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Helles Glas"
+          }
+        }
+      }
+    },
+    "Lithium battery" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lithium-Batterie"
+          }
+        }
+      }
+    },
+    "Looks like you found some %@.\n\n%@" : {
+      "comment" : "First %@ is the material type, second %@ is the recyclability info",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wir haben %1$@ erkannt!\n\n%2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Looks like you found some %1$@.\n\n%2$@"
+          }
+        }
+      }
+    },
+    "Low-density polyethylene" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Low-density polyethylene"
+          }
+        }
+      }
+    },
+    "Nickel–cadmium battery" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nickel-Cadmium-Batterie"
+          }
+        }
+      }
+    },
+    "Nickel–metal hydride battery" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nickel-Metallhybrid-Akku"
+          }
+        }
+      }
+    },
+    "Non-corrugated fiberboard (paperboard)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht gewellte Faserplatte (Karton)"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "Other" : {
+      "comment" : "Material type",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere"
+          }
+        }
+      }
+    },
+    "Other textiles" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere Textilien"
+          }
+        }
+      }
+    },
+    "Paper" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papier"
+          }
+        }
+      }
+    },
+    "Paper + Plastic" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papier + Plastik"
+          }
+        }
+      }
+    },
+    "Paper and cardboard/plastic/aluminium" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papier und Pappe/Kunststoff/Aluminium"
+          }
+        }
+      }
+    },
+    "Paper and fibreboard/aluminium" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papier und Faserplatten/Aluminium"
+          }
+        }
+      }
+    },
+    "Paper and fibreboard/plastic/aluminium" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papier und Faserplatten/Kunststoff/Aluminium"
+          }
+        }
+      }
+    },
+    "Paper and fibreboard/tinplate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papier und Faserplatten/Weißblech"
+          }
+        }
+      }
+    },
+    "Paper and miscellaneous metals" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papier und diverse Metalle"
+          }
+        }
+      }
+    },
+    "Plastics/aluminium" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunststoffe/Aluminium"
+          }
+        }
+      }
+    },
+    "Plastics/miscellaneous" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunststoffe/Sonstiges"
+          }
+        }
+      }
+    },
+    "Plastics/tinplate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunststoffe/Weißblech"
+          }
+        }
+      }
+    },
+    "Please hold the camera steady" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitte halte die Kamera ruhig"
+          }
+        }
+      }
+    },
+    "Please point the camera at the object" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte die Kamera bitte auf das Objekt"
+          }
+        }
+      }
+    },
+    "Polyethylene terephthalate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Polyethylene terephthalate"
+          }
+        }
+      }
+    },
+    "Polypropylene" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Polypropylene"
+          }
+        }
+      }
+    },
+    "Polystyrene" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Polystyrene"
+          }
+        }
+      }
+    },
+    "Polyvinyl chloride" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Polyvinyl chloride"
+          }
+        }
+      }
+    },
+    "Record" : {
+      "comment" : "Record button",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufnahme"
+          }
+        }
+      }
+    },
+    "Recycling code with identifier %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recyclingcode mit Materialkennzeichnung %@"
+          }
+        }
+      }
+    },
+    "Recycling code with number %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recyclingcode mit Nummer %@"
+          }
+        }
+      }
+    },
+    "Recycling code with number %@ and identifier %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recyclingcode mit Nummer %1$@ und mit Materialkennzeichnung %2$@ "
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Recycling code with number %1$@ and identifier %2$@"
+          }
+        }
+      }
+    },
+    "retry upload" : {
+      "comment" : "Upload retry button",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upload wiederholen"
+          }
+        }
+      }
+    },
+    "Silver mixed glass" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glas mit Silberanteil"
+          }
+        }
+      }
+    },
+    "Silver-oxide battery" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Silberoxid-Batterie"
+          }
+        }
+      }
+    },
+    "Skip once" : {
+      "comment" : "Skip instructions",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einmal überspringen"
+          }
+        }
+      }
+    },
+    "Steel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stahl"
+          }
+        }
+      }
+    },
+    "Stop" : {
+      "comment" : "Record button",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop"
+          }
+        }
+      }
+    },
+    "This is not recyclable" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist nicht recycelbar"
+          }
+        }
+      }
+    },
+    "This material is not recyclable" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Material kann nicht recycelt werden."
+          }
+        }
+      }
+    },
+    "This material is not very recyclable" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Material lässt sich nur eingeschränkt recyceln."
+          }
+        }
+      }
+    },
+    "This material is recyclable" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Material ist recycelbar"
+          }
+        }
+      }
+    },
+    "This material is sometimes recyclable" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Material ist manchmal recycelbar."
+          }
+        }
+      }
+    },
+    "This material is very recyclable" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Material ist gut recyclable"
+          }
+        }
+      }
+    },
+    "This will upload this video of %d MB over a constrained connection. Are you sure?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Achtung: Dieses Video %d MB wird über eine eingeschränkte Verbindung hochgeladen. Möchtest du das wirklich tun?"
+          }
+        }
+      }
+    },
+    "This will upload this video of %d MB over an expensive connection. Are you sure?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Achtung: Das Video %d MB wird über eine Verbindung hochgeladen, die zusätzliche Kosten verursachen kann. Möchtest du das wirklich tun?"
+          }
+        }
+      }
+    },
+    "Too much motion" : {
+      "comment" : "Scanner state",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu viel Bewegung"
+          }
+        }
+      }
+    },
+    "Try moving the object to somewhere with more contrast / light" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leg das Objekt an eine hellere Stelle oder dahin, wo es sich besser vom Hintergrund abhebt."
+          }
+        }
+      }
+    },
+    "Unable to create sample" : {
+      "comment" : "Scanner state",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die aufnahme konnte nicht erstellt werden"
+          }
+        }
+      }
+    },
+    "Unable to track the object" : {
+      "comment" : "Scanner state",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Objekt wurde nicht erkannt"
+          }
+        }
+      }
+    },
+    "We failed to save the sample" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Video konnte nicht gespeichert werden"
+          }
+        }
+      }
+    },
+    "Wood" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Holz"
+          }
+        }
+      }
+    },
+    "You can always review the instructions by pressing ‘?’ while scanning" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe auf das „?“, um jederzeit zu den Scan-Tipps zurückzukehren."
+          }
+        }
+      }
+    },
+    "Zinc–carbon battery" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zink-Kohle-Batterie"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.1"
+}

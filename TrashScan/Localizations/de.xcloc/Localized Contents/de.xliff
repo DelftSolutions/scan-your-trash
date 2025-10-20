@@ -267,8 +267,8 @@ By collecting data about your trash we can improve the algorhithms that work on 
         <note>Class = "UIViewController"; title = "Uploading 1"; ObjectID = "dtB-Up-ejN";</note>
       <target>Uploading 1</target></trans-unit>
       <trans-unit id="e0R-Ll-f41.normalTitle" xml:space="preserve">
-        <source>start a new scan!</source>
-        <note>Class = "UIButton"; normalTitle = "start a new scan!"; ObjectID = "e0R-Ll-f41";</note>
+        <source>new scan!</source>
+        <note>Class = "UIButton"; normalTitle = "new scan!"; ObjectID = "e0R-Ll-f41";</note>
       <target>Noch einmal scannen!</target></trans-unit>
       <trans-unit id="e2g-87-Xse.normalTitle" xml:space="preserve">
         <source>submit scan</source>

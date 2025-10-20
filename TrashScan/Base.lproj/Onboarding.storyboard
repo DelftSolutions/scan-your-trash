@@ -163,7 +163,7 @@
                 <viewControllerPlaceholder id="Ffb-oR-bjA" sceneMemberID="viewController"/>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="bbU-dA-ZIG" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1355" y="1352"/>
+            <point key="canvasLocation" x="560" y="1252"/>
         </scene>
         <!--Request Camera Permission View Controller-->
         <scene sceneID="xNK-Ll-1d3">
@@ -355,13 +355,13 @@
                     </view>
                     <navigationItem key="navigationItem" id="CAh-K9-kjw"/>
                     <connections>
-                        <segue destination="6Wb-gs-iaK" kind="custom" identifier="onAuthorized" customClass="PermissionConditionalSegue" customModule="TrashScan" customModuleProvider="target" id="Rf4-ui-k98"/>
-                        <segue destination="6Wb-gs-iaK" kind="custom" identifier="onDenied" customClass="PermissionConditionalSegue" customModule="TrashScan" customModuleProvider="target" id="Xqf-lT-Cyr"/>
+                        <segue destination="6Wb-gs-iaK" kind="show" identifier="onAuthorized" id="Rf4-ui-k98"/>
+                        <segue destination="6Wb-gs-iaK" kind="show" identifier="onDenied" id="Xqf-lT-Cyr"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="HLk-CK-maj" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1581" y="1566"/>
+            <point key="canvasLocation" x="1413" y="1224"/>
         </scene>
         <!--Onboarding-->
         <scene sceneID="XFg-AJ-d63">
@@ -636,7 +636,7 @@ By collecting data about your trash we can improve the algorhithms that work on 
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Sr5-Qz-HRE" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1354.9618320610687" y="798.59154929577471"/>
+            <point key="canvasLocation" x="560" y="820"/>
         </scene>
         <!--Scanner View Controller-->
         <scene sceneID="Awe-J5-RgG">
@@ -897,11 +897,11 @@ Remove any clutter around the trash.</string>
             <objects>
                 <viewController title="Onboarding Init" id="6Wb-gs-iaK" customClass="SkippableViewController" customModule="TrashScan" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="y2a-i1-NYj">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="900"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="841"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BG_variant1" translatesAutoresizingMaskIntoConstraints="NO" id="Opl-Ut-Bw1">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="900"/>
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="841"/>
                             </imageView>
                             <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" contentInsetAdjustmentBehavior="never" translatesAutoresizingMaskIntoConstraints="NO" id="Xy0-IB-sIQ">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="900"/>
@@ -935,7 +935,7 @@ Remove any clutter around the trash.</string>
                                                         </connections>
                                                     </button>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="But first, we need to review some rules that will make you a better trash scanner" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Vm0-Tx-HJ4" customClass="ScalableLabel" customModule="TrashScan" customModuleProvider="target">
-                                                        <rect key="frame" x="8" y="66.999999999999943" width="345" height="64.333333333333314"/>
+                                                        <rect key="frame" x="8" y="67" width="345" height="64.333333333333314"/>
                                                         <fontDescription key="fontDescription" name="SourceCodePro-Regular" family="SourceCodePro" pointSize="17"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
@@ -2484,7 +2484,7 @@ You can share your scan or start a new one</string>
                                                         <color key="tintColor" name="Yellow"/>
                                                         <inset key="contentEdgeInsets" minX="24" minY="20" maxX="24" maxY="24"/>
                                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                                                        <state key="normal" title="start a new scan!" backgroundImage="Button">
+                                                        <state key="normal" title="new scan!" backgroundImage="Button">
                                                             <color key="titleColor" name="ButtonTextColor"/>
                                                         </state>
                                                         <connections>
@@ -2580,7 +2580,7 @@ You can share your scan or start a new one</string>
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="mIp-gO-7Ao"/>
+        <segue reference="Rf4-ui-k98"/>
         <segue reference="uvY-Ke-os7"/>
     </inferredMetricsTieBreakers>
     <resources>
