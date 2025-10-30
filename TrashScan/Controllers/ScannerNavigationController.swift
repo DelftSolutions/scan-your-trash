@@ -29,6 +29,7 @@ class ScannerNavigationController : UINavigationController {
     var recycleLogoProvided = false
     var recycleLogo: UIImage?
     var analysisProgress: Double?
+    var didSavePreview: Bool = false
     
     let locationManager = CLLocationManager()
     
@@ -101,7 +102,8 @@ class ScannerNavigationController : UINavigationController {
         }
         
         analysisProgress = nil
-        analysisTask = scanner.containerWriter!.analyzeRecordedData(delegate: scanner)
+        analysisTask = nil
+        didSavePreview = false
     }
     
     func setVideoResult(video: URL)
@@ -147,11 +149,13 @@ class ScannerNavigationController : UINavigationController {
     {
         guard recycleTypeProvided else { return }
         guard recycleLogoProvided else { return }
-        guard let analysisTask = analysisTask else { return }
         guard let scanner = scanner else { return }
 
-        writeMetadataTask = Task {
-            await scanner.containerWriter!.writeMetadata(previewImage: previewImage!, recycleType: recycleType ?? "", recycleLogo: recycleLogo, analysis: analysisTask, delegate: scanner)
+        writeMetadataTask = nil
+        if let analysisTask {
+            writeMetadataTask = Task {
+                await scanner.containerWriter!.writeMetadata(previewImage: previewImage!, recycleType: recycleType ?? "", recycleLogo: recycleLogo, analysis: analysisTask, delegate: scanner)
+            }
         }
     }
     
@@ -163,6 +167,21 @@ class ScannerNavigationController : UINavigationController {
             guard let delegate = $0 as? ScannerStateDelegate else { return }
             
             delegate.scannerAnalysisProgress(progress: progress)
+        }
+    }
+    
+    func startAnalysis()
+    {
+        guard recycleTypeProvided else { return }
+        guard recycleLogoProvided else { return }
+        guard analysisTask == nil else { return }
+        guard let scanner else { return }
+
+        analysisTask = scanner.containerWriter!.analyzeRecordedData(delegate: scanner)
+        if writeMetadataTask == nil {
+            writeMetadataTask = Task {
+                await scanner.containerWriter!.writeMetadata(previewImage: previewImage!, recycleType: recycleType ?? "", recycleLogo: recycleLogo, analysis: analysisTask!, delegate: scanner)
+            }
         }
     }
 }

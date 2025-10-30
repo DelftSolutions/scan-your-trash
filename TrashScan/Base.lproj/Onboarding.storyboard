@@ -2242,6 +2242,9 @@ This might be recyclable.</string>
                                             </imageView>
                                             <view opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="50" verticalHuggingPriority="50" horizontalCompressionResistancePriority="600" verticalCompressionResistancePriority="600" translatesAutoresizingMaskIntoConstraints="NO" id="1sn-PD-bvC" customClass="ConveyorBeltView" customModule="TrashScan" customModuleProvider="target">
                                                 <rect key="frame" x="0.0" y="115.66666666666666" width="393" height="425.33333333333337"/>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="boolean" keyPath="spawnLocked" value="YES"/>
+                                                </userDefinedRuntimeAttributes>
                                             </view>
                                         </subviews>
                                         <viewLayoutGuide key="safeArea" id="KMt-rD-uCg"/>

@@ -96,7 +96,6 @@
 				"Fonts/SourceCodePro-SemiBold.ttf",
 				"Fonts/SourceCodePro-SemiBoldItalic.ttf",
 				Info.plist,
-				TrashScan/Resources/InfoPlist.xcstrings,
 			);
 			target = 50171BEC2DDBD69E0088D899 /* TrashScan */;
 		};
@@ -135,8 +134,6 @@
 				Segues/PermissionConditionalSegue.swift,
 				Segues/ReplaceRootViewSegue.swift,
 				Shaders.metal,
-				TrashScan/Localizable.xcstrings,
-				TrashScan/Resources/InfoPlist.xcstrings,
 				Views/ConveyorBeltView.swift,
 				Views/RecyclingCodeView.swift,
 				Views/ScalableButton.swift,
@@ -548,8 +545,9 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = TrashScan/TrashScan.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 37;
+				CURRENT_PROJECT_VERSION = 42;
 				DEVELOPMENT_TEAM = 82FWW43MKF;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TrashScan/Info.plist;
@@ -570,7 +568,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = nl.delftsolutions.TrashScan;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -588,8 +586,9 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = TrashScan/TrashScan.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 37;
+				CURRENT_PROJECT_VERSION = 42;
 				DEVELOPMENT_TEAM = 82FWW43MKF;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TrashScan/Info.plist;
@@ -610,7 +609,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = nl.delftsolutions.TrashScan;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -837,7 +836,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = TrashScanClip/TrashScanClip.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 37;
+				CURRENT_PROJECT_VERSION = 42;
 				DEVELOPMENT_TEAM = 82FWW43MKF;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TrashScanClip/Info.plist;
@@ -856,7 +855,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = nl.delftsolutions.TrashScan.Clip;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -876,7 +875,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = TrashScanClip/TrashScanClip.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 37;
+				CURRENT_PROJECT_VERSION = 42;
 				DEVELOPMENT_TEAM = 82FWW43MKF;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TrashScanClip/Info.plist;
@@ -895,7 +894,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = nl.delftsolutions.TrashScan.Clip;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -913,14 +912,14 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 36;
+				CURRENT_PROJECT_VERSION = 41;
 				DEVELOPMENT_TEAM = 82FWW43MKF;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TrashScanStickers/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Trash Scan Stickers";
 				INFOPLIST_KEY_NSStickerSharingLevel = OS;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = nl.delftsolutions.TrashScan.TrashScanStickers;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -935,14 +934,14 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 36;
+				CURRENT_PROJECT_VERSION = 41;
 				DEVELOPMENT_TEAM = 82FWW43MKF;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TrashScanStickers/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Trash Scan Stickers";
 				INFOPLIST_KEY_NSStickerSharingLevel = OS;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = nl.delftsolutions.TrashScan.TrashScanStickers;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;

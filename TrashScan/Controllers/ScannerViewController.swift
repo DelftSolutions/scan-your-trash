@@ -102,6 +102,7 @@ class ScannerViewController: UIViewController, ScannerViewDelegate {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        scanner.stop()
         
         if let nav = navigationController as? ScannerNavigationController {
             if let task = nav.analysisTask {
