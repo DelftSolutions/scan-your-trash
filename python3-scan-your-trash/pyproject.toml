@@ -1,6 +1,6 @@
 [project]
 name = "scan_your_trash"
-version = "1.0.0"
+version = "1.0.1"
 authors = [
 	{ name="Max Maton", email="info@delftsolutions.nl" },
 ]
