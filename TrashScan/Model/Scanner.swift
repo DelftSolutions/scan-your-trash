@@ -250,7 +250,7 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
             }
         }
     }
-    
+
     static func cameraPosition(from worldPos: SIMD4<Float>, in camera: ARCamera) -> CGPoint
     {
         let viewMatrix = camera.viewMatrix(for: .portrait);
@@ -522,6 +522,7 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
     
     func session(_ session: ARSession, didFailWithError error: any Error) {
         print(error)
+        stop()
         start()
     }
     

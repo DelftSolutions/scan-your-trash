@@ -112,6 +112,7 @@ class UploadViewController: SharableViewController {
     var sampleType: String?
     var sampleTypeGiven = false
     var uploadTask: Task<Void, any Error>?
+    var didSpawnConveyorItem = false
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -542,6 +543,7 @@ class UploadViewController: SharableViewController {
     }
     
     override func scannerVideoPreviewCreated(video: URL, previewImage: UIImage) {
+        print("Preview Created")
         super.scannerVideoPreviewCreated(video: video, previewImage: previewImage)
         
         do {
@@ -559,13 +561,25 @@ class UploadViewController: SharableViewController {
                                         kCGImageSourceCreateThumbnailWithTransform: true,
                                                kCGImageSourceThumbnailMaxPixelSize: 256] as CFDictionary
             let downsampledImage = UIImage(cgImage: CGImageSourceCreateThumbnailAtIndex(imageSource, 0, downsampledOptions)!)
-            
             let fileURL = sampleIconsDir.appendingPathComponent("\(UUID()).png")
-            try downsampledImage.pngData()!.write(to: fileURL)
             
-            conveyorBeltView?.sourceImages.append(downsampledImage)
-            conveyorBeltView?.items.append(ConveyorItem(downsampledImage, startTime: conveyorBeltView?.time ?? 0, scale: 2.0))
-            conveyorBeltView?.nextItemGenerationTime = (conveyorBeltView?.time ?? 0) + 1.0
+            if let navController = navigationController as? ScannerNavigationController {
+                if (!navController.didSavePreview) {
+                    try downsampledImage.pngData()!.write(to: fileURL)
+                    navController.didSavePreview = true
+                }
+            }
+            
+            if let conveyorBeltView {
+                if (!didSpawnConveyorItem)
+                {
+                    didSpawnConveyorItem = true
+                    conveyorBeltView.sourceImages.append(downsampledImage)
+                    conveyorBeltView.items.append(ConveyorItem(downsampledImage, startTime: conveyorBeltView.time, scale: 2.0))
+                    conveyorBeltView.nextItemGenerationTime = conveyorBeltView.time + 1.0
+                    conveyorBeltView.spawnLocked = false
+                }
+            }
         } catch {
             print("Saving icon failed: \(error)")
         }

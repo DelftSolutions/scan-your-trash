@@ -84,6 +84,7 @@ class ConveyorItem {
     @IBInspectable var speed: Double = 100
     @IBInspectable var density: Double = 100
     @IBInspectable var itemScale: Double = 100
+    @IBInspectable var spawnLocked: Bool = false
     
     override init(frame: CGRect)
     {
@@ -168,7 +169,7 @@ class ConveyorItem {
         time += deltaSeconds / 1000 * speed
         
         if sourceImages.count > 0 {
-            if time > nextItemGenerationTime {
+            if !spawnLocked && time > nextItemGenerationTime {
                 let nextImage = sourceImages.randomElement()!
                 let nextItem = ConveyorItem(nextImage, startTime: time)
                 items.append(nextItem)

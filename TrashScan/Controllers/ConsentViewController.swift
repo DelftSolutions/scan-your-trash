@@ -16,4 +16,11 @@ class ConsentViewController: SharableViewController {
     @IBAction func consentToggleValueChanged(_ sender: Any) {
         continueButton.isEnabled = consentToggle.isOn
     }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        if let navController = self.navigationController as? ScannerNavigationController {
+            navController.startAnalysis();
+        }
+    }
 }
