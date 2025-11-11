@@ -196,7 +196,7 @@ class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocation
         objectPicture = UIImage(ciImage: filter.outputImage!.oriented(.right))
 
         do {
-            containerWriter = try ContainerWriter(lastFrame: frame, saliency: saliency, location: locationManager.location?.coordinate, depthEnabled: arConfig.frameSemantics.contains(.sceneDepth), targetWorldPosition: SIMD3<Float>(worldPos.x, worldPos.y, worldPos.z))
+            containerWriter = try ContainerWriter(lastFrame: frame, saliency: saliency, location: locationManager.location?.coordinate, depthEnabled: arConfig.frameSemantics.contains(.sceneDepth) && frame.sceneDepth != nil, targetWorldPosition: SIMD3<Float>(worldPos.x, worldPos.y, worldPos.z))
         } catch {
             Sentry.SentrySDK.capture(error: error)
             scannerStateOverride = .saveFailed

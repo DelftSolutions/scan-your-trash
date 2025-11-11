@@ -184,4 +184,33 @@ class ScannerNavigationController : UINavigationController {
             }
         }
     }
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(applicationDidBecomeActive),
+            name: UIApplication.didBecomeActiveNotification,
+            object: nil
+        )
+    }
+
+    deinit {
+        NotificationCenter.default.removeObserver(
+            self,
+            name: UIApplication.didBecomeActiveNotification,
+            object: nil
+        )
+    }
+
+    @objc private func applicationDidBecomeActive() {
+        guard let analysisTask else { return }
+
+        if (analysisProgress ?? 0 < 1)
+        {
+            analysisTask.cancel()
+            self.analysisTask = nil
+            startAnalysis()
+        }
+    }
 }

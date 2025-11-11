@@ -194,9 +194,11 @@ class UploadViewController: SharableViewController {
             
             nav.viewControllers = controller
         }
+        
     }
     
     override func viewWillDisappear(_ animated: Bool) {
+        UIApplication.shared.isIdleTimerDisabled = false
         super.viewWillDisappear(animated)
         
         uploadTask?.cancel()
@@ -213,6 +215,7 @@ class UploadViewController: SharableViewController {
     
     func tryStartUploadVideo()
     {
+        UIApplication.shared.isIdleTimerDisabled = true
         continueButton?.isEnabled = false
 
         guard let resultUrl = resultVideo else { return }
@@ -378,6 +381,7 @@ class UploadViewController: SharableViewController {
                     
                     // Success, proceed UX
                     DispatchQueue.main.async {
+                        UIApplication.shared.isIdleTimerDisabled = false
                         self.uploadCompletionImage?.image = UIImage(named: "CorrectIcon")
                         self.pandaImage?.image = UIImage(named: "Panda_happy")
                         self.continueButton?.setTitle(NSLocalizedString("continue", comment: "Upload continue button"), for: .normal)
@@ -498,7 +502,8 @@ class UploadViewController: SharableViewController {
     func failVideoUpload() {
         print("Failed upload")
         isUploadFailed = true
-        
+        UIApplication.shared.isIdleTimerDisabled = false
+
         uploadCompletionImage?.image = UIImage(named: "WarningIcon")
         uploadCompletionImage?.isHidden = false
         pandaImage?.image = UIImage(named: "Panda_notAvailable")
