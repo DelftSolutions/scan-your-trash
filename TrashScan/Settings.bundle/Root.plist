@@ -168,6 +168,68 @@
 				<string>us-west-2</string>
 			</array>
 		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSGroupSpecifier</string>
+			<key>Title</key>
+			<string>Scanner</string>
+		</dict>
+		<dict>
+			<key>Values</key>
+			<array>
+				<string>off</string>
+				<string>fast</string>
+				<string>accurate</string>
+			</array>
+			<key>Type</key>
+			<string>PSMultiValueSpecifier</string>
+			<key>Title</key>
+			<string>Text Recognition Level</string>
+			<key>Key</key>
+			<string>text_recognition_level_preference</string>
+			<key>DefaultValue</key>
+			<string>fast</string>
+			<key>Titles</key>
+			<array>
+				<string>Off</string>
+				<string>Fast</string>
+				<string>Accurate</string>
+			</array>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSTextFieldSpecifier</string>
+			<key>Title</key>
+			<string>Analysis Timeout (seconds)</string>
+			<key>Key</key>
+			<string>analysis_timeout_preference</string>
+			<key>DefaultValue</key>
+			<integer>480</integer>
+			<key>KeyboardType</key>
+			<string>NumberPad</string>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSToggleSwitchSpecifier</string>
+			<key>Title</key>
+			<string>Disable Classification</string>
+			<key>Key</key>
+			<string>disable_classification_preference</string>
+			<key>DefaultValue</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSTextFieldSpecifier</string>
+			<key>Title</key>
+			<string>Video Length Limit (seconds)</string>
+			<key>Key</key>
+			<string>video_length_limit_preference</string>
+			<key>DefaultValue</key>
+			<integer>10</integer>
+			<key>KeyboardType</key>
+			<string>NumberPad</string>
+		</dict>
 	</array>
 </dict>
 </plist>

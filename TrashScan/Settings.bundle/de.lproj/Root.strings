@@ -10,3 +10,27 @@
 /* (No Comment) */
 "none given" = "keine Angabe";
 
+/* (No Comment) */
+"Scanner" = "Scanner";
+
+/* (No Comment) */
+"Text Recognition Level" = "Texterkennungsstufe";
+
+/* (No Comment) */
+"Off" = "Aus";
+
+/* (No Comment) */
+"Fast" = "Schnell";
+
+/* (No Comment) */
+"Accurate" = "Genau";
+
+/* (No Comment) */
+"Analysis Timeout (seconds)" = "Analyse-Timeout (Sekunden)";
+
+/* (No Comment) */
+"Disable Classification" = "Klassifizierung deaktivieren";
+
+/* (No Comment) */
+"Video Length Limit (seconds)" = "Video-Längenlimit (Sekunden)";
+

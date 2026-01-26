@@ -848,6 +848,10 @@ class ContainerWriter : NSObject
     {
         print("Start analysis")
         return Task(priority: .low) { () -> [AnalysisSample] in
+            let timeoutSeconds = UserDefaults.standard.double(forKey: "analysis_timeout_preference")
+            let timeout = timeoutSeconds > 0 ? timeoutSeconds : 480.0
+            let startTime = Date()
+            
             let asset = AVURLAsset(url: previewURL!)
             let duration = try await asset.load(.duration)
             
@@ -879,27 +883,55 @@ class ContainerWriter : NSObject
             
             var result: [AnalysisSample] = []
             
+            // Read settings
+            let textRecognitionLevel = UserDefaults.standard.string(forKey: "text_recognition_level_preference") ?? "fast"
+            let disableClassification = UserDefaults.standard.bool(forKey: "disable_classification_preference")
+            
             while buffer != nil {
                 try Task.checkCancellation()
+                
+                // Check timeout
+                let elapsed = Date().timeIntervalSince(startTime)
+                if elapsed > timeout {
+                    print("Analysis timeout after \(elapsed) seconds")
+                    throw ContainerError.ReadFailedError
+                }
 
                 let curTime = buffer!.presentationTimeStamp
                 
                 let qrRequest = VNDetectBarcodesRequest()
-                let textRequest = VNRecognizeTextRequest()
-                textRequest.recognitionLevel = .accurate
-                textRequest.automaticallyDetectsLanguage = true
-                let classificationRequest = VNClassifyImageRequest()
+                var requests: [VNRequest] = [qrRequest]
+                
+                // Conditionally add text recognition request
+                var textRequest: VNRecognizeTextRequest? = nil
+                if textRecognitionLevel != "off" {
+                    textRequest = VNRecognizeTextRequest()
+                    if textRecognitionLevel == "accurate" {
+                        textRequest!.recognitionLevel = .accurate
+                    } else {
+                        textRequest!.recognitionLevel = .fast
+                    }
+                    textRequest!.automaticallyDetectsLanguage = true
+                    requests.append(textRequest!)
+                }
+                
+                // Conditionally add classification request
+                var classificationRequest: VNClassifyImageRequest? = nil
+                if !disableClassification {
+                    classificationRequest = VNClassifyImageRequest()
+                    requests.append(classificationRequest!)
+                }
                 
                 let visionHandler = VNImageRequestHandler(cmSampleBuffer: buffer!)
-                try visionHandler.perform([qrRequest, textRequest, classificationRequest])
+                try visionHandler.perform(requests)
                 
                 let sampleResult = AnalysisSample()
                 sampleResult.timeStamp = curTime
                 sampleResult.barcodes = qrRequest.results ?? []
-                if let classification = classificationRequest.results?.first {
+                if let classification = classificationRequest?.results?.first {
                     sampleResult.classification = classification
                 }
-                if let textResults = textRequest.results {
+                if let textResults = textRequest?.results {
                     textResults.forEach { (result) in
                         if let topCandidate = result.topCandidates(1).first {
                             sampleResult.textElements.append(topCandidate)

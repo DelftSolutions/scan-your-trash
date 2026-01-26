@@ -36,7 +36,10 @@ protocol ScannerViewDelegate : AnyObject
 
 class Scanner : NSObject, ARSessionDelegate, ContainerWriterDelegate, CLLocationManagerDelegate, AnalysisProgressDelegate, MetadataWriterProgressDelegate
 {
-    let maxRecordDuration: TimeInterval = 10
+    var maxRecordDuration: TimeInterval {
+        let limit = UserDefaults.standard.double(forKey: "video_length_limit_preference")
+        return max(2.0, min(10.0, limit > 0 ? limit : 10.0))
+    }
     
     var cameraTracker: ARSession!
     var scannerStateOverride: ScannerState?
